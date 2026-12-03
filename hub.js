@@ -200,9 +200,35 @@
   /* ---------- 지도 ---------- */
   function proj(lon, lat) { return [(lon - geo.W[0]) * geo.k * geo.S, (geo.H[1] - lat) * geo.S]; }
   function pt(g) { var o = proj(g.lon, g.lat), n = NUDGE[g.id] || [0, 0]; return [+(o[0] + n[0]).toFixed(1), +(o[1] + n[1]).toFixed(1)]; }
+  /* 비동기 현황 갱신으로 DOM을 다시 그려도 키보드 탐색 위치를 잃지 않는다. */
+  function focusIn(root) {
+    var active = document.activeElement;
+    return active && root.contains(active) ? active : null;
+  }
+  function restoreFocus(target) {
+    if (target) target.focus({ preventScroll: true });
+  }
+  function findById(root, selector, id) {
+    return Array.from(root.querySelectorAll(selector)).find(function (el) { return el.dataset.id === id; });
+  }
+  function cardFocusKey(el) {
+    if (!el) return null;
+    if (el.matches(".add-card")) return { add: true };
+    var card = el.closest(".card[data-id]");
+    if (!card) return null;
+    var action = [".card-gallery", ".badge", ".play", ".acts a:nth-child(2)", ".acts a:nth-child(3)"].find(function (selector) { return el.matches(selector); });
+    return action ? { id: card.dataset.id, action: action } : null;
+  }
+  function restoreCardFocus(grid, key) {
+    if (!key) return;
+    var card = key.add ? null : findById(grid, ".card[data-id]", key.id);
+    var target = key.add ? grid.querySelector(".add-card") : card && (card.querySelector(key.action) || card.querySelector(".play"));
+    restoreFocus(target || $("campusSearch"));
+  }
   function drawMap() {
     if (!geo) return;
     var svg = $("map"), p = Passport.get(), h = "";
+    var active = focusIn(svg), pin = active && active.closest(".pin"), focusedId = pin && pin.dataset.id;
     var insets = games.filter(function (g) { return g.mapInset; });
     svg.setAttribute("viewBox", "70 10 " + (geo.w - 90) + " " + (geo.h - 10 + insets.length * 55));
     h += '<path class="kp" d="' + geo.paths.kp + '"/><path class="kr" d="' + geo.paths.kr + '"/>';
@@ -225,6 +251,7 @@
         '<path class="inset-arrow" d="M' + (x+w-27) + ' ' + (y+16) + 'l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>';
     });
     svg.innerHTML = h;
+    if (focusedId) restoreFocus(findById(svg, ".pin[data-id]", focusedId) || $("campusSearch"));
   }
 
   /* ---------- 현황, 띠, 카드 ---------- */
@@ -335,9 +362,11 @@
   function drawCards() {
     var list = games.slice().sort(byMetric);
     var matches = list.filter(visible);
+    var grid = $("grid"), key = cardFocusKey(focusIn(grid));
     $("searchCount").textContent = fmt("searchCount", matches.length);
-    $("grid").innerHTML = (matches.length ? matches.map(function (g) { return card(g); }).join("") : '<p class="search-empty">' + esc(t("searchEmpty")) + '</p>') +
+    grid.innerHTML = (matches.length ? matches.map(function (g) { return card(g); }).join("") : '<p class="search-empty">' + esc(t("searchEmpty")) + '</p>') +
       '<button class="card add-card" type="button" data-open="add"><span class="plus">+</span><b>' + esc(t("addCardT")) + "</b><p>" + esc(t("addCardP")) + "</p></button>";
+    restoreCardFocus(grid, key);
   }
   function drawRequests() {
     if (!requests || !requests.length) { $("requests").hidden = true; return; }
