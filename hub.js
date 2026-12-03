@@ -20,6 +20,7 @@
 
   var T = {
     headerMenu: ["메뉴","Menu"], headerNavLabel: ["주 메뉴","Main navigation"],
+    skipCampus: ["캠퍼스 목록으로 바로 이동","Skip to campus directory"], filterLabel: ["캠퍼스 필터","Campus filters"], statsLabel: ["오픈소스 현황","Open-source status"],
     galleryNav: ["게임 갤러리","Gallery"],
     galleryAll: ["전체 보기 ({#}곳)", "View all ({#})"], galleryLess: ["접기", "Show less"],
     galleryOpen: ["스크린샷 보기","View screenshots"],
@@ -199,6 +200,9 @@
     document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i")); });
     $("langBtn").textContent = lang === "en" ? "한국어" : "EN";
     $("headerNav").setAttribute("aria-label", t("headerNavLabel"));
+    $("campusFilters").setAttribute("aria-label", t("filterLabel"));
+    $("stats").setAttribute("aria-label", t("statsLabel"));
+    $("addClose").setAttribute("aria-label", t("done"));
     $("pName").placeholder = t("namePh");
     $("campusSearch").placeholder = t("searchPh");
     $("map").setAttribute("aria-label", t("mapTitle"));
@@ -596,7 +600,7 @@
     if (e.target.closest("[data-close]")) { e.target.closest("dialog").close(); return; }
     var pin = e.target.closest("#map .pin"); if (pin) { go(pin.getAttribute("data-id")); return; }
     var chip = e.target.closest(".chip");
-    if (chip) { filter = chip.getAttribute("data-f"); document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c === chip); }); drawMap(); drawCards(); return; }
+    if (chip) { filter = chip.getAttribute("data-f"); document.querySelectorAll("#campusFilters [data-f]").forEach(function (c) { var active = c === chip; c.classList.toggle("on", active); c.setAttribute("aria-pressed", String(active)); }); drawMap(); drawCards(); return; }
     var sw = e.target.closest("#pColors button");
     if (sw) { Passport.set({ color: sw.getAttribute("data-c") }); document.querySelectorAll("#pColors button").forEach(function (b) { b.classList.toggle("on", b === sw); }); return; }
     var ac = e.target.closest("#aColors button"); if (ac) { setAddColor(ac.getAttribute("data-ac")); return; }

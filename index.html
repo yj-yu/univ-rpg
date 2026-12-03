@@ -12,9 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=header-fit-1">
+<link rel="stylesheet" href="hub.css?v=keyboard-nav-1">
 </head>
 <body>
+<a class="skip-campus" href="#campuses" data-i="skipCampus">캠퍼스 목록으로 바로 이동</a>
 <header class="bar site-header">
   <a class="brand" href="./">
     <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5.7 11.8 14.3 8.3 14.3-8.3M20 20.1v16.4M12.9 7.7l14.2 8.3v8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="27.1" cy="24.2" r="2.2" fill="currentColor"/></svg>
@@ -65,13 +66,13 @@
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
-<main class="campuses" id="campuses">
+<main class="campuses" id="campuses" tabindex="-1">
   <div class="sec-head">
     <div class="section-intro"><p class="section-kicker">WORLD DIRECTORY</p><h2><span data-i="campusTitle">캠퍼스 둘러보기</span> <small id="campusCount"></small></h2><p class="section-sub" data-i="campusIntro">익숙한 곳으로 돌아가거나, 새로운 캠퍼스에서 모험을 시작하세요.</p></div>
-    <div class="filters" role="tablist">
-      <button class="chip on" data-f="all" data-i="fAll">전체</button>
-      <button class="chip" data-f="visited" data-i="fVisited">가 본 곳</button>
-      <button class="chip" data-f="new" data-i="fNew">아직 안 가 본 곳</button>
+    <div class="filters" role="group" aria-label="캠퍼스 필터" id="campusFilters">
+      <button type="button" class="chip on" data-f="all" aria-pressed="true" aria-controls="grid" data-i="fAll">전체</button>
+      <button type="button" class="chip" data-f="visited" aria-pressed="false" aria-controls="grid" data-i="fVisited">가 본 곳</button>
+      <button type="button" class="chip" data-f="new" aria-pressed="false" aria-controls="grid" data-i="fNew">아직 안 가 본 곳</button>
       <label class="sort"><span data-i="sort">정렬</span>
         <select id="sortSel">
           <option value="name" data-i="sName">가나다 순</option>
@@ -170,11 +171,11 @@
 
 <dialog id="galleryDlg" aria-labelledby="gallerySchool"><div class="gallery-dialog-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h3 id="gallerySchool"></h3></div><button class="gallery-close" type="button" data-close><span aria-hidden="true">×</span><span class="sr-only" data-i="done">닫기</span></button></div><div class="gallery-stage"><img id="galleryImage" alt="" decoding="async"><p id="galleryError" data-i="galleryError" hidden>이미지를 불러오지 못했습니다. 원본 출처를 확인해 주세요.</p><button id="galleryPrev" type="button" class="gallery-arrow prev" aria-label="Previous image">‹</button><button id="galleryNext" type="button" class="gallery-arrow next" aria-label="Next image">›</button><span id="galleryPage" class="gallery-page" aria-live="polite"></span></div><div class="gallery-caption"><div><b id="galleryCaption"></b><small id="galleryKind"></small></div><a id="gallerySource" target="_blank" rel="noopener" data-i="gallerySource">원본 캡처 출처</a></div><div id="galleryThumbs" class="gallery-thumbs"></div><div class="gallery-bottom"><p class="activity-note" data-i="galleryNote">배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.</p><a id="galleryPlay" class="btn primary" href="#"><span data-i="play">플레이</span> →</a></div></dialog>
 
-<dialog id="passDlg">
+<dialog id="passDlg" aria-labelledby="passportTitle">
   <form method="dialog" class="pass">
     <div class="pass-cover">
       <span data-i="passCover">CAMPUS PASSPORT</span>
-      <b data-i="passport">캠퍼스 여권</b>
+      <b id="passportTitle" data-i="passport">캠퍼스 여권</b>
     </div>
     <label class="field"><span data-i="pName">이름 (12자)</span><input id="pName" maxlength="12" autocomplete="off"></label>
     <div class="field"><span data-i="pColor">색</span><div id="pColors" class="swatches"></div></div>
@@ -185,15 +186,15 @@
   </form>
 </dialog>
 
-<dialog id="addDlg">
+<dialog id="addDlg" aria-labelledby="addTitle" aria-describedby="addDescription">
   <form class="add" id="addForm">
     <div class="add-head">
       <div>
         <p class="eyebrow" data-i="addEyebrow">NEW CAMPUS</p>
-        <h3 data-i="addTitle">우리 학교 추가하기</h3>
-        <p class="add-sub" data-i="addSub">학교 이름과 캠퍼스의 특징을 알려 주세요. GitHub에 공개 제안으로 등록해 함께 개발할 수 있습니다.</p>
+        <h3 id="addTitle" data-i="addTitle">우리 학교 추가하기</h3>
+        <p class="add-sub" id="addDescription" data-i="addSub">학교 이름과 캠퍼스의 특징을 알려 주세요. GitHub에 공개 제안으로 등록해 함께 개발할 수 있습니다.</p>
       </div>
-      <button type="button" class="x" data-close aria-label="close">×</button>
+      <button type="button" class="x" data-close aria-label="닫기" id="addClose">×</button>
     </div>
     <div class="add-body">
       <div class="add-fields">
@@ -231,7 +232,7 @@
 
 <script src="emblem.js"></script>
 <script src="passport.js"></script>
-<script src="hub.js?v=header-fit-1"></script>
+<script src="hub.js?v=keyboard-nav-1"></script>
 <script src="player-photos.js?v=1"></script>
 </body>
 </html>

@@ -787,3 +787,8 @@ body::before{background:none}
   .site-header .header-actions{gap:4px}
   .site-header .header-menu-toggle{width:34px;height:36px}
 }
+
+/* Keyboard-only shortcut: visible on focus, not in the regular header layout. */
+.skip-campus{position:fixed;z-index:10000;top:12px;left:12px;max-width:calc(100vw - 24px);padding:12px 18px;border:2px solid var(--stamp);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;transform:translateY(calc(-100% - 24px));}
+.skip-campus:focus{transform:none;outline:3px solid var(--stamp);outline-offset:3px;}
+#campuses:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px;}

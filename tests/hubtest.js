@@ -35,6 +35,14 @@ const [url = "http://localhost:8000/", out = "/tmp/hub"] = process.argv.slice(2)
     }
     await p.setViewportSize(vp);
     if (await p.evaluate(() => document.documentElement.lang)!=="ko") await p.locator("#langBtn").click();
+    await p.locator(".skip-campus").focus();
+    await p.keyboard.press("Enter");
+    if (!(await p.locator("#campuses").evaluate(el=>document.activeElement===el))) errs.push(n+": skip link focus");
+    for (const f of ["visited","new","all"]) {
+      await p.locator(`#campusFilters [data-f="${f}"]`).click();
+      const pressed = await p.locator("#campusFilters [aria-pressed=true]").evaluateAll(els=>els.map(el=>el.dataset.f));
+      if (pressed.length!==1 || pressed[0]!==f) errs.push(n+": filter state "+f);
+    }
 
     if (!(await p.locator("#updates").count()) || !(await p.locator("#contribution-log").count())) errs.push(n + ": activity sections missing");
     const feedOptions = await p.locator("#feedCampus option").count();
