@@ -7,7 +7,7 @@
   var LOBBY = new URLSearchParams(location.search).get("lobby") || window.UNIV_LOBBY || "";
   /* 월드 서버(univ-world)의 GET /presence: 지금 캠퍼스별 접속자 수와 이번 주 캠퍼스 방문 수(같은 여권은 캠퍼스마다 한 번). 로비가 없을 때 30초마다 읽는다. ?world=off 로 끈다. */
   var WORLD = new URLSearchParams(location.search).get("world") || window.UNIV_WORLD || "https://univ-world.youngjae4yu.workers.dev";
-  var visits = null;
+  var visits = null, presenceState = "idle";
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var store = {
@@ -133,6 +133,8 @@
     upd: ["현황 갱신", "Status updated"],
     nextGo: ["다음 행선지로 {s} 어때요?", "How about {s} next?"], allDone: ["모든 캠퍼스 도장을 모았어요!", "You collected every campus stamp!"],
     online: ["지금 {#}명이 캠퍼스를 걷고 있어요.", "{#} people are walking campuses right now."],
+    onlineZero: ["지금 접속 중인 플레이어가 없어요.", "No players online right now."],
+    onlineUnavailable: ["실시간 접속 현황을 확인할 수 없어요. 게임은 개별 캠퍼스에서 이용할 수 있습니다.", "Live presence is unavailable. You can still open the individual campus games."],
     namePh: ["예: 관악새내기", "e.g. Freshie"],
     addCardT: ["다음 캠퍼스는 우리 학교","Your campus could be next"], addCardP: ["새로운 캠퍼스를 제안하거나 직접 개발에 참여해 보세요.","Suggest a new campus or help build it yourself."],
     addEyebrow: ["NEW CAMPUS", "NEW CAMPUS"], addTitle: ["우리 학교 추가하기", "Add your school"],
@@ -438,15 +440,14 @@
     rows.forEach(function (r) { total += r.n; });
     var have = games.some(function (g) { return status[g.repo] && typeof status[g.repo].week === "number"; });
     var target = Math.max(100, Math.ceil(total / 100) * 100 + (total % 100 ? 0 : 100));
-    var online = 0; Object.keys(counts).forEach(function (k) { online += counts[k]; });
     $("wkAll").innerHTML = '<div class="wk-top"><b>' + esc(t("wkAll")) + "</b></div>" +
       (have ? '<h3>' + total.toLocaleString() + ' <small>/ ' + target.toLocaleString() + "</small></h3><p>" + esc(t("wkAllSub")) + "</p>" +
         '<div class="wk-bar all"><i style="width:' + Math.round(100 * total / target) + '%"></i></div>' +
         '<p class="wk-each">' + esc(t("wkEach")) + "</p>" +
         (total ? '<div class="wk-chips">' + rows.filter(function (r) { return r.n > 0; }).map(function (r) { return '<a href="#campuses" class="wk-chip n" style="--c:' + r.g.color + '">' + esc(g18(r.g).short) + " <b>" + r.n + "</b></a>"; }).join("") + "</div>" : '<p class="wk-each">' + esc(t("wkNone")) + "</p>")
         : '<p>' + esc(t("wkAllSub")) + "</p>") +
-      (online ? '<p class="wk-online"><span class="live"></span>' + esc(fmt("wkOnline", online)) + "</p>" : "") +
-      (visits && visits.total ? '<p class="wk-visits" title="' + esc(t("wkVisitsSub")) + '">🚶 ' + esc(fmt("wkVisits", visits.total)) + "</p>" : "");
+      '<div id="wkPresence"></div>';
+    drawWeekPresence();
   }
   function drawUpdated() { var gen = window.__generated; $("updated").textContent = gen ? t("upd") + ": " + ago(gen) : ""; }
 
@@ -514,7 +515,7 @@
   $("feedAiOnly").addEventListener("change",function(){feedLimit=8;drawFeed();});
   $("workshopFilter").addEventListener("change",drawWorkshop);
 
-  function drawAll() { applyText(); drawStats(); drawMap(); drawMarquee(); drawCards(); drawRequests(); drawCollab(); drawWeek(); drawUpdated(); paintPass(); drawFeed(); drawWorkshop(); drawGallery(); }
+  function drawAll() { applyText(); drawPresence(); drawStats(); drawMap(); drawMarquee(); drawCards(); drawRequests(); drawCollab(); drawWeek(); drawUpdated(); paintPass(); drawFeed(); drawWorkshop(); drawGallery(); }
   function redrawLive() { drawStats(); drawMap(); drawCards(); drawWeek(); paintPass(); }
 
   /* ---------- 여권 ---------- */
@@ -697,6 +698,39 @@
     var m = /github\.com\/([^/]+\/[^/]+)/.exec(url); if (!m) return;
     cached("univ.tpl", 60 * 60 * 1000, "https://api.github.com/repos/" + m[1]).then(function (r) { if (r && !r.private) template = r.html_url; }).catch(function () {});
   }
+  /* 접속 현황은 미확인, 확인 완료, 연결 오류를 구분한다. 숫자만 갱신해 주간 도전 링크의 포커스를 보존한다. */
+  function onlineTotal() {
+    return Object.keys(counts).reduce(function (sum, k) { return sum + counts[k]; }, 0);
+  }
+  function drawPresence() {
+    var el = $("mpText"), total = onlineTotal();
+    if (!el) return;
+    if (presenceState === "ready" && total > 0) {
+      el.innerHTML = '<span class="live" aria-hidden="true"></span>' + esc(fmt("online", total));
+    } else {
+      el.textContent = t(presenceState === "ready" ? "onlineZero" : presenceState === "unavailable" ? "onlineUnavailable" : "mpSoon");
+    }
+  }
+  function drawWeekPresence() {
+    var el = $("wkPresence");
+    if (!el) return;
+    var total = onlineTotal();
+    el.innerHTML = (presenceState === "ready" ? '<p class="wk-online">' + (total ? '<span class="live" aria-hidden="true"></span>' : "") + esc(fmt("wkOnline", total)) + "</p>" : "") +
+      (visits ? '<p class="wk-visits" title="' + esc(t("wkVisitsSub")) + '">🚶 ' + esc(fmt("wkVisits", visits.total)) + "</p>" : "");
+  }
+  function updatePresence(raw, week) {
+    var valid = raw && typeof raw === "object" && !Array.isArray(raw) &&
+      Object.keys(raw).every(function (k) { return Number.isSafeInteger(raw[k]) && raw[k] >= 0; });
+    var next = {};
+    if (valid) Object.keys(raw).sort().forEach(function (k) { if (raw[k] > 0 && byId(k)) next[k] = raw[k]; });
+    var changed = JSON.stringify(next) !== JSON.stringify(counts);
+    counts = next;
+    presenceState = valid ? "ready" : "unavailable";
+    visits = valid && week && Number.isSafeInteger(week.total) && week.total >= 0 ? { total: week.total } : null;
+    drawPresence();
+    if (changed) { drawMap(); drawCards(); }
+    drawWeekPresence();
+  }
   function lobby() {
     if (!LOBBY || !window.WebSocket) return;
     var ws, retry = 0;
@@ -705,14 +739,9 @@
       ws.onopen = function () { retry = 0; var p = Passport.get(); ws.send(JSON.stringify({ t: "hello", pid: p.id, name: p.name, color: p.color, at: "hub" })); };
       ws.onmessage = function (e) {
         var m; try { m = JSON.parse(e.data); } catch (x) { return; }
-        if (m.t === "counts" && m.c && typeof m.c === "object") {
-          counts = {}; var total = 0;
-          Object.keys(m.c).forEach(function (k) { var n = m.c[k] | 0; if (n > 0 && byId(k)) { counts[k] = n; total += n; } });
-          $("mpText").innerHTML = '<span class="live"></span>' + esc(fmt("online", total));
-          drawMap(); drawCards(); drawWeek();
-        }
+        if (m && m.t === "counts") updatePresence(m.c, null);
       };
-      ws.onclose = function () { setTimeout(open, Math.min(60000, 2000 * Math.pow(2, retry++))); };
+      ws.onclose = function () { updatePresence(null, null); setTimeout(open, Math.min(60000, 2000 * Math.pow(2, retry++))); };
     }
     open();
   }
@@ -723,15 +752,9 @@
     function poll() {
       if (busy || document.hidden) return; busy = true;
       fetch(WORLD.replace(/\/$/, "") + "/presence", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
-        busy = false; if (!m || typeof m.schools !== "object") return;
-        var c = {}, total = 0;
-        Object.keys(m.schools).forEach(function (k) { var n = m.schools[k] | 0; if (n > 0 && byId(k)) { c[k] = n; total += n; } });
-        visits = m.week && typeof m.week.total === "number" ? m.week : null;
-        var changed = JSON.stringify(c) !== JSON.stringify(counts); counts = c;
-        if (total) $("mpText").innerHTML = '<span class="live"></span>' + esc(fmt("online", total));
-        if (changed) { drawMap(); drawCards(); }
-        drawWeek();
-      }).catch(function () { busy = false; });
+        busy = false;
+        updatePresence(m && m.schools, m && m.week);
+      }).catch(function () { busy = false; updatePresence(null, null); });
     }
     poll(); setInterval(poll, 30000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
