@@ -7,7 +7,7 @@
   var LOBBY = new URLSearchParams(location.search).get("lobby") || window.UNIV_LOBBY || "";
   /* 월드 서버(univ-world)의 GET /presence: 지금 캠퍼스별 접속자 수와 이번 주 캠퍼스 방문 수(같은 여권은 캠퍼스마다 한 번). 로비가 없을 때 30초마다 읽는다. ?world=off 로 끈다. */
   var WORLD = new URLSearchParams(location.search).get("world") || window.UNIV_WORLD || "https://univ-world.youngjae4yu.workers.dev";
-  var visits = null, presenceState = "idle";
+  var visits = null, presenceState = "idle", plaza = {}; // plaza: 캠퍼스별 광장 방 인원(/presence plaza)
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var store = {
@@ -106,6 +106,7 @@
     wkAll: ["다 같이 목표", "Together goal"], wkAllSub: ["이번 주 모든 캠퍼스에 올라온 업데이트(커밋) 합계", "Updates (commits) pushed to every campus this week"],
     wkEach: ["캠퍼스마다 이번 주 업데이트, 가나다 순", "This week's updates per campus, A to Z"], wkNone: ["아직 이번 주 업데이트가 없어요.", "No updates yet this week."],
     wkOnline: ["지금 캠퍼스에 있는 사람 {#}명", "{#} people on campus now"],
+    plazaJoin: ["👥 광장에 {#}명, 같이 들어가기", "👥 {#} in the plaza, join them"],
     frOn: ["🟢 지금 놀고 있는 친구 {#}명", "🟢 Friends playing now: {#}"], frJoin: ["같이 하기", "Join"], frIn: ["{s}에서", "at {s}"],
     frNone: ["현재 접속 위치를 공유하는 친구가 없어요.", "No friends are sharing their location right now."],
     frLoading: ["친구 접속 현황을 확인하는 중이에요.", "Checking which friends are playing…"],
@@ -363,7 +364,8 @@
     var vars = "--c:" + g.color + ";--c2:" + Emblem.shade(g.color, 0.22) + ";--c3:" + Emblem.shade(g.color, -0.35);
     return '<article class="card' + (g.wip ? " wip" : "") + '" data-id="' + esc(g.id) + '" style="' + vars + '">' +
       '<div class="card-head"><div class="em">' + emb(g, 84) + '</div><div class="body"><div class="cp">' + esc(x.campus) + '</div><div class="nm">' + esc(x.name) + (counts[g.id] ? " (" + counts[g.id] + ")" : "") + '<small>' + esc(lang === "en" ? g.ko.name : (g.en && g.en.name)) + '</small></div></div></div>' +
-      '<div class="card-flags">' + (g.wip ? '<span class="wipmark">' + esc(t("wip")) + '</span>' : '') + (got ? '<span class="stampmark">' + esc(t("visited")) + ' ' + new Date(got.first).toISOString().slice(5, 10).replace("-", ".") + '</span>' : '') + '</div>' +
+      '<div class="card-flags">' + (g.wip ? '<span class="wipmark">' + esc(t("wip")) + '</span>' : '') + (got ? '<span class="stampmark">' + esc(t("visited")) + ' ' + new Date(got.first).toISOString().slice(5, 10).replace("-", ".") + '</span>' : '') +
+        (!opt.preview && plaza[g.id] ? '<a class="plazamark" href="' + esc(g.url + "?room=plaza&autojoin=1" + (lang === "en" ? "&lang=en" : "")) + '" data-play="' + g.id + '">' + esc(fmt("plazaJoin", plaza[g.id])) + '</a>' : '') + '</div>' +
       '<div class="lower">' + (opt.preview ? "" : cardGallery(g)) + '<p class="blurb">' + esc(x.blurb || (g.wip ? t("wipBlurb") : "")) + "</p>" +
         (opt.preview ? '<div class="meta"><span class="badge unk">' + esc(t("pvSoon")) + "</span></div>" :
         '<div class="meta">' + badge(s) +
@@ -780,13 +782,15 @@
     el.innerHTML = (presenceState === "ready" ? '<p class="wk-online">' + (total ? '<span class="live" aria-hidden="true"></span>' : "") + esc(fmt("wkOnline", total)) + "</p>" : "") +
       (visits ? '<p class="wk-visits" title="' + esc(t("wkVisitsSub")) + '">🚶 ' + esc(fmt("wkVisits", visits.total)) + "</p>" : "");
   }
-  function updatePresence(raw, week) {
+  function updatePresence(raw, week, rawPlaza) {
     var valid = raw && typeof raw === "object" && !Array.isArray(raw) &&
       Object.keys(raw).every(function (k) { return Number.isSafeInteger(raw[k]) && raw[k] >= 0; });
     var next = {};
     if (valid) Object.keys(raw).sort().forEach(function (k) { if (raw[k] > 0 && byId(k)) next[k] = raw[k]; });
-    var changed = JSON.stringify(next) !== JSON.stringify(counts);
-    counts = next;
+    var nextPlaza = {};
+    if (valid && rawPlaza && typeof rawPlaza === "object") Object.keys(rawPlaza).forEach(function (k) { if (Number.isSafeInteger(rawPlaza[k]) && rawPlaza[k] > 0 && byId(k)) nextPlaza[k] = rawPlaza[k]; });
+    var changed = JSON.stringify(next) !== JSON.stringify(counts) || JSON.stringify(nextPlaza) !== JSON.stringify(plaza);
+    counts = next; plaza = nextPlaza;
     presenceState = valid ? "ready" : "unavailable";
     visits = valid && week && Number.isSafeInteger(week.total) && week.total >= 0 ? { total: week.total } : null;
     drawPresence();
@@ -815,7 +819,7 @@
       if (busy || document.hidden) return; busy = true;
       fetch(WORLD.replace(/\/$/, "") + "/presence", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
         busy = false;
-        updatePresence(m && m.schools, m && m.week);
+        updatePresence(m && m.schools, m && m.week, m && m.plaza);
       }).catch(function () { busy = false; updatePresence(null, null); });
     }
     poll(); setInterval(poll, 30000);
