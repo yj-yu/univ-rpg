@@ -88,7 +88,7 @@
     randomReady: ["배포 확인된 캠퍼스 중 무작위 방문","Visit a random campus with a confirmed deployment"],
     randomUnavailable: ["배포가 확인된 캠퍼스를 기다리고 있어요.","Waiting for a confirmed campus deployment."],
     nextPending: ["아직 방문하지 않은 캠퍼스의 배포가 확인되면 다음 행선지를 추천할게요.","A new destination will be suggested once an unvisited campus has a confirmed deployment."],
-    mapTitle: ["캠퍼스 지도","Campus atlas"], mapnote: ["지도에서 캠퍼스를 선택하세요","Select a campus on the map"], myTrip: ["내 여행길", "My trip"],
+    mapTitle: ["캠퍼스 지도","Campus atlas"], mapnote: ["빈 원은 미리 보기, 금색 원은 방문 기록","Hollow pins: early look. Gold: visited."], myTrip: ["내 여행길", "My trip"],
     campusTitle: ["캠퍼스 둘러보기","Explore campuses"],
     searchLabel: ["학교 검색", "Search campuses"], searchPh: ["학교 이름, 약칭, 캠퍼스 검색", "Search school, abbreviation or campus"], searchCount: ["{#}개 캠퍼스", "{#} campuses"], searchEmpty: ["조건에 맞는 캠퍼스가 없어요.", "No campuses match your filters."], searchEmptyHint: ["검색어를 바꾸거나 모든 캠퍼스를 다시 살펴보세요.", "Try another search or return to all campuses."], resetSearch: ["검색 및 필터 초기화", "Reset search and filters"],
     mpTitle: ["캠퍼스와 캠퍼스를 연결하는 세계","A world connecting campuses"],
@@ -245,6 +245,7 @@
     var target = key.reset ? $("resetCampusSearch") : key.add ? grid.querySelector(".add-card") : card && (card.querySelector(key.action) || card.querySelector(".play"));
     restoreFocus(target || $("campusSearch"));
   }
+  function mapPinLabel(g) { return g18(g).name + " / " + t(playLabel(g)); }
   function drawMap() {
     if (!geo) return;
     var svg = $("map"), p = Passport.get(), h = "";
@@ -257,13 +258,13 @@
     games.filter(function (g) { return !g.mapInset; }).forEach(function (g) {
       var q = pt(g), o = proj(g.lon, g.lat), lb = LABEL[g.id] || [12, 5, "start"];
       if (NUDGE[g.id]) h += '<line class="lead" x1="' + o[0].toFixed(1) + '" y1="' + o[1].toFixed(1) + '" x2="' + q[0] + '" y2="' + q[1] + '"/>';
-      h += '<g class="pin' + (g.wip ? " wip" : "") + (p.stamps[g.id] ? " visited" : "") + (visible(g) ? "" : " dim") + '" data-id="' + g.id + '" style="--c:' + g.color + '" tabindex="0" role="link" aria-label="' + esc(g18(g).name) + '">' +
+      h += '<g class="pin' + (canRecommend(g) ? "" : " wip") + (p.stamps[g.id] ? " visited" : "") + (visible(g) ? "" : " dim") + '" data-id="' + g.id + '" style="--c:' + g.color + '" tabindex="0" role="link" aria-label="' + esc(mapPinLabel(g)) + '"><title>' + esc(mapPinLabel(g)) + '</title>' +
         '<circle class="halo" cx="' + q[0] + '" cy="' + q[1] + '" r="18"/><circle class="dot" cx="' + q[0] + '" cy="' + q[1] + '" r="8"/>' +
         '<text x="' + (q[0] + lb[0]) + '" y="' + (q[1] + lb[1]) + '" text-anchor="' + lb[2] + '">' + esc(g18(g).short) + (counts[g.id] ? " 👥" + counts[g.id] : "") + "</text></g>";
     });
     insets.forEach(function (g, i) {
       var y = geo.h + 7 + i * 55, x = 85, w = geo.w - 120;
-      h += '<g class="pin overseas' + (p.stamps[g.id] ? ' visited' : '') + (visible(g) ? '' : ' dim') + '" data-id="' + esc(g.id) + '" style="--c:' + g.color + '" tabindex="0" role="link" aria-label="' + esc(g18(g).name) + '">' +
+      h += '<g class="pin overseas' + (canRecommend(g) ? '' : ' wip') + (p.stamps[g.id] ? ' visited' : '') + (visible(g) ? '' : ' dim') + '" data-id="' + esc(g.id) + '" style="--c:' + g.color + '" tabindex="0" role="link" aria-label="' + esc(mapPinLabel(g)) + '"><title>' + esc(mapPinLabel(g)) + '</title>' +
         '<rect class="inset-bg" x="' + x + '" y="' + y + '" width="' + w + '" height="45" rx="9"/>' +
         '<circle class="dot" cx="' + (x + 23) + '" cy="' + (y + 22) + '" r="7"/>' +
         '<text class="inset-name" x="' + (x + 40) + '" y="' + (y + 19) + '">' + esc(g18(g).name) + '</text>' +
@@ -296,7 +297,7 @@
     random.setAttribute("aria-label", random.title);
   }
   function drawMarquee() {
-    var one = games.slice().sort(byName).map(function (g) { return '<a href="' + esc(g.url) + '" data-play="' + g.id + '" title="' + esc(g18(g).name) + '">' + emb(g, 96) + "</a>"; }).join("");
+    var one = games.slice().sort(byName).map(function (g) { return '<a tabindex="-1" href="' + esc(g.url) + '" data-play="' + g.id + '" title="' + esc(mapPinLabel(g)) + '">' + emb(g, 96) + "</a>"; }).join("");
     $("marquee").innerHTML = one + one;
   }
   function badge(s) {
