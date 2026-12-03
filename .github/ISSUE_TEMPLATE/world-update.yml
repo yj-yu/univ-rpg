@@ -1,0 +1,40 @@
+name: "에타버스 사진 및 건의 / World update"
+description: "캠퍼스 사진, 지도 수정, 건물과 게임 콘텐츠를 제안합니다."
+title: "[World update] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        에타버스에 기여해 주셔서 감사합니다. 이 이슈는 공개됩니다.
+        직접 촬영하거나 공유할 권한이 있는 사진만 첨부해 주세요. 얼굴, 차량번호, 개인정보, 비공개 공간이 노출된 자료는 제외해 주세요.
+        AI 관리자는 자료를 검토하며 모든 제안의 반영을 보장하지 않습니다.
+  - type: input
+    id: campus
+    attributes:
+      label: "학교 및 캠퍼스 / Campus"
+      placeholder: "예: 서울대학교 관악캠퍼스"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "사진과 건의 / Photos and suggestions"
+      description: "어느 장소를 어떻게 바꾸면 좋을지 적고, 사진은 이 칸에 첨부해 주세요. 사진 출처와 촬영 위치를 함께 알려 주세요."
+      placeholder: "장소, 현재 게임과 실제의 차이, 제안 내용"
+    validations:
+      required: true
+  - type: input
+    id: credit_name
+    attributes:
+      label: "공개 기여자 이름 (선택) / Credit name (optional)"
+      description: "실제 반영된 경우 이 이름으로 크레딧에 표기하는 데 동의하면 작성해 주세요. 비워 두면 별도의 이름을 표시하지 않습니다."
+      placeholder: "닉네임 또는 GitHub 사용자명"
+    validations:
+      required: false
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: "공개 제출 확인 / Public submission"
+      options:
+        - label: "공개 이슈임을 이해하고, 제출 자료를 공유할 권한이 있으며 민감한 개인정보를 포함하지 않았습니다."
+          required: true

@@ -1,0 +1,1216 @@
+{
+ "owner": "yj-yu",
+ "hub": "univ-rpg",
+ "template": "https://github.com/yj-yu/univ-rpg-template",
+ "games": [
+  {
+   "id": "kangwon",
+   "repo": "kangwon-rpg",
+   "url": "https://yj-yu.github.io/kangwon-rpg/",
+   "lon": 127.7448,
+   "lat": 37.8672,
+   "color": "#00539f",
+   "ko": {
+    "short": "강원대",
+    "name": "강원대학교",
+    "campus": "춘천캠퍼스",
+    "blurb": "연적지 벚꽃길과 봉의산을 품은 춘천의 캠퍼스."
+   },
+   "en": {
+    "short": "Kangwon",
+    "name": "Kangwon National University",
+    "campus": "Chuncheon campus",
+    "blurb": "A Chuncheon campus with the Yeonjeokji cherry path and Bongeuisan behind it."
+   },
+   "emblem": {
+    "motif": "blossom",
+    "since": 1947
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Logo_of_kangwon_national_university.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_kangwon_national_university.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "gknu",
+   "repo": "gknu-rpg",
+   "url": "https://yj-yu.github.io/gknu-rpg/",
+   "lon": 128.7716,
+   "lat": 36.5428,
+   "color": "#00539f",
+   "ko": {
+    "short": "경국대",
+    "name": "국립경국대학교",
+    "campus": "안동캠퍼스",
+    "blurb": "하회마을의 도시 안동, 송천동 언덕 위 캠퍼스를 걸어요.",
+    "sort": "경국대학교"
+   },
+   "en": {
+    "short": "GKNU",
+    "name": "Gyeongkuk National University",
+    "campus": "Andong campus",
+    "blurb": "Walk the hillside Songcheon-dong campus in Andong, the city of Hahoe village."
+   },
+   "emblem": {
+    "motif": "hanok"
+   },
+   "logo": {
+    "url": "https://www.gknu.ac.kr/data/menuModule/h1/%EA%B5%90%ED%91%9C01.png",
+    "source": "https://www.gknu.ac.kr/main/html.do?menu_idx=84",
+    "license": "공식 상징 페이지 원본, 별도 이용 허락 미확인"
+   }
+  },
+  {
+   "id": "kyungpook",
+   "repo": "kyungpook-rpg",
+   "url": "https://yj-yu.github.io/kyungpook-rpg/",
+   "lon": 128.6104,
+   "lat": 35.8905,
+   "color": "#a4123f",
+   "ko": {
+    "short": "경북대",
+    "name": "경북대학교",
+    "campus": "대구캠퍼스",
+    "blurb": "일청담을 산책하고 캠퍼스 길을 달리는 차에 올라타 보세요."
+   },
+   "en": {
+    "short": "Kyungpook",
+    "name": "Kyungpook National University",
+    "campus": "Daegu campus",
+    "blurb": "Stroll around Ilcheongdam pond and hop into the cars cruising the campus roads."
+   },
+   "emblem": {
+    "motif": "pond",
+    "since": 1946
+   },
+   "logoSource": {
+    "url": "https://www.knu.ac.kr/wbbs/wbbs/contents/index.action?menu_idx=194&menu_url=intro%2Fabout04",
+    "note": "외부 사용 허가 필요"
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Knuemblem00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Knuemblem00.jpg",
+    "license": "CC BY 4.0 (Commons file page)"
+   }
+  },
+  {
+   "id": "gnu",
+   "repo": "gnu-rpg",
+   "url": "https://yj-yu.github.io/gnu-rpg/",
+   "lon": 128.0993,
+   "lat": 35.1546,
+   "color": "#0a3d91",
+   "ko": {
+    "short": "경상국립대",
+    "name": "경상국립대학교",
+    "campus": "가좌캠퍼스",
+    "blurb": "진주 가좌동의 넓은 캠퍼스. 농대 실습지까지 걸어가 보세요."
+   },
+   "en": {
+    "short": "GNU",
+    "name": "Gyeongsang National University",
+    "campus": "Gajwa campus",
+    "blurb": "A wide campus in Jinju. Walk all the way out to the farm fields."
+   },
+   "emblem": {
+    "motif": "sprout",
+    "since": 1948
+   },
+   "logo": {
+    "url": "https://www.gnu.ac.kr/images/web/main/sub_cnt/img_symbol.png",
+    "source": "https://www.gnu.ac.kr/main/cm/cntnts/cntntsView.do?cntntsId=6225&mi=13278",
+    "license": "공식 심벌마크 안내 원본, 디자인 변경 금지"
+   }
+  },
+  {
+   "id": "kongju",
+   "repo": "kongju-rpg",
+   "url": "https://yj-yu.github.io/kongju-rpg/",
+   "lon": 127.1416,
+   "lat": 36.4697,
+   "color": "#00569c",
+   "ko": {
+    "short": "공주대",
+    "name": "국립공주대학교",
+    "campus": "신관캠퍼스",
+    "blurb": "금강 가까운 신관캠퍼스, 백제의 도시 공주에서 듣는 강의.",
+    "sort": "공주대학교"
+   },
+   "en": {
+    "short": "Kongju",
+    "name": "Kongju National University",
+    "campus": "Singwan campus",
+    "blurb": "The Singwan campus by the Geumgang river, in the old Baekje city of Gongju."
+   },
+   "emblem": {
+    "motif": "hanok",
+    "since": 1948
+   },
+   "logoSource": {
+    "url": "https://insa.kongju.ac.kr/KNU/16661/subview.do",
+    "note": "디자인 자료 공유 안내 확인, 단독 원본 URL 미확보"
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/KNU_Logo_2013.png",
+    "source": "https://commons.wikimedia.org/wiki/File:KNU_Logo_2013.png",
+    "license": "CC BY-SA 3.0 (Commons file page)"
+   }
+  },
+  {
+   "id": "kunsan",
+   "repo": "kunsan-rpg",
+   "url": "https://yj-yu.github.io/kunsan-rpg/",
+   "lon": 126.6849,
+   "lat": 35.9452,
+   "color": "#004a99",
+   "ko": {
+    "short": "군산대",
+    "name": "국립군산대학교",
+    "campus": "미룡캠퍼스",
+    "blurb": "은파호수 옆 미룡동 캠퍼스, 바다와 새만금이 가까운 학교.",
+    "sort": "군산대학교"
+   },
+   "en": {
+    "short": "KSNU",
+    "name": "Kunsan National University",
+    "campus": "Miryong campus",
+    "blurb": "A Miryong-dong campus beside Eunpa Lake, close to the sea and Saemangeum."
+   },
+   "emblem": {
+    "motif": "leaf",
+    "since": 1947
+   },
+   "logoSource": {
+    "url": "https://www.kunsan.ac.kr/index.kunsan?cpath=&menuCd=DOM_000000102009002002&sso=ok",
+    "note": "공공누리 적용 안 함, 외부 사용 조건 확인 필요"
+   },
+   "logo": {
+    "url": "https://www.kunsan.ac.kr/images/001kunsan/new_main/common/logo.png",
+    "source": "https://www.kunsan.ac.kr/",
+    "license": "공식 홈페이지 머리글 로고, 별도 이용 허락 미확인"
+   }
+  },
+  {
+   "id": "kumoh",
+   "repo": "kumoh-rpg",
+   "url": "https://yj-yu.github.io/kumoh-rpg/",
+   "lon": 128.3926,
+   "lat": 36.1458,
+   "color": "#0054a6",
+   "ko": {
+    "short": "금오공대",
+    "name": "국립금오공과대학교",
+    "campus": "양호캠퍼스",
+    "blurb": "정문 옆 금오지와 언덕 위 공학관, 낙동강 쪽 대운동장까지. 차 타고 셔틀 알바도 해요.",
+    "sort": "금오공과대학교"
+   },
+   "en": {
+    "short": "Kumoh",
+    "name": "Kumoh National Institute of Technology",
+    "campus": "Yangho campus",
+    "blurb": "Geumoji pond by the gate, engineering halls up the hill and the big field toward the Nakdong river. Drive or take a shuttle job."
+   },
+   "emblem": {
+    "motif": "tower",
+    "since": 1979
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Logo_of_kumoh_national_institute_of_technology.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_kumoh_national_institute_of_technology.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "dgist",
+   "repo": "dgist-rpg",
+   "url": "https://yj-yu.github.io/dgist-rpg/",
+   "lon": 128.4553,
+   "lat": 35.6965,
+   "color": "#004b8d",
+   "ko": {
+    "short": "DGIST",
+    "name": "대구경북과학기술원",
+    "campus": "달성 본원",
+    "blurb": "대구 테크노폴리스의 캠퍼스, 한 지붕 아래 이어진 학부동을 걸어요.",
+    "sort": "디지스트"
+   },
+   "en": {
+    "short": "DGIST",
+    "name": "Daegu Gyeongbuk Institute of Science and Technology",
+    "campus": "Dalseong campus",
+    "blurb": "A campus in Daegu Technopolis where the undergraduate halls connect under one roof."
+   },
+   "emblem": {
+    "motif": "star",
+    "since": 2004
+   },
+   "logo": {
+    "url": "https://www.studyinkorea.go.kr/file/imgpreview3.do?filename=635&orgfilename=100122",
+    "source": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?univCd=100122",
+    "license": "정부 운영 대학 소개의 실제 로고 원본, 별도 재사용 허락 미확인"
+   }
+  },
+  {
+   "id": "mokpo",
+   "repo": "mokpo-rpg",
+   "url": "https://yj-yu.github.io/mokpo-rpg/",
+   "lon": 126.4428,
+   "lat": 34.9133,
+   "color": "#005eb8",
+   "ko": {
+    "short": "목포대",
+    "name": "국립목포대학교",
+    "campus": "도림캠퍼스",
+    "blurb": "영산강 건너 무안 청계캠퍼스, 너른 들판 사이로 이어지는 길.",
+    "sort": "목포대학교"
+   },
+   "en": {
+    "short": "MNU",
+    "name": "Mokpo National University",
+    "campus": "Dorim campus",
+    "blurb": "The Cheonggye campus in Muan across the Yeongsan river, roads running through open fields."
+   },
+   "emblem": {
+    "motif": "sprout",
+    "since": 1946
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Mokpo_National_University_logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Mokpo_National_University_logo.png",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "mmu",
+   "repo": "mmu-rpg",
+   "url": "https://yj-yu.github.io/mmu-rpg/",
+   "lon": 126.3893,
+   "lat": 34.7928,
+   "color": "#003c71",
+   "ko": {
+    "short": "목포해양대",
+    "name": "국립목포해양대학교",
+    "campus": "해양캠퍼스",
+    "blurb": "목포 앞바다를 낀 해양대, 실습선과 해사 훈련장을 둘러봐요.",
+    "sort": "목포해양대학교"
+   },
+   "en": {
+    "short": "MMU",
+    "name": "Mokpo National Maritime University",
+    "campus": "Mokpo campus",
+    "blurb": "A maritime campus on the Mokpo shore with training ships and drill grounds."
+   },
+   "emblem": {
+    "motif": "seaside",
+    "since": 1950
+   },
+   "logoSource": {
+    "url": "https://www.mmu.ac.kr/",
+    "note": "공식 사이트, 상징 원본 추가 확인 필요"
+   },
+   "logo": {
+    "url": "https://www.mmu.ac.kr/images/main/main/logo.png",
+    "source": "https://www.mmu.ac.kr/",
+    "license": "공식 홈페이지 머리글 로고, 별도 이용 허락 미확인"
+   }
+  },
+  {
+   "id": "pknu",
+   "repo": "pknu-rpg",
+   "url": "https://yj-yu.github.io/pknu-rpg/",
+   "lon": 129.1035,
+   "lat": 35.1335,
+   "color": "#005bac",
+   "ko": {
+    "short": "부경대",
+    "name": "국립부경대학교",
+    "campus": "대연캠퍼스",
+    "blurb": "광안대교가 보이는 대연캠퍼스에서 바다 냄새 맡으며 수업 들으러 가요.",
+    "sort": "부경대학교"
+   },
+   "en": {
+    "short": "PKNU",
+    "name": "Pukyong National University",
+    "campus": "Daeyeon campus",
+    "blurb": "Walk to class on the Daeyeon campus with Gwangan Bridge and sea air in view."
+   },
+   "emblem": {
+    "motif": "seaside",
+    "since": 1941
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Pknu_title.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pknu_title.jpg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "pnu",
+   "repo": "pnu-rpg",
+   "url": "https://yj-yu.github.io/pnu-rpg/",
+   "lon": 129.0793,
+   "lat": 35.2342,
+   "color": "#005baa",
+   "ko": {
+    "short": "부산대",
+    "name": "부산대학교",
+    "campus": "부산캠퍼스",
+    "blurb": "금정산 자락의 비탈 캠퍼스. 오르막을 오르다 보면 다리가 먼저 레벨업합니다."
+   },
+   "en": {
+    "short": "PNU",
+    "name": "Pusan National University",
+    "campus": "Busan campus",
+    "blurb": "A hillside campus below Geumjeongsan. Your legs level up before you do."
+   },
+   "emblem": {
+    "motif": "seaside",
+    "since": 1946
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Pusan_national_university_logotype.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pusan_national_university_logotype.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "seoultech",
+   "repo": "seoultech-rpg",
+   "url": "https://yj-yu.github.io/seoultech-rpg/",
+   "lon": 127.077,
+   "lat": 37.6316,
+   "color": "#1a3b73",
+   "ko": {
+    "short": "서울과기대",
+    "name": "서울과학기술대학교",
+    "campus": "공릉캠퍼스",
+    "blurb": "붕어방 연못과 옛 철길이 지나는 공릉동 캠퍼스, 과학관과 창학관 사이를 누벼요."
+   },
+   "en": {
+    "short": "SeoulTech",
+    "name": "Seoul National University of Science and Technology",
+    "campus": "Gongneung campus",
+    "blurb": "A Gongneung campus with the Bungeobang pond and an old rail line running past the science halls."
+   },
+   "emblem": {
+    "motif": "tower",
+    "since": 1910
+   },
+   "logoSource": {
+    "url": "https://www.seoultech.ac.kr/intro/symbol/logo/symbol",
+    "note": "외부 사용 사전 문의 필요"
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Seoultech_LOGO.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoultech_LOGO.png",
+    "license": "Public domain (Commons file page)"
+   }
+  },
+  {
+   "id": "snu",
+   "repo": "gwanak-rpg",
+   "url": "https://yj-yu.github.io/gwanak-rpg/",
+   "lon": 126.952,
+   "lat": 37.46,
+   "color": "#0f2d69",
+   "mp": true,
+   "ko": {
+    "short": "서울대",
+    "name": "서울대학교",
+    "campus": "관악캠퍼스",
+    "blurb": "관악 RPG. 가장 먼저 시작한 원조. 학생, 교수, 교직원, 등산객으로 관악을 누비고, 셔틀과 학식과 함께 걷는 친구들까지."
+   },
+   "en": {
+    "short": "SNU",
+    "name": "Seoul National University",
+    "campus": "Gwanak campus",
+    "blurb": "Gwanak RPG, the one that started it all. Walk Gwanak as a student, professor, staff member or hiker, with shuttles, cafeterias and friends online."
+   },
+   "emblem": {
+    "motif": "mountain",
+    "since": 1946
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Seoul_national_university_logotype.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul_national_university_logotype.svg",
+    "license": "PD-textlogo (Commons file page)"
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/snu-trail.png",
+     "source": "https://github.com/yj-yu/gwanak-rpg/blob/5a383d3b19e5f88e3838563675e7b171985a36a4/docs/ingame-trail.png",
+     "ko": "관악 캠퍼스와 탐험 UI",
+     "en": "Gwanak campus and exploration UI",
+     "kind": "gameplay"
+    },
+    {
+     "src": "screenshots/snu-hikers.png",
+     "source": "https://github.com/yj-yu/gwanak-rpg/blob/5a383d3b19e5f88e3838563675e7b171985a36a4/docs/ingame-hikers.png",
+     "ko": "캠퍼스 산책과 캐릭터",
+     "en": "Campus paths and characters",
+     "kind": "gameplay"
+    },
+    {
+     "src": "screenshots/snu-food.png",
+     "source": "https://github.com/yj-yu/gwanak-rpg/blob/5a383d3b19e5f88e3838563675e7b171985a36a4/docs/detail-food.png",
+     "ko": "캠퍼스 휴게 공간",
+     "en": "Campus outdoor seating",
+     "kind": "gameplay"
+    }
+   ]
+  },
+  {
+   "id": "uos",
+   "repo": "UOS-rpg",
+   "url": "https://yj-yu.github.io/UOS-rpg/",
+   "lon": 127.0588,
+   "lat": 37.5838,
+   "color": "#0060a9",
+   "mp": true,
+   "ko": {
+    "short": "시립대",
+    "name": "서울시립대학교",
+    "campus": "전농동 캠퍼스",
+    "blurb": "벽돌 세 동과 하늘못, 배봉산 등산로까지. 학식 먹고 빨라지기, 다른 사람과 같이 걷기."
+   },
+   "en": {
+    "short": "UOS",
+    "name": "University of Seoul",
+    "campus": "Jeonnong-dong campus",
+    "blurb": "Three brick halls, the sky pond and the Baebongsan trail. Eat at the cafeteria for a speed boost and walk with others."
+   },
+   "emblem": {
+    "motif": "hall",
+    "since": 1918
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/University_of_Seoul.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:University_of_Seoul.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "sunchon",
+   "repo": "sunchon-rpg",
+   "url": "https://yj-yu.github.io/sunchon-rpg/",
+   "lon": 127.4799,
+   "lat": 34.9688,
+   "color": "#006a4e",
+   "ko": {
+    "short": "순천대",
+    "name": "국립순천대학교",
+    "campus": "순천캠퍼스",
+    "blurb": "순천만 정원의 도시, 연못과 숲길이 많은 석현동 캠퍼스.",
+    "sort": "순천대학교"
+   },
+   "en": {
+    "short": "SCNU",
+    "name": "Sunchon National University",
+    "campus": "Suncheon campus",
+    "blurb": "A Seokhyeon-dong campus full of ponds and wooded paths in the garden city of Suncheon."
+   },
+   "emblem": {
+    "motif": "pond",
+    "since": 1935
+   },
+   "logo": {
+    "url": "https://www.scnu.ac.kr/images/web/SCNU/sub/img_ui1.png",
+    "source": "https://www.scnu.ac.kr/SCNU/cm/cntnts/cntntsView.do?cntntsId=1150&mi=1150",
+    "license": "공식 심벌마크 안내 원본, 별도 이용 허락 미확인"
+   }
+  },
+  {
+   "id": "uw",
+   "repo": "uw-rpg",
+   "url": "https://yj-yu.github.io/uw-rpg/",
+   "lon": -122.308,
+   "lat": 47.655,
+   "color": "#4b2e83",
+   "mapInset": true,
+   "ko": {
+    "short": "UW",
+    "name": "워싱턴대학교",
+    "campus": "시애틀캠퍼스",
+    "blurb": "벚꽃이 피는 쿼드와 대학가 The Ave, 유니버시티 빌리지까지 시애틀의 캠퍼스를 탐험합니다.",
+    "sort": "워싱턴대학교"
+   },
+   "en": {
+    "short": "UW",
+    "name": "University of Washington",
+    "campus": "Seattle campus",
+    "blurb": "Explore Seattle's campus, from the Quad and its cherry blossoms to the Ave and University Village."
+   },
+   "emblem": {
+    "motif": "blossom",
+    "since": 1861
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/University_of_Washington_signature.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:University_of_Washington_signature.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "unist",
+   "repo": "unist-rpg",
+   "url": "https://yj-yu.github.io/unist-rpg/",
+   "lon": 129.1904,
+   "lat": 35.5732,
+   "color": "#005baa",
+   "ko": {
+    "short": "UNIST",
+    "name": "울산과학기술원",
+    "campus": "울산 본원",
+    "blurb": "울산 언양의 산자락 캠퍼스, 호수와 긴 다리를 건너 연구동으로 가요.",
+    "sort": "유니스트"
+   },
+   "en": {
+    "short": "UNIST",
+    "name": "Ulsan National Institute of Science and Technology",
+    "campus": "Ulsan campus",
+    "blurb": "A hillside campus in Eonyang, Ulsan. Cross the lake and the long bridge to the labs."
+   },
+   "emblem": {
+    "motif": "mountain",
+    "since": 2007
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/%EC%9C%A0%EB%8B%88%EC%8A%A4%ED%8A%B8_%EB%A1%9C%EA%B3%A0.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%9C%A0%EB%8B%88%EC%8A%A4%ED%8A%B8_%EB%A1%9C%EA%B3%A0.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "inu",
+   "repo": "inu-rpg",
+   "url": "https://yj-yu.github.io/inu-rpg/",
+   "lon": 126.6332,
+   "lat": 37.3755,
+   "color": "#003d7c",
+   "ko": {
+    "short": "인천대",
+    "name": "인천대학교",
+    "campus": "송도캠퍼스",
+    "blurb": "송도 국제도시 한가운데, 유리 건물 사이로 바닷바람이 부는 캠퍼스."
+   },
+   "en": {
+    "short": "INU",
+    "name": "Incheon National University",
+    "campus": "Songdo campus",
+    "blurb": "A campus in the middle of Songdo, sea wind blowing between glass buildings."
+   },
+   "emblem": {
+    "motif": "tower",
+    "since": 1979
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Logo_of_INCHEON_NATIONAL_UNIVERSITY.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_INCHEON_NATIONAL_UNIVERSITY.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "chonnam",
+   "repo": "chonnam-rpg",
+   "url": "https://yj-yu.github.io/chonnam-rpg/",
+   "lon": 126.9048,
+   "lat": 35.1769,
+   "color": "#00704a",
+   "ko": {
+    "short": "전남대",
+    "name": "전남대학교",
+    "campus": "광주캠퍼스",
+    "blurb": "오월의 기억이 남은 정문에서 출발해 넓은 용지 둘레를 걸어 보세요."
+   },
+   "en": {
+    "short": "Chonnam",
+    "name": "Chonnam National University",
+    "campus": "Gwangju campus",
+    "blurb": "Start at the main gate that remembers May 18 and walk around Yongji pond."
+   },
+   "emblem": {
+    "motif": "gate",
+    "since": 1952
+   },
+   "logoSource": {
+    "url": "https://www.jnu.ac.kr/MainIntro/Symbol/jnuUI",
+    "note": "공식 사용 지침 추가 확인 필요"
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Logo_of_Chonnam_National_University.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Chonnam_National_University.svg",
+    "license": "Public domain (Commons file page)"
+   }
+  },
+  {
+   "id": "jbnu",
+   "repo": "jbnu-rpg",
+   "url": "https://yj-yu.github.io/jbnu-rpg/",
+   "lon": 127.1351,
+   "lat": 35.8467,
+   "color": "#004ea2",
+   "ko": {
+    "short": "전북대",
+    "name": "전북대학교",
+    "campus": "전주캠퍼스",
+    "blurb": "한옥 지붕을 얹은 정문을 지나 건지산 아래 캠퍼스를 탐험합니다."
+   },
+   "en": {
+    "short": "JBNU",
+    "name": "Jeonbuk National University",
+    "campus": "Jeonju campus",
+    "blurb": "Pass the hanok-roofed gate and explore the campus below Geonjisan."
+   },
+   "emblem": {
+    "motif": "hanok",
+    "since": 1947
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Emblem_of_Jeonbuk_National_University.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Jeonbuk_National_University.png",
+    "license": "CC0 1.0 (Commons file page)"
+   }
+  },
+  {
+   "id": "jejunu",
+   "repo": "jejunu-rpg",
+   "url": "https://yj-yu.github.io/jejunu-rpg/",
+   "lon": 126.5619,
+   "lat": 33.455,
+   "color": "#0066b3",
+   "ko": {
+    "short": "제주대",
+    "name": "제주대학교",
+    "campus": "아라캠퍼스",
+    "blurb": "한라산을 등지고 바다를 내려다보는 캠퍼스. 비행기 타고 갈 필요 없어요."
+   },
+   "en": {
+    "short": "Jeju",
+    "name": "Jeju National University",
+    "campus": "Ara campus",
+    "blurb": "Hallasan behind you, the sea below. No flight needed."
+   },
+   "emblem": {
+    "motif": "tangerine",
+    "since": 1952
+   },
+   "logo": {
+    "url": "https://www.studyinkorea.go.kr/file/imgpreview3.do?filename=1325&orgfilename=100360",
+    "source": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?univCd=100360",
+    "license": "정부 운영 대학 소개의 실제 로고 원본, 별도 재사용 허락 미확인"
+   }
+  },
+  {
+   "id": "gist",
+   "repo": "gist-rpg",
+   "url": "https://yj-yu.github.io/gist-rpg/",
+   "lon": 126.8436,
+   "lat": 35.2285,
+   "color": "#a6192e",
+   "ko": {
+    "short": "GIST",
+    "name": "광주과학기술원",
+    "campus": "광주 본원",
+    "blurb": "광주 첨단지구의 연구 캠퍼스, 호수 옆 기숙사와 연구동을 오가요.",
+    "sort": "지스트"
+   },
+   "en": {
+    "short": "GIST",
+    "name": "Gwangju Institute of Science and Technology",
+    "campus": "Gwangju campus",
+    "blurb": "A research campus in Gwangju's Cheomdan district. Go between the lakeside dorms and the labs."
+   },
+   "emblem": {
+    "motif": "tower",
+    "since": 1993
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "changwon",
+   "repo": "changwon-rpg",
+   "url": "https://yj-yu.github.io/changwon-rpg/",
+   "lon": 128.6997,
+   "lat": 35.2441,
+   "color": "#003f88",
+   "ko": {
+    "short": "창원대",
+    "name": "국립창원대학교",
+    "campus": "사림캠퍼스",
+    "blurb": "정병산 아래 사림동 캠퍼스, 언덕길 따라 공대와 도서관을 오가요.",
+    "sort": "창원대학교"
+   },
+   "en": {
+    "short": "CWNU",
+    "name": "Changwon National University",
+    "campus": "Sarim campus",
+    "blurb": "A Sarim-dong campus under Jeongbyeongsan, climbing between the engineering halls and the library."
+   },
+   "emblem": {
+    "motif": "mountain",
+    "since": 1969
+   },
+   "logoSource": {
+    "url": "https://www.changwon.ac.kr/kor/cm/cntnts/cntntsView.do?cntntsId=3297&mi=10093",
+    "note": "2025 신규 UI 확인, 원본 다운로드 검증 실패"
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/%EA%B5%AD%EB%A6%BD%EC%B0%BD%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD%EC%B0%BD%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.png",
+    "license": "CC0 (Commons file page)"
+   }
+  },
+  {
+   "id": "chungnam",
+   "repo": "chungnam-rpg",
+   "url": "https://yj-yu.github.io/chungnam-rpg/",
+   "lon": 127.3478,
+   "lat": 36.37,
+   "color": "#003876",
+   "ko": {
+    "short": "충남대",
+    "name": "충남대학교",
+    "campus": "대덕캠퍼스",
+    "blurb": "KAIST와 담 하나 차이. 걸어서 이웃 캠퍼스로 놀러 갈 날을 기다리는 중."
+   },
+   "en": {
+    "short": "Chungnam",
+    "name": "Chungnam National University",
+    "campus": "Daedeok campus",
+    "blurb": "Right next door to KAIST, waiting for the day you can walk over to visit."
+   },
+   "emblem": {
+    "motif": "leaf",
+    "since": 1952
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Chungnam_National_University_Symbol.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chungnam_National_University_Symbol.jpg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "cbnu",
+   "repo": "cbnu-rpg",
+   "url": "https://yj-yu.github.io/cbnu-rpg/",
+   "lon": 127.4567,
+   "lat": 36.6281,
+   "color": "#a50034",
+   "ko": {
+    "short": "충북대",
+    "name": "충북대학교",
+    "campus": "청주캠퍼스",
+    "blurb": "청주 도심 한가운데, 중문 거리의 맛집 냄새가 담을 넘어오는 캠퍼스."
+   },
+   "en": {
+    "short": "CBNU",
+    "name": "Chungbuk National University",
+    "campus": "Cheongju campus",
+    "blurb": "In the middle of Cheongju, where the food street smells drift over the wall."
+   },
+   "emblem": {
+    "motif": "book",
+    "since": 1951
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Cbnu7.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Cbnu7.png",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "kaist",
+   "repo": "kaist-rpg",
+   "url": "https://yj-yu.github.io/kaist-rpg/",
+   "lon": 127.361,
+   "lat": 36.37,
+   "color": "#004191",
+   "ko": {
+    "short": "KAIST",
+    "name": "KAIST",
+    "campus": "대전 본원",
+    "blurb": "오리연못 거위가 왕이 되는 세계를 플레이어가 함께 만드는 공개 개발 캠퍼스. 차도 몰 수 있어요.",
+    "sort": "카이스트"
+   },
+   "en": {
+    "short": "KAIST",
+    "name": "KAIST",
+    "campus": "Daejeon main campus",
+    "blurb": "An open-development campus where players help build the world, goose kings of the duck pond included. You can drive, too."
+   },
+   "emblem": {
+    "motif": "duck",
+    "since": 1971
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/KAIST_logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:KAIST_logo.svg",
+    "license": "PD-textlogo (Commons file page)"
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/kaist-east.webp",
+     "source": "https://github.com/yj-yu/kaist-rpg/blob/cdaf06f023152d7d077578b6461503f124550c58/docs/realism/e19-main.webp",
+     "ko": "동쪽 캠퍼스 건물 렌더링",
+     "en": "East campus building render",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kaist-north.webp",
+     "source": "https://github.com/yj-yu/kaist-rpg/blob/cdaf06f023152d7d077578b6461503f124550c58/docs/realism/n19-main.webp",
+     "ko": "북쪽 캠퍼스 캐릭터 시점",
+     "en": "North campus character view",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kaist-west.webp",
+     "source": "https://github.com/yj-yu/kaist-rpg/blob/cdaf06f023152d7d077578b6461503f124550c58/docs/realism/w4-1-main.webp",
+     "ko": "서쪽 캠퍼스 산책로",
+     "en": "West campus walkway",
+     "kind": "render"
+    }
+   ]
+  },
+  {
+   "id": "postech",
+   "repo": "postech-rpg",
+   "url": "https://yj-yu.github.io/postech-rpg/",
+   "lon": 129.323,
+   "lat": 36.015,
+   "color": "#b51c48",
+   "ko": {
+    "short": "POSTECH",
+    "name": "포항공과대학교",
+    "campus": "포항캠퍼스",
+    "blurb": "78계단과 지곡회관, 연구동과 기숙사를 잇는 캠퍼스에서 대학 생활을 RPG로 경험합니다.",
+    "sort": "포항공과대학교"
+   },
+   "en": {
+    "short": "POSTECH",
+    "name": "Pohang University of Science and Technology",
+    "campus": "Pohang campus",
+    "blurb": "Explore campus life in Pohang, from the 78 stairs and Jigok Hall to research buildings and residence halls."
+   },
+   "emblem": {
+    "motif": "hall",
+    "since": 1986
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Postech_Logotype.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Postech_Logotype.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "hknu",
+   "repo": "hknu-rpg",
+   "url": "https://yj-yu.github.io/hknu-rpg/",
+   "lon": 127.2643,
+   "lat": 37.0122,
+   "color": "#00704a",
+   "ko": {
+    "short": "한경국립대",
+    "name": "한경국립대학교",
+    "campus": "안성캠퍼스",
+    "blurb": "안성 들판 한가운데 넓은 캠퍼스, 농장과 연구동을 둘러봐요.",
+    "sort": "한경국립대학교"
+   },
+   "en": {
+    "short": "HKNU",
+    "name": "Hankyong National University",
+    "campus": "Anseong campus",
+    "blurb": "A wide campus in the Anseong fields. Look around the farms and research halls."
+   },
+   "emblem": {
+    "motif": "sprout",
+    "since": 1939
+   },
+   "logo": {
+    "url": "https://fund.hknu.ac.kr/sites/kor/images/sub/ui_1.png",
+    "source": "https://fund.hknu.ac.kr/kor/601/subview.do",
+    "license": "공식 UI 원본, 디자인 변경 금지"
+   }
+  },
+  {
+   "id": "knue",
+   "repo": "knue-rpg",
+   "url": "https://yj-yu.github.io/knue-rpg/",
+   "lon": 127.3536,
+   "lat": 36.6125,
+   "color": "#1f4e9c",
+   "ko": {
+    "short": "교원대",
+    "name": "한국교원대학교",
+    "campus": "청주캠퍼스",
+    "blurb": "청주 강내면 들판 위 교사를 키우는 캠퍼스, 기숙사에서 강의동까지 걸어요."
+   },
+   "en": {
+    "short": "KNUE",
+    "name": "Korea National University of Education",
+    "campus": "Cheongju campus",
+    "blurb": "A teachers' campus on the fields of Gangnae in Cheongju. Walk from the dorms to the lecture halls."
+   },
+   "emblem": {
+    "motif": "book",
+    "since": 1984
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/KNUE_logotype.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:KNUE_logotype.svg",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "ut",
+   "repo": "ut-rpg",
+   "url": "https://yj-yu.github.io/ut-rpg/",
+   "lon": 127.9142,
+   "lat": 36.9706,
+   "color": "#0b3d91",
+   "ko": {
+    "short": "교통대",
+    "name": "국립한국교통대학교",
+    "campus": "충주캠퍼스",
+    "blurb": "충주 대소원 캠퍼스, 철도와 교통을 배우는 학교답게 길이 잘 나 있어요.",
+    "sort": "한국교통대학교"
+   },
+   "en": {
+    "short": "KNUT",
+    "name": "Korea National University of Transportation",
+    "campus": "Chungju campus",
+    "blurb": "The Daesowon campus in Chungju, where a school of rails and roads has well laid out paths."
+   },
+   "emblem": {
+    "motif": "star"
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Korea_National_University_of_Transportation_Logotype.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Korea_National_University_of_Transportation_Logotype.JPG",
+    "license": "PD-textlogo (Commons file page)"
+   }
+  },
+  {
+   "id": "knsu",
+   "repo": "knsu-rpg",
+   "url": "https://yj-yu.github.io/knsu-rpg/",
+   "lon": 127.1306,
+   "lat": 37.5205,
+   "color": "#c8102e",
+   "ko": {
+    "short": "한체대",
+    "name": "한국체육대학교",
+    "campus": "송파캠퍼스",
+    "blurb": "올림픽공원 옆 방이동 캠퍼스, 운동장과 체육관이 줄지어 있어요."
+   },
+   "en": {
+    "short": "KNSU",
+    "name": "Korea National Sport University",
+    "campus": "Songpa campus",
+    "blurb": "A Bangi-dong campus next to Olympic Park, lined with fields and gyms."
+   },
+   "emblem": {
+    "motif": "star",
+    "since": 1976
+   },
+   "logoSource": {
+    "url": "https://uicf.knsu.ac.kr/knsu/info/symbols001.do",
+    "note": "공식 심벌 페이지 확인, 원본 다운로드 검증 실패"
+   },
+   "logo": {
+    "url": "https://www.knsu.ac.kr/_res/knsu/_share/img/common/img-logo.png",
+    "source": "https://www.knsu.ac.kr/",
+    "license": "공식 홈페이지 머리글 로고, 별도 이용 허락 미확인"
+   }
+  },
+  {
+   "id": "kmou",
+   "repo": "kmou-rpg",
+   "url": "https://yj-yu.github.io/kmou-rpg/",
+   "lon": 129.0866,
+   "lat": 35.0763,
+   "color": "#00468b",
+   "ko": {
+    "short": "해양대",
+    "name": "국립한국해양대학교",
+    "campus": "영도 아치섬",
+    "blurb": "섬 하나가 통째로 캠퍼스인 아치섬, 실습선이 정박한 부두까지 걸어가 봐요.",
+    "sort": "한국해양대학교"
+   },
+   "en": {
+    "short": "KMOU",
+    "name": "Korea Maritime and Ocean University",
+    "campus": "Yeongdo campus",
+    "blurb": "Achiseom island is the whole campus. Walk down to the pier where the training ship docks."
+   },
+   "emblem": {
+    "motif": "seaside",
+    "since": 1945
+   },
+   "logo": {
+    "url": "logos/kmou.png",
+    "source": "https://namu.wiki/w/%EA%B5%AD%EB%A6%BD%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90",
+    "license": "사용자가 나무위키에서 가져와 보낸 교표, 저장소에 200px 사본"
+   }
+  },
+  {
+   "id": "hanbat",
+   "repo": "hanbat-rpg",
+   "url": "https://yj-yu.github.io/hanbat-rpg/",
+   "lon": 127.2995,
+   "lat": 36.3505,
+   "color": "#0b4f9c",
+   "ko": {
+    "short": "한밭대",
+    "name": "국립한밭대학교",
+    "campus": "덕명캠퍼스",
+    "blurb": "서쪽 정문에서 N동 공학관, 가온분수광장, 학생생활관까지. 차 타고 셔틀 알바도 해요.",
+    "sort": "한밭대학교"
+   },
+   "en": {
+    "short": "HBNU",
+    "name": "Hanbat National University",
+    "campus": "Deokmyeong campus",
+    "blurb": "From the west gate to the N block halls, Gaon Fountain Plaza and the dorms, with cars and a shuttle job."
+   },
+   "emblem": {
+    "motif": "hall",
+    "since": 1927
+   },
+   "logoSource": {
+    "url": "https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000062/view.do?nttId=B000000020153Fp5vJ9s",
+    "note": "공공누리 4유형(출처 표시, 비상업, 변경 금지), 파일 미확보"
+   },
+   "logo": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/3/30/Hanbat_National_University_logo.svg",
+    "source": "https://en.wikipedia.org/wiki/File:Hanbat_National_University_logo.svg",
+    "license": "PD (English Wikipedia file page)"
+   }
+  }
+ ],
+ "news": [
+  {
+   "id": "snu",
+   "sha": "5a383d3b19e5f88e3838563675e7b171985a36a4",
+   "date": "2026-12-03T03:23:32Z",
+   "ko": "화면 중앙을 가리던 탐험 타이머 HUD를 제거했습니다.",
+   "en": "Removed the exploration timer HUD that blocked the center."
+  },
+  {
+   "id": "snu",
+   "sha": "f08ebf04cb60f4c37ab1936e3b32c70d2452debb",
+   "date": "2026-12-03T01:02:52Z",
+   "ko": "유행어, NPC 대사와 퀴즈, 캠퍼스 사건을 추가하고 건의함을 정리했습니다.",
+   "en": "Added slang, NPC dialogue, quizzes and events, and reviewed suggestions."
+  },
+  {
+   "id": "kaist",
+   "sha": "cdaf06f023152d7d077578b6461503f124550c58",
+   "date": "2026-12-03T00:41:09Z",
+   "ko": "거위 안내 문구가 반복 갱신되는 문제를 수정했습니다.",
+   "en": "Fixed repeated refreshes of goose guidance."
+  },
+  {
+   "id": "kaist",
+   "sha": "fa430b932bc6477837d5057ab3c3409230062c71",
+   "date": "2026-12-03T00:40:28Z",
+   "ko": "가까운 거위를 찾는 지도와 빙의 가능 안내, 회귀 검사를 추가했습니다.",
+   "en": "Added a nearby-goose map, possession guidance and regression checks."
+  },
+  {
+   "id": "postech",
+   "sha": "7c142d36f7b04cd910f32a36dd870b6feb138e1d",
+   "date": "2026-12-03T07:12:48Z",
+   "ko": "실제 OpenStreetMap 캠퍼스에서도 탐험 퀘스트를 완료할 수 있도록 수정했습니다.",
+   "en": "Adjusted exploration quests for the real OSM campus map."
+  },
+  {
+   "id": "postech",
+   "sha": "4dea15a002f8d2b86784aa41f74e9d8aa48e4d04",
+   "date": "2026-12-03T06:44:01Z",
+   "ko": "과학전 현장 과제와 캠퍼스 콘텐츠 변경을 병합했습니다.",
+   "en": "Merged the Science War field assignment and campus content."
+  },
+  {
+   "id": "uw",
+   "sha": "101fc9e22835b370215733fd946b8aac5569c91a",
+   "date": "2026-12-03T06:59:45Z",
+   "ko": "실제 지도 지면 재질을 기존 숲과 벚나무 구현에 맞춰 통합했습니다.",
+   "en": "Integrated OSM ground materials with woodland and cherry trees."
+  },
+  {
+   "id": "uw",
+   "sha": "0d21fcf08f498f97a2c39525c26019328c3f2bfa",
+   "date": "2026-12-03T05:57:58Z",
+   "ko": "건물 배치 모듈 통합 후 랜드마크 WebGL 검토 기능을 복구했습니다.",
+   "en": "Restored landmark WebGL review after footprint integration."
+  },
+  {
+   "id": "uos",
+   "sha": "faac2fe724dcf759b1bf90ff0b9a65464a7a4256",
+   "date": "2026-12-03T07:45:39Z",
+   "ko": "캠퍼스 여권을 통해 학교 간 이동과 방문 기록, 경험치를 연결했습니다.",
+   "en": "Connected campus travel, visit records and XP through the passport."
+  },
+  {
+   "id": "uos",
+   "sha": "99fc7c9a687913b5f1077884df198889ce4a3e02",
+   "date": "2026-12-03T07:31:50Z",
+   "ko": "이식 과정에 남아 있던 KAIST 거위 관련 UI와 퀘스트를 정리했습니다.",
+   "en": "Removed leftover KAIST goose UI and quests."
+  },
+  {
+   "id": "pnu",
+   "sha": "c4d4f3c814ab7e27be9942019aec501d7550c12f",
+   "date": "2026-12-03T07:44:39Z",
+   "ko": "캠퍼스 여권과 대학 간 이동을 연결해 방문 기록과 학교별 경험치를 이어갈 수 있도록 했습니다.",
+   "en": "Connected campus travel to the passport so visits and XP carry across games."
+  },
+  {
+   "id": "kyungpook",
+   "sha": "030036180ecdecf779e5f54820ce81478f8a248c",
+   "date": "2026-12-03T07:44:37Z",
+   "ko": "캠퍼스 여권과 대학 간 이동을 연결해 방문 기록과 학교별 경험치를 이어갈 수 있도록 했습니다.",
+   "en": "Connected campus travel to the passport so visits and XP carry across games."
+  },
+  {
+   "id": "chonnam",
+   "sha": "0e313a9104047193db7e27f066ca40b0aea3a21a",
+   "date": "2026-12-03T07:44:41Z",
+   "ko": "캠퍼스 여권과 대학 간 이동을 연결해 방문 기록과 학교별 경험치를 이어갈 수 있도록 했습니다.",
+   "en": "Connected campus travel to the passport so visits and XP carry across games."
+  },
+  {
+   "id": "seoultech",
+   "sha": "9bf539b878765788b8dcb93f74a47e4ffb0f195c",
+   "date": "2026-12-03T07:45:33Z",
+   "ko": "캠퍼스 여권과 대학 간 이동을 연결해 방문 기록과 학교별 경험치를 이어갈 수 있도록 했습니다.",
+   "en": "Connected campus travel to the passport so visits and XP carry across games."
+  },
+  {
+   "id": "dgist",
+   "sha": "3307eeb62d09a7300fae6b7a973d8b1d9cb15ea8",
+   "date": "2026-12-03T07:45:01Z",
+   "ko": "캠퍼스 여권과 대학 간 이동을 연결해 방문 기록과 학교별 경험치를 이어갈 수 있도록 했습니다.",
+   "en": "Connected campus travel to the passport so visits and XP carry across games."
+  },
+  {
+   "id": "jejunu",
+   "sha": "cd1cff5e8170f386460083c3dfad705cb1b12e21",
+   "date": "2026-12-03T07:44:54Z",
+   "ko": "캠퍼스 여권과 대학 간 이동을 연결해 방문 기록과 학교별 경험치를 이어갈 수 있도록 했습니다.",
+   "en": "Connected campus travel to the passport so visits and XP carry across games."
+  },
+  {
+   "id": "kmou",
+   "sha": "71278e0c7e74731fb36fe37ac15f8b00a817304f",
+   "date": "2026-12-03T07:45:14Z",
+   "ko": "캠퍼스 여권과 대학 간 이동을 연결해 방문 기록과 학교별 경험치를 이어갈 수 있도록 했습니다.",
+   "en": "Connected campus travel to the passport so visits and XP carry across games."
+  }
+ ]
+}

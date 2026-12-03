@@ -1,0 +1,47 @@
+// node tests/hubtest.js <허브 주소> <출력 폴더>: 허브가 오류 없이 12개 카드와 지도 점을 그리는지, 도장이 찍히는지 본다.
+const { chromium } = require("playwright"), fs = require("fs");
+const [url = "http://localhost:8000/", out = "/tmp/hub"] = process.argv.slice(2);
+(async () => {
+  fs.mkdirSync(out, { recursive: true });
+  const b = await chromium.launch(), errs = [];
+  for (const [n, vp] of [["desk", { width: 1400, height: 1000 }], ["phone", { width: 390, height: 844 }]]) {
+    const p = await b.newPage({ viewport: vp }); p.on("pageerror", e => errs.push(n + ": " + e.message));
+    await p.goto(url, { waitUntil: "networkidle" });
+    if (!(await p.locator("#updates").count()) || !(await p.locator("#contribution-log").count())) errs.push(n + ": activity sections missing");
+    const feedOptions = await p.locator("#feedCampus option").count();
+    if (feedOptions < 2) errs.push(n + ": feed filter missing");
+    const gal=p.locator("#galleryGrid [data-gallery]");
+    if(await gal.count()<2) errs.push(n+": gallery missing");
+    else {await gal.first().click(); await p.locator("#galleryDlg[open]").waitFor(); await p.locator("#galleryImage").evaluate(img=>img.decode()); const old=await p.locator("#galleryPage").textContent(); await p.locator("#galleryNext").click(); if((await p.locator("#galleryPage").textContent())===old)errs.push(n+": gallery next"); await p.keyboard.press("ArrowLeft"); if((await p.locator("#galleryPage").textContent())!==old)errs.push(n+": gallery keyboard"); await p.keyboard.press("Escape");}
+    await p.locator("#feedAiOnly").check();
+    await p.locator("#feedCampus").selectOption("snu");
+    if(!(await p.locator("#feedList .feed-row").count())) errs.push(n+": AI summaries missing");
+    await p.locator("#feedAiOnly").uncheck();
+    await p.locator("#feedCampus").selectOption("");
+    await p.locator("#workshopFilter").selectOption("done");
+    await p.locator("#workshopFilter").selectOption("");
+    const cards = await p.locator("#grid .card:not(.add-card)").count(), pins = await p.locator("#map .pin").count();
+    const games = (await p.evaluate(() => UnivHub.games.length));
+    if (cards !== games || pins !== games) errs.push(`${n}: cards ${cards} pins ${pins} games ${games}`);
+    for (const key of ["recent", "commits", "stars", "forks", "contributors", "issues", "size"]) {
+      await p.locator("#sortSel").selectOption(key);
+      const ordered = await p.evaluate(key => Array.from(document.querySelectorAll("#grid .card[data-id]")).map(el => {
+        const st = UnivHub.status(el.dataset.id) || {};
+        const v = key === "recent" ? Date.parse(st.pushed || "") : st[key];
+        return typeof v === "number" && Number.isFinite(v) ? v : null;
+      }), key);
+      for (let i = 1; i < ordered.length; i++) {
+        if ((ordered[i-1] === null && ordered[i] !== null) || (ordered[i-1] !== null && ordered[i] !== null && ordered[i-1] < ordered[i])) {
+          errs.push(n + ": incorrect " + key + " order"); break;
+        }
+      }
+    }
+    await p.locator("#sortSel").selectOption("name");
+    await p.evaluate(() => Passport.stamp("snu")); await p.waitForTimeout(200);
+    if (!(await p.locator('.card[data-id="snu"] .stampmark').count())) errs.push(n + ": stamp not drawn");
+    await p.screenshot({ path: `${out}/${n}.png`, fullPage: n === "desk" });
+  }
+  await b.close();
+  if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
+  console.log("hub ok");
+})();

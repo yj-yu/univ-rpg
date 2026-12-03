@@ -1,0 +1,14 @@
+name = "univ-lobby"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://yj-yu.github.io,http://localhost,http://localhost:*,http://127.0.0.1,http://127.0.0.1:*"
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "LobbyDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LobbyDO"]

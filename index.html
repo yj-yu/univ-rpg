@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에타버스 | AI와 함께 만드는 오픈월드 RPG</title>
+<meta name="description" content="AI가 관리하는, 우리가 만드는 오픈월드 RPG. 캠퍼스 사진과 제안으로 함께 가상세계를 확장하는 오픈소스 프로젝트.">
+<meta property="og:title" content="에타버스 | ETAVERSE">
+<meta property="og:description" content="AI가 관리하는, 우리가 만드는 오픈월드 RPG. 사진과 건의로 캠퍼스 세계를 함께 업데이트하세요.">
+<meta name="theme-color" content="#f5f6f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=gallery-2">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5.7 11.8 14.3 8.3 14.3-8.3M20 20.1v16.4M12.9 7.7l14.2 8.3v8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="27.1" cy="24.2" r="2.2" fill="currentColor"/></svg>
+    <b data-i="title">에타버스</b><span class="brand-en" aria-hidden="true">ETAVERSE</span>
+  </a>
+  <nav class="tools">
+    <a class="navlink" href="#campuses" data-i="navCampus">캠퍼스</a>
+    <a class="navlink gallery-nav" href="#gallery" data-i="galleryNav">게임 갤러리</a>
+    <a class="navlink" href="#updates" data-i="navUpdates">업데이트</a>
+    <a class="navlink" href="#contribute" data-i="contribute">기여하기</a>
+    <a class="navlink" href="#collab" data-i="navCollab">협업 신청</a>
+    <button class="navlink" type="button" data-open="add" data-i="navAdd">우리 학교 추가하기</button>
+    <button id="passBtn" class="pass-btn" type="button"><span class="pass-dot"></span><span id="passLabel" data-i="passport">캠퍼스 여권</span><b id="passCount">0</b></button>
+    <button id="langBtn" class="ghost" type="button">EN</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow" data-i="eyebrow">AI-MANAGED / COMMUNITY-BUILT</p>
+    <h1><span data-i="h1a">AI가 관리하는,</span><em data-i="h1b">우리가 만드는 오픈월드 RPG</em></h1>
+    <p class="lead" data-i="lead">학교의 사진 한 장, 새로운 장소, 작은 건의가 가상세계를 바꿉니다. AI 관리자가 제안을 검토하고, 반영된 기여를 기록하며 캠퍼스 RPG를 함께 발전시킵니다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#campuses"><span data-i="browse">캠퍼스 둘러보기</span> <span aria-hidden="true">→</span></a>
+      <a class="btn contribution-cta" href="https://github.com/yj-yu/univ-rpg/issues/new?template=world-update.yml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v14H4z" stroke-linejoin="round"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4" stroke-linejoin="round"/></svg><span data-i="submitIdea">사진과 건의 보내기</span></a>
+    </div>
+    <p class="credit-note" data-i="creditNote">제안은 GitHub 공개 이슈로 접수됩니다. 사진은 제출 화면에서 첨부할 수 있습니다. 자동 기여자 등록은 준비 중이며, 실제 반영 여부는 검토 후 결정됩니다.</p>
+    
+  </div>
+  <div class="hero-map">
+    <div class="map-card">
+      <div class="map-top"><b data-i="mapTitle">캠퍼스 지도</b><button class="map-random" type="button" id="randomBtn"><span data-i="random">랜덤 캠퍼스</span> <span aria-hidden="true">↗</span></button></div>
+      <div class="map-stage"><div class="atlas-compass" aria-hidden="true">N<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="currentColor" opacity=".6"/><path d="m20 5 6 15-6 15-6-15z" stroke="currentColor"/><path d="m20 5 6 15-6 3-6-3z" fill="currentColor"/></svg></div><svg id="map" role="group" aria-label="캠퍼스 지도"></svg></div>
+      <div class="map-foot"><span id="mapHint" data-i="mapnote">지도에서 캠퍼스를 선택하세요</span><span class="legend"><i></i><span data-i="myTrip">내 여행길</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="overview"><div class="overview-heading"><span class="section-kicker">OPEN SOURCE</span><strong data-i="overviewTitle">함께 커가는 세계</strong></div><div class="stats" id="stats" aria-label="오픈소스 현황"></div></section>
+
+<section class="world-activity world-gallery" id="gallery"><div class="sec-head activity-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h2 data-i="galleryTitle">게임 속 캠퍼스</h2><p data-i="galleryNote">저장소에서 확인한 실제 게임 화면입니다. 현재 버전과 다를 수 있습니다.</p></div></div><div class="activity-gallery" id="galleryGrid"></div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<main class="campuses" id="campuses">
+  <div class="sec-head">
+    <div class="section-intro"><p class="section-kicker">WORLD DIRECTORY</p><h2><span data-i="campusTitle">캠퍼스 둘러보기</span> <small id="campusCount"></small></h2><p class="section-sub" data-i="campusIntro">익숙한 곳으로 돌아가거나, 새로운 캠퍼스에서 모험을 시작하세요.</p></div>
+    <div class="filters" role="tablist">
+      <button class="chip on" data-f="all" data-i="fAll">전체</button>
+      <button class="chip" data-f="visited" data-i="fVisited">가 본 곳</button>
+      <button class="chip" data-f="new" data-i="fNew">아직 안 가 본 곳</button>
+      <label class="sort"><span data-i="sort">정렬</span>
+        <select id="sortSel">
+          <option value="name" data-i="sName">가나다 순</option>
+          <option value="recent" data-i="sRecent">최근 업데이트</option>
+          <option value="commits" data-i="sCommits">커밋 많은 순</option>
+          <option value="stars" data-i="sStars">스타 많은 순</option>
+          <option value="forks" data-i="sForks">포크 많은 순</option>
+          <option value="contributors" data-i="sContributors">기여자 많은 순</option>
+          <option value="issues" data-i="sIssues">열린 이슈 및 PR 많은 순</option>
+          <option value="size" data-i="sSize">저장소 용량 큰 순</option>
+        </select></label>
+    </div>
+  </div>
+  <div class="campus-search"><label class="search-field" for="campusSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span class="sr-only" data-i="searchLabel">학교 검색</span><input id="campusSearch" type="search" autocomplete="off" placeholder="학교 이름, 약칭, 캠퍼스 검색"></label><span id="searchCount" class="search-count" role="status"></span></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="world-activity" id="updates">
+  <div class="sec-head activity-head"><div><p class="section-kicker">WORLD UPDATE LOG</p><h2 data-i="feedTitle">AI 업데이트 피드</h2><p data-i="feedIntro">캠퍼스의 실제 개발 기록을 최신순으로 확인하세요. 커밋과 게임 배포는 다를 수 있습니다.</p></div>
+    <label class="activity-filter"><span data-i="feedFilter">캠퍼스 선택</span><select id="feedCampus"><option value="" data-i="fAll">전체</option></select></label>
+  </div>
+  <label class="feed-ai-toggle"><input type="checkbox" id="feedAiOnly"><span data-i="feedAiOnly">AI 요약만 보기</span></label>
+  <p id="feedStamp" class="activity-note"></p>
+  <div id="feedList" class="feed-list" aria-live="polite"></div>
+  <button id="feedMore" class="btn activity-more" type="button" data-i="feedMore" hidden>더 보기</button>
+</section>
+
+<section class="week" id="week">
+  <div class="sec-head"><div><p class="section-kicker">CAMPUS FESTIVAL WEEK</p><h2 data-i="wkTitle">이번 주 캠퍼스 축제</h2>
+  <p data-i="wkSub">순위 대신 함께 채우는 목표예요. 도전은 매주 월요일에 바뀝니다.</p></div></div>
+  <div class="week-grid">
+    <div class="wk-card" id="wkMine"></div>
+    <div class="wk-card" id="wkAll"></div>
+  </div>
+</section>
+
+<section class="requests" id="requests" hidden>
+  <div class="sec-head"><h2 data-i="reqTitle">새로운 캠퍼스 제안</h2><p data-i="reqSub">함께 만들고 싶은 학교에 의견을 남기고 개발에 참여해 보세요.</p></div>
+  <div class="req-list" id="reqList"></div>
+</section>
+
+<section class="mp">
+  <div class="mp-card" id="mpCard">
+    <div class="mp-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><circle cx="16" cy="18" r="7" fill="currentColor" opacity=".9"/><circle cx="32" cy="18" r="7" fill="currentColor" opacity=".55"/><path d="M4 40c1-7 6-11 12-11s11 4 12 11zm16 0c1-7 6-11 12-11s11 4 12 11z" fill="currentColor" opacity=".7"/></svg>
+    </div>
+    <div>
+      <h3 data-i="mpTitle">캠퍼스와 캠퍼스를 연결하는 세계</h3>
+      <p id="mpText" data-i="mpSoon">하나의 여권으로 여러 캠퍼스를 방문하고 친구와 함께 탐험하는 경험을 준비하고 있습니다. 지금은 캠퍼스마다 방문 도장을 모을 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="howto" id="contribute">
+  <p class="section-kicker">BUILD THE WORLD</p>
+  <h2 data-i="joinTitle">당신의 제안으로 세계가 확장됩니다</h2>
+  <div class="howto-grid">
+    <div><span class="num">01</span><b data-i="j1t">사진과 건의 보내기</b><p data-i="j1">직접 찍은 캠퍼스 사진이나 지도 수정, 건물, 퀘스트 아이디어를 제안해 주세요.</p></div>
+    <div><span class="num">02</span><b data-i="j2t">AI 관리자의 검토</b><p data-i="j2">AI 관리자가 제안의 정확성과 활용 가능성을 검토하고 해당 캠퍼스의 개발 작업에 연결합니다.</p></div>
+    <div><span class="num">03</span><b data-i="j3t">세계 업데이트와 기여 기록</b><p data-i="j3">반영된 제안은 가상세계의 업데이트로 이어지고, 공개 기여에 동의한 참여자는 Contributor로 기록하는 것을 목표로 합니다.</p></div>
+  </div>
+  <a class="btn primary join-link" href="https://github.com/yj-yu/univ-rpg/issues/new?template=world-update.yml" target="_blank" rel="noopener"><span data-i="submitIdea">사진과 건의 보내기</span> <span aria-hidden="true">↗</span></a>
+  <a class="btn join-link" href="https://github.com/yj-yu/univ-rpg" target="_blank" rel="noopener"><span data-i="github">오픈소스 살펴보기</span> <span aria-hidden="true">↗</span></a>
+</section>
+
+<section class="world-activity" id="contribution-log">
+  <div class="sec-head activity-head"><div><p class="section-kicker">COMMUNITY WORKSHOP</p><h2 data-i="workshopTitle">사용자 기여 시스템</h2><p data-i="workshopIntro">공개 사진 및 건의가 접수되고 검토되는 과정을 확인하세요.</p></div>
+    <a class="btn primary" href="https://github.com/yj-yu/univ-rpg/issues/new?template=world-update.yml" target="_blank" rel="noopener" data-i="submitIdea">사진과 건의 보내기</a></div>
+  <div id="workshopCounts" class="workshop-counts"></div>
+  <label class="activity-filter"><span data-i="workshopFilter">진행 상태</span><select id="workshopFilter"><option value="" data-i="fAll">전체</option><option value="received" data-i="workReceived">접수</option><option value="review" data-i="workReview">검토 중</option><option value="done" data-i="workDone">반영 완료</option><option value="closed" data-i="workClosed">종료</option></select></label>
+  <div id="workshopList" class="feed-list" aria-live="polite"></div>
+  <div class="work-credits"><h3 data-i="workCreditsTitle">함께 만든 사람들</h3><div id="workCredits"></div></div>
+  <p class="activity-note" data-i="workshopNote">반영 완료는 관리자 확인이 있는 건만 표시합니다. 동의한 닉네임만 크레딧에 표시하며, GitHub 협업 권한은 별도 신청입니다.</p>
+  <a class="activity-source" href="https://github.com/yj-yu/univ-rpg/issues?q=is%3Aissue+%22%5BWorld+update%5D%22+in%3Atitle" target="_blank" rel="noopener" data-i="workshopAll">GitHub 전체 제안 보기</a>
+</section>
+
+<section class="collab" id="collab">
+  <div class="sec-head">
+    <div><p class="section-kicker">JOIN THE CREW</p><h2 data-i="colTitle">같이 만들 사람을 찾아요</h2>
+    <p data-i="colSub">캠퍼스 저장소에 직접 push하며 같이 만들고 싶다면 신청해 주세요. 신청은 공개 이슈로 모이고, 관리자가 확인한 뒤 GitHub 협업자로 초대합니다.</p></div>
+    <a class="btn primary" id="colBtn" href="https://github.com/yj-yu/univ-rpg/issues/new?template=collaborator.yml" target="_blank" rel="noopener"><span data-i="colApply">협업자 신청하기</span> <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="hint" data-i="colNote">GitHub 아이디와 신청 내용은 공개됩니다. 이메일, 전화번호, 실명은 적지 말아 주세요.</p>
+  <div class="col-list" id="colList"></div>
+</section>
+
+<footer class="foot">
+  <p data-i="foot1">에타버스는 AI와 커뮤니티가 함께 만드는 비공식 오픈소스 프로젝트입니다. 학교 로고는 식별 목적으로 표시하며 각 대학의 상표입니다.</p>
+  <p data-i="foot2">캠퍼스 지도 © OpenStreetMap contributors (ODbL). 전국 지도 Natural Earth. 현황은 GitHub에서 한 시간마다 모읍니다.</p>
+  <p><a href="https://github.com/yj-yu/univ-rpg/blob/main/docs/LOGOS.md" target="_blank" rel="noopener" data-i="logoSources">학교 로고 출처 및 이용 조건</a></p>
+  <p class="upd" id="updated"></p>
+</footer>
+
+<dialog id="galleryDlg" aria-labelledby="gallerySchool"><div class="gallery-dialog-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h3 id="gallerySchool"></h3></div><button class="gallery-close" type="button" data-close><span aria-hidden="true">×</span><span class="sr-only" data-i="done">닫기</span></button></div><div class="gallery-stage"><img id="galleryImage" alt="" decoding="async"><p id="galleryError" data-i="galleryError" hidden>이미지를 불러오지 못했습니다. 원본 출처를 확인해 주세요.</p><button id="galleryPrev" type="button" class="gallery-arrow prev" aria-label="Previous image">‹</button><button id="galleryNext" type="button" class="gallery-arrow next" aria-label="Next image">›</button><span id="galleryPage" class="gallery-page" aria-live="polite"></span></div><div class="gallery-caption"><div><b id="galleryCaption"></b><small id="galleryKind"></small></div><a id="gallerySource" target="_blank" rel="noopener" data-i="gallerySource">원본 캡처 출처</a></div><div id="galleryThumbs" class="gallery-thumbs"></div><div class="gallery-bottom"><p class="activity-note" data-i="galleryNote">저장소에서 확인한 실제 게임 화면입니다. 현재 버전과 다를 수 있습니다.</p><a id="galleryPlay" class="btn primary" href="#"><span data-i="play">플레이</span> →</a></div></dialog>
+
+<dialog id="passDlg">
+  <form method="dialog" class="pass">
+    <div class="pass-cover">
+      <span data-i="passCover">CAMPUS PASSPORT</span>
+      <b data-i="passport">캠퍼스 여권</b>
+    </div>
+    <label class="field"><span data-i="pName">이름 (12자)</span><input id="pName" maxlength="12" autocomplete="off"></label>
+    <div class="field"><span data-i="pColor">색</span><div id="pColors" class="swatches"></div></div>
+    <h4><span data-i="stamps">방문 도장</span> <small id="pCount"></small></h4>
+    <div id="pStamps" class="stamps"></div>
+    <p class="pass-next" id="pNext"></p>
+    <div class="dlg-actions"><button value="close" class="btn primary" data-i="done">닫기</button></div>
+  </form>
+</dialog>
+
+<dialog id="addDlg">
+  <form class="add" id="addForm">
+    <div class="add-head">
+      <div>
+        <p class="eyebrow" data-i="addEyebrow">NEW CAMPUS</p>
+        <h3 data-i="addTitle">우리 학교 추가하기</h3>
+        <p class="add-sub" data-i="addSub">학교 이름과 캠퍼스의 특징을 알려 주세요. GitHub에 공개 제안으로 등록해 함께 개발할 수 있습니다.</p>
+      </div>
+      <button type="button" class="x" data-close aria-label="close">×</button>
+    </div>
+    <div class="add-body">
+      <div class="add-fields">
+        <label class="field"><span data-i="aName">학교 이름</span><input id="aName" required maxlength="24" placeholder="예: 한빛대학교"></label>
+        <div class="row2">
+          <label class="field"><span data-i="aEn">영문 이름</span><input id="aEn" maxlength="40" placeholder="Hanbit University"></label>
+          <label class="field"><span data-i="aCampus">캠퍼스</span><input id="aCampus" maxlength="24" placeholder="예: 본캠퍼스"></label>
+        </div>
+        <div class="field"><span data-i="aColor">학교 색</span>
+          <div class="swatches" id="aColors"></div>
+        </div>
+        <div class="field"><span data-i="aMotif">명물 그림</span>
+          <div class="motifs" id="aMotifs"></div>
+        </div>
+        <label class="field"><span data-i="aPlaces">꼭 넣고 싶은 장소와 이야기</span><textarea id="aPlaces" rows="3" maxlength="600" placeholder="예: 정문 앞 은행나무길, 시험 기간 새벽의 도서관, 학식 돈가스"></textarea></label>
+        <div class="field"><span data-i="aHow">만드는 방법</span>
+          <div class="radios">
+            <label><input type="radio" name="aHow" value="request" checked> <span data-i="aHow1">만들어 주세요</span></label>
+            <label><input type="radio" name="aHow" value="self"> <span data-i="aHow2">제가 직접 만들어 볼게요</span></label>
+          </div>
+          <p class="hint" id="tplHint" hidden></p>
+        </div>
+      </div>
+      <div class="add-preview">
+        <p class="eyebrow" data-i="preview">미리 보기</p>
+        <div id="aPreview"></div>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <span class="hint" data-i="aNote">GitHub 이슈 화면이 열려요. 로그인 후 제출하면 끝.</span>
+      <button type="submit" class="btn primary"><span data-i="aSubmit">신청서 만들기</span> →</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="emblem.js"></script>
+<script src="passport.js"></script>
+<script src="hub.js?v=gallery-2"></script>
+</body>
+</html>

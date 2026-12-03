@@ -1,0 +1,13 @@
+import assert from "node:assert"; import { Lobby } from "./lobby.js";
+const L = new Lobby(), mk = () => { const got = []; return { got, c: L.open({ send: s => got.push(JSON.parse(s)) }) }; };
+const a = mk(), b = mk();
+L.msg(a.c, JSON.stringify({ t: "hello", pid: "abc123", name: "가<b>나", color: "#c8432b", at: "snu" }));
+L.msg(b.c, JSON.stringify({ t: "hello", pid: "zzz999", name: "B", at: "hub" }));
+assert.deepEqual(L.counts(), { snu: 1 });
+assert.equal(a.c.name, "가b나");
+L.msg(b.c, JSON.stringify({ t: "follow", pids: ["abc123"] }));
+assert.deepEqual(b.got.pop(), { t: "where", p: [["abc123", "가b나", "#c8432b", "snu"]] });
+L.msg(a.c, JSON.stringify({ t: "at", at: "kaist" })); L.msg(a.c, JSON.stringify({ t: "at", at: "<x>" }));
+L.tick(); assert.deepEqual(a.got.pop(), { t: "counts", c: { kaist: 1 } });
+L.close(a.c); L.tick(); assert.deepEqual(b.got.filter(m => m.t === "counts").pop(), { t: "counts", c: {} });
+console.log("lobby ok");

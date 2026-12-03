@@ -1,0 +1,245 @@
+{
+ "generated": "2026-12-03T06:05:00Z",
+ "repos": {
+  "gwanak-rpg": {
+   "stars": 5,
+   "forks": 1,
+   "issues": 11,
+   "pushed": "2026-12-03T03:23:34Z",
+   "size": 159245,
+   "lang": "JavaScript",
+   "commits": 924,
+   "last": {
+    "sha": "5a383d3",
+    "msg": "Remove center-blocking segment timer HUD overlay (#tour-seg)",
+    "date": "2026-12-03T03:23:32Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T03:24:04Z",
+    "url": "https://github.com/yj-yu/gwanak-rpg/actions/runs/47027295195"
+   }
+  },
+  "kaist-rpg": {
+   "stars": 0,
+   "forks": 1,
+   "issues": 11,
+   "pushed": "2026-12-03T00:41:09Z",
+   "size": 185107,
+   "lang": "JavaScript",
+   "commits": 224,
+   "last": {
+    "sha": "cdaf06f",
+    "msg": "거위 안내 문구 반복 갱신 방지",
+    "date": "2026-12-03T00:41:09Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T00:41:41Z",
+    "url": "https://github.com/yj-yu/kaist-rpg/actions/runs/47005305850"
+   }
+  },
+  "UOS-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T06:02:34Z",
+   "size": 473,
+   "lang": "JavaScript",
+   "commits": 6,
+   "last": {
+    "sha": "59a6cd9",
+    "msg": "KAIST RPG의 GTA식 놀이를 시립대로 옮김",
+    "date": "2026-12-03T06:02:31Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T06:03:18Z",
+    "url": "https://github.com/yj-yu/UOS-rpg/actions/runs/47047029169"
+   }
+  },
+  "kyungpook-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:30Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "4f82b85",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:28Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:49:08Z",
+    "url": "https://github.com/yj-yu/kyungpook-rpg/actions/runs/47045298323"
+   }
+  },
+  "pnu-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:33Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "e60a1ea",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:31Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:51:14Z",
+    "url": "https://github.com/yj-yu/pnu-rpg/actions/runs/47045500214"
+   }
+  },
+  "chonnam-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:36Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "bd0001f",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:34Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:51:26Z",
+    "url": "https://github.com/yj-yu/chonnam-rpg/actions/runs/47045505876"
+   }
+  },
+  "jbnu-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:38Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "9e490c9",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:36Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:50:53Z",
+    "url": "https://github.com/yj-yu/jbnu-rpg/actions/runs/47045511357"
+   }
+  },
+  "chungnam-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:40Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "0c1dd99",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:39Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:51:43Z",
+    "url": "https://github.com/yj-yu/chungnam-rpg/actions/runs/47045516894"
+   }
+  },
+  "kangwon-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:43Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "e3a198e",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:41Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:51:06Z",
+    "url": "https://github.com/yj-yu/kangwon-rpg/actions/runs/47045522486"
+   }
+  },
+  "gnu-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:46Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "72c5920",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:44Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:55:09Z",
+    "url": "https://github.com/yj-yu/gnu-rpg/actions/runs/47045916858"
+   }
+  },
+  "cbnu-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:48Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "5fdd74d",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:46Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:42:36Z",
+    "url": "https://github.com/yj-yu/cbnu-rpg/actions/runs/47044498062"
+   }
+  },
+  "jejunu-rpg": {
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "pushed": "2026-12-03T05:41:51Z",
+   "size": 0,
+   "lang": "JavaScript",
+   "commits": 2,
+   "last": {
+    "sha": "efcc08e",
+    "msg": "GTA식 놀이 추가: 길 위 교통, 차 타기와 운전, 행인, 주먹, 수배 별, 순찰차 추격",
+    "date": "2026-12-03T05:41:49Z"
+   },
+   "deploy": {
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-03T05:49:50Z",
+    "url": "https://github.com/yj-yu/jejunu-rpg/actions/runs/47045308277"
+   }
+  }
+ }
+}

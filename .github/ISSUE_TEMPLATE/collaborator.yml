@@ -1,0 +1,97 @@
+name: 같이 만들기 신청 (Collaborator application)
+description: 캠퍼스 RPG 저장소에 직접 push할 수 있는 협업자로 참여를 신청합니다. 관리자가 확인한 뒤 초대합니다.
+title: "협업 신청: "
+labels: ["collaborator"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이 신청서는 **공개 이슈**로 올라갑니다. GitHub 아이디와 적은 내용은 누구나 볼 수 있어요.
+        이메일, 전화번호, 실명, 학번 같은 개인정보는 적지 말아 주세요. 연락은 이 이슈 댓글로 드립니다.
+        관리자가 확인하면 `approved` 라벨이 붙고, 초대를 보내면 GitHub 알림 메일로 초대장이 갑니다.
+
+        This form becomes a **public issue**. Please don't include email, phone, real name or student ID. We reply in the comments.
+  - type: input
+    id: github
+    attributes:
+      label: GitHub 아이디 (GitHub username)
+      description: 초대를 받을 계정입니다. @ 없이 적어 주세요.
+      placeholder: octocat
+    validations:
+      required: true
+  - type: dropdown
+    id: repos
+    attributes:
+      label: 참여하고 싶은 캠퍼스 (Campuses)
+      description: 여러 개 골라도 됩니다.
+      multiple: true
+      options:
+        - "전체 (어디든 좋아요) / Any"
+        - "kangwon-rpg (강원대학교)"
+        - "gknu-rpg (국립경국대학교)"
+        - "kyungpook-rpg (경북대학교)"
+        - "gnu-rpg (경상국립대학교)"
+        - "kongju-rpg (국립공주대학교)"
+        - "kunsan-rpg (국립군산대학교)"
+        - "kumoh-rpg (국립금오공과대학교)"
+        - "dgist-rpg (대구경북과학기술원)"
+        - "mokpo-rpg (국립목포대학교)"
+        - "mmu-rpg (국립목포해양대학교)"
+        - "pknu-rpg (국립부경대학교)"
+        - "pnu-rpg (부산대학교)"
+        - "seoultech-rpg (서울과학기술대학교)"
+        - "gwanak-rpg (서울대학교)"
+        - "UOS-rpg (서울시립대학교)"
+        - "sunchon-rpg (국립순천대학교)"
+        - "uw-rpg (워싱턴대학교)"
+        - "unist-rpg (울산과학기술원)"
+        - "inu-rpg (인천대학교)"
+        - "chonnam-rpg (전남대학교)"
+        - "jbnu-rpg (전북대학교)"
+        - "jejunu-rpg (제주대학교)"
+        - "gist-rpg (광주과학기술원)"
+        - "changwon-rpg (국립창원대학교)"
+        - "chungnam-rpg (충남대학교)"
+        - "cbnu-rpg (충북대학교)"
+        - "kaist-rpg (KAIST)"
+        - "postech-rpg (포항공과대학교)"
+        - "hknu-rpg (한경국립대학교)"
+        - "knue-rpg (한국교원대학교)"
+        - "ut-rpg (국립한국교통대학교)"
+        - "knsu-rpg (한국체육대학교)"
+        - "kmou-rpg (국립한국해양대학교)"
+        - "hanbat-rpg (국립한밭대학교)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: roles
+    attributes:
+      label: 하고 싶은 일 (What you'd like to do)
+      options:
+        - label: "코드, 게임 기능 (Code, gameplay)"
+        - label: "건물 모델, 그래픽 (3D models, graphics)"
+        - label: "지도, 캠퍼스 고증 (Map, campus accuracy)"
+        - label: "퀘스트, 대사, 글 (Quests, dialogue, writing)"
+        - label: "영어 번역 (English translation)"
+        - label: "테스트, 버그 찾기 (Testing, bug hunting)"
+  - type: textarea
+    id: intro
+    attributes:
+      label: 간단한 소개 (Short intro)
+      description: 이 캠퍼스와의 인연, 해 보고 싶은 것, 해 본 작업 등. 두세 줄이면 충분해요.
+    validations:
+      required: true
+  - type: input
+    id: links
+    attributes:
+      label: 작업 예시 링크 (선택, Portfolio link)
+      placeholder: https://github.com/octocat/some-project
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 확인 (Confirm)
+      options:
+        - label: "GitHub 아이디와 이 신청 내용이 공개된다는 것을 알고 있어요. (I understand this application is public.)"
+          required: true
+        - label: "작업 규칙(CLAUDE.md, HANDOFF.md)을 읽고 따를게요: 실명, 개인정보, 로그인 게시판 글 금지, 비하 없는 웃음. (I will follow the repo rules.)"
+          required: true

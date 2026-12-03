@@ -1,0 +1,51 @@
+name: 우리 학교 추가 신청 (Add your school)
+description: 대학 RPG에 우리 학교 캠퍼스를 넣어 달라고 신청합니다. 👍가 많은 학교부터 만듭니다.
+title: "학교 추가: "
+labels: ["school-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        허브(https://yj-yu.github.io/univ-rpg/#add)의 "우리 학교 추가"에서 오면 칸이 미리 채워져 있어요. 같은 학교 신청이 이미 있으면 새로 쓰지 말고 그 이슈에 👍를 눌러 주세요.
+        개인정보, 실명, 로그인해야 보이는 게시판 글은 적지 말아 주세요.
+  - type: input
+    id: school
+    attributes:
+      label: 학교 이름
+      placeholder: 한빛대학교
+    validations:
+      required: true
+  - type: input
+    id: school_en
+    attributes:
+      label: 영문 이름 (English name)
+      placeholder: Hanbit University
+  - type: input
+    id: campus
+    attributes:
+      label: 캠퍼스
+      placeholder: 본캠퍼스
+  - type: input
+    id: color
+    attributes:
+      label: 학교 색
+      description: "#로 시작하는 6자리 색"
+      placeholder: "#004ea2"
+  - type: input
+    id: motif
+    attributes:
+      label: 명물 그림
+      description: 엠블럼에 넣을 그림(mountain, duck, hall, pond, seaside, gate, hanok, leaf, blossom, sprout, book, tangerine, star, tower)
+      placeholder: tower
+  - type: textarea
+    id: places
+    attributes:
+      label: 꼭 넣고 싶은 장소와 이야기
+      placeholder: 정문 앞 은행나무길, 시험 기간 새벽의 도서관, 학식 돈가스
+  - type: dropdown
+    id: how
+    attributes:
+      label: 만드는 방법
+      options:
+        - 만들어 주세요
+        - 직접 만들어 볼게요

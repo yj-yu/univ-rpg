@@ -1,0 +1,6 @@
+{
+  "name": "univ-lobby",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node lobby.test.js" }
+}

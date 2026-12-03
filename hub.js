@@ -1,0 +1,636 @@
+/* hub.js: 대학 RPG 허브. games.json(게임 목록), status.json(Actions가 한 시간마다 모으는 현황),
+   GitHub 검색 API 한 번(별, 이슈를 바로 고침, 10분 캐시)을 읽어 지도, 엠블럼 띠, 카드를 그린다.
+   우리 학교 추가: 입력을 GitHub 이슈 양식(.github/ISSUE_TEMPLATE/add-school.yml)으로 넘기고, 신청 목록은 school-request 라벨 이슈에서 읽는다.
+   멀티플레이 로비: window.UNIV_LOBBY 또는 ?lobby= 에 wss 주소가 있으면 캠퍼스별 접속자 수를 받는다(docs/MULTIPLAYER.md). */
+(function () {
+  "use strict";
+  var LOBBY = new URLSearchParams(location.search).get("lobby") || window.UNIV_LOBBY || "";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var qsLang = new URLSearchParams(location.search).get("lang");
+  var lang = qsLang || store.get("univ.lang") || ((navigator.language || "ko").slice(0, 2) === "ko" ? "ko" : "en");
+  if (lang !== "en") lang = "ko";
+
+  var T = {
+    galleryNav: ["게임 갤러리","Gallery"],
+    galleryOpen: ["스크린샷 보기","View screenshots"],
+    galleryCount: ["{#}장","{#} images"],
+    gallerySource: ["원본 캡처 출처","Original capture"],
+    galleryPrev: ["이전 이미지","Previous image"],
+    galleryNext: ["다음 이미지","Next image"],
+    galleryImage: ["이미지","Image"],
+    galleryError: ["이미지를 불러오지 못했습니다. 원본 출처를 확인해 주세요.","Image unavailable. Check the original source."],
+    galleryEmpty: ["아직 공개할 실제 캡처가 없습니다.","No verified captures yet."],
+    galleryGameplay: ["실제 플레이 화면","Gameplay capture"],
+    galleryRender: ["게임 렌더링","In-game render"],
+    feedAiOnly: ["AI 요약만 보기","AI summaries only"],
+    workCreditsTitle: ["함께 만든 사람들","Community contributors"],
+    workCreditsEmpty: ["아직 공개 기여 기록이 없습니다. 반영 및 이름 표기에 동의한 경우 기록합니다.","No public credits yet. Names appear with confirmed implementation and consent."],
+    navUpdates: ["업데이트","Updates"],
+    feedTitle: ["AI 업데이트 피드","AI update feed"],
+    feedIntro: ["캠퍼스의 실제 개발 기록을 최신순으로 확인하세요. 커밋과 게임 배포는 다를 수 있습니다.","See real campus development records, newest first. Commits may not yet be deployed."],
+    feedFilter: ["캠퍼스 선택","Choose campus"],
+    feedMore: ["더 보기","Show more"],
+    feedStamp: ["기록 수집: {s}","Collected: {s}"],
+    feedEmpty: ["아직 수집된 업데이트가 없습니다.","No collected updates yet."],
+    feedCommit: ["커밋 원문","Commit source"],
+    feedAi: ["AI 요약","AI summary"],
+    feedRaw: ["개발 기록","Development record"],
+    galleryTitle: ["게임 속 캠퍼스","Inside the game"],
+    galleryNote: ["저장소에서 확인한 실제 게임 화면입니다. 현재 버전과 다를 수 있습니다.","Verified game captures from the repositories. They may differ from the current version."],
+    gallerySnu: ["관악 RPG 캠퍼스 플레이 화면","Gwanak RPG gameplay"],
+    galleryKaist: ["KAIST RPG E19 건물 렌더링","KAIST RPG E19 in-game render"],
+    workshopTitle: ["사용자 기여 시스템","Community contributions"],
+    workshopIntro: ["공개 사진 및 건의가 접수되고 검토되는 과정을 확인하세요.","Track public photos and suggestions through review."],
+    workshopFilter: ["진행 상태","Progress"],
+    workReceived: ["접수","Received"],
+    workReview: ["검토 중","In review"],
+    workDone: ["반영 완료","Implemented"],
+    workClosed: ["종료","Closed"],
+    workshopNote: ["반영 완료는 관리자 확인이 있는 건만 표시합니다. 동의한 닉네임만 크레딧에 표시하며, GitHub 협업 권한은 별도 신청입니다.","Implemented means a maintainer confirmed the change. Only opted-in nicknames receive credit. Collaborator access is a separate application."],
+    workshopAll: ["GitHub 전체 제안 보기","See all GitHub proposals"],
+    workshopUnknown: ["제안 현황을 아직 수집하지 못했습니다. GitHub에서 확인할 수 있습니다.","Proposal data is not available yet. Check GitHub."],
+    workshopEmpty: ["해당하는 제안이 없습니다.","No matching proposals."],
+    workshopCredit: ["기여자","Contributor"],
+    workshopSource: ["제안 원문","Issue source"],
+    workshopRecent: ["최근 수집된 제안 기준","Based on recently collected proposals"],
+    workshopPartial: ["최근 일부 제안만 집계했습니다.","Only a recent subset is included."],
+    sCommits: ["커밋 많은 순","Most commits"],
+    sStars: ["스타 많은 순","Most stars"],
+    sForks: ["포크 많은 순","Most forks"],
+    sContributors: ["기여자 많은 순","Most contributors"],
+    sIssues: ["열린 이슈 및 PR 많은 순","Most open issues and PRs"],
+    sSize: ["저장소 용량 큰 순","Largest repositories"],
+    mForks: ["포크", "Forks"], mContributors: ["기여자", "Contributors"], mSize: ["저장소 용량", "Repository size"], mIssues: ["열린 이슈 및 PR", "Open issues and PRs"], mUnknown: ["집계 전", "Not collected"],
+    overviewTitle: ["함께 커가는 세계", "A world growing together"], campusIntro: ["익숙한 곳으로 돌아가거나, 새로운 캠퍼스에서 모험을 시작하세요.", "Return to a familiar place or begin a new campus adventure."],
+    logoSources: ["학교 로고 출처 및 이용 조건", "University logo sources and terms"],
+    submitIdea: ["사진과 건의 보내기","Share a photo or idea"],
+    worldGenre: ["OPEN-WORLD CAMPUS RPG","OPEN-WORLD CAMPUS RPG"],
+    creditNote: ["제안은 GitHub 공개 이슈로 접수됩니다. 사진은 제출 화면에서 첨부할 수 있습니다. 자동 기여자 등록은 준비 중이며, 실제 반영 여부는 검토 후 결정됩니다.","Submissions are public GitHub issues; attach photos on the submission page. Automated contributor registration is in development; updates depend on review."],
+    title: ["에타버스","ETAVERSE"],
+    navCampus: ["캠퍼스", "Campuses"], navAdd: ["우리 학교 추가하기","Add your school"],
+    passport: ["캠퍼스 여권", "Campus Passport"], passCover: ["CAMPUS PASSPORT", "CAMPUS PASSPORT"],
+    eyebrow: ["AI-MANAGED / COMMUNITY-BUILT","AI-MANAGED / COMMUNITY-BUILT"],
+    h1a: ["AI가 관리하는,","Managed by AI."], h1b: ["우리가 만드는 오픈월드 RPG","Built by us."],
+    lead: ["학교의 사진 한 장, 새로운 장소, 작은 건의가 가상세계를 바꿉니다. AI 관리자가 제안을 검토하고, 반영된 기여를 기록하며 캠퍼스 RPG를 함께 발전시킵니다.","A campus photo, a new location or a small suggestion can change the virtual world. AI maintainers review submissions, credit accepted contributions and help evolve our open-world RPGs."],
+    browse: ["캠퍼스 둘러보기", "Explore campuses"], contribute: ["기여하기","Contribute"], github: ["오픈소스 살펴보기","Explore the source"],
+    random: ["랜덤 캠퍼스","Random campus"],
+    mapTitle: ["캠퍼스 지도","Campus atlas"], mapnote: ["지도에서 캠퍼스를 선택하세요","Select a campus on the map"], myTrip: ["내 여행길", "My trip"],
+    campusTitle: ["캠퍼스 둘러보기","Explore campuses"],
+    searchLabel: ["학교 검색", "Search campuses"], searchPh: ["학교 이름, 약칭, 캠퍼스 검색", "Search school, abbreviation or campus"], searchCount: ["{#}개 캠퍼스", "{#} campuses"], searchEmpty: ["검색 결과가 없어요. 다른 이름으로 검색해 보세요.", "No matches. Try another school name."],
+    mpTitle: ["캠퍼스와 캠퍼스를 연결하는 세계","A world connecting campuses"],
+    mpSoon: ["하나의 여권으로 여러 캠퍼스를 방문하고 친구와 함께 탐험하는 경험을 준비하고 있습니다. 지금은 캠퍼스마다 방문 도장을 모을 수 있습니다.","We are working toward a shared passport for exploring campuses with friends. For now, collect a stamp for each campus you visit."],
+    fAll: ["전체", "All"], fVisited: ["가 본 곳", "Visited"], fNew: ["아직 안 가 본 곳", "Not visited yet"],
+    sort: ["정렬", "Sort"], sName: ["가나다 순", "A to Z"], sRecent: ["최근 업데이트", "Recently updated"],
+    reqTitle: ["새로운 캠퍼스 제안","Campus proposals"], reqSub: ["함께 만들고 싶은 학교에 의견을 남기고 개발에 참여해 보세요.","Share feedback on campuses you would like to see and help build them."],
+    colTitle: ["같이 만들 사람을 찾아요", "Build it with us"],
+    colSub: ["캠퍼스 저장소에 직접 push하며 같이 만들고 싶다면 신청해 주세요. 신청은 공개 이슈로 모이고, 관리자가 확인한 뒤 GitHub 협업자로 초대합니다.", "Want push access to a campus repo? Apply here. Applications are public issues; once a maintainer checks yours, you get a GitHub collaborator invite."],
+    wkTitle: ["이번 주 캠퍼스 축제", "This week's campus festival"],
+    wkSub: ["순위 대신 함께 채우는 목표예요. 도전은 매주 월요일에 바뀝니다.", "No rankings, just goals we fill together. The challenge changes every Monday."],
+    wkMine: ["나의 주간 도전", "My weekly challenge"], wkGoal: ["이번 주에 이 중 {#}곳 들르기", "Visit {#} of these this week"],
+    wkDone: ["이번 주 도전 완료! 도장 옆에 축제 리본이 붙었어요.", "Challenge done! A festival ribbon now sits next to your stamps."],
+    wkLeft: ["남은 날", "Days left"],
+    wkAll: ["다 같이 목표", "Together goal"], wkAllSub: ["이번 주 모든 캠퍼스에 올라온 업데이트(커밋) 합계", "Updates (commits) pushed to every campus this week"],
+    wkEach: ["캠퍼스마다 이번 주 업데이트, 가나다 순", "This week's updates per campus, A to Z"], wkNone: ["아직 이번 주 업데이트가 없어요.", "No updates yet this week."],
+    wkOnline: ["지금 캠퍼스에 있는 사람 {#}명", "{#} people on campus now"],
+    th0: ["북쪽으로", "Head north"], th0d: ["지도에서 가장 북쪽에 있는 캠퍼스들", "The northernmost campuses on the map"],
+    th1: ["남쪽으로", "Head south"], th1d: ["지도에서 가장 남쪽에 있는 캠퍼스들", "The southernmost campuses on the map"],
+    th2: ["해 뜨는 쪽", "Toward the sunrise"], th2d: ["동쪽 끝에 가까운 캠퍼스들", "Campuses toward the east coast"],
+    th3: ["해 지는 쪽", "Toward the sunset"], th3d: ["서쪽 바다에 가까운 캠퍼스들", "Campuses toward the west coast"],
+    th4: ["바다 냄새", "Sea breeze"], th4d: ["바다가 가까운 캠퍼스들", "Campuses close to the sea"],
+    th5: ["처음 가 보는 곳", "Somewhere new"], th5d: ["아직 도장이 없는 캠퍼스 아무 곳이나", "Any campus you have no stamp for yet"],
+    th6: ["이웃 마실", "Visit the neighbors"], th6d: ["마지막으로 간 캠퍼스와 가까운 곳들", "Campuses near the last one you visited"],
+    navCollab: ["협업 신청", "Join the crew"],
+    colApply: ["협업자 신청하기", "Apply as a collaborator"],
+    colNote: ["GitHub 아이디와 신청 내용은 공개됩니다. 이메일, 전화번호, 실명은 적지 말아 주세요.", "Your GitHub username and application are public. Please leave out email, phone and real name."],
+    colEmpty: ["아직 신청이 없어요. 첫 번째 협업자가 되어 주세요.", "No applications yet. Be the first."],
+    colNew: ["신청", "Applied"], colOk: ["확인함", "Approved"], colInv: ["초대함", "Invited"], colAny: ["어디든", "Anywhere"],
+    joinTitle: ["당신의 제안으로 세계가 확장됩니다","Your ideas shape the world"],
+    j1t: ["사진과 건의 보내기","Share photos and ideas"], j1: ["직접 찍은 캠퍼스 사진이나 지도 수정, 건물, 퀘스트 아이디어를 제안해 주세요.","Share your own campus photos, map corrections, building references or quest ideas."],
+    j2t: ["AI 관리자의 검토","AI maintainer review"], j2: ["AI 관리자가 제안의 정확성과 활용 가능성을 검토하고 해당 캠퍼스의 개발 작업에 연결합니다.","AI maintainers review accuracy and suitability, then connect useful proposals to campus development."],
+    j3t: ["세계 업데이트와 기여 기록","World updates and credit"], j3: ["반영된 제안은 가상세계의 업데이트로 이어지고, 공개 기여에 동의한 참여자는 Contributor로 기록하는 것을 목표로 합니다.","Accepted proposals lead to world updates. Our goal is to credit contributors who opt in to public attribution."],
+    foot1: ["에타버스는 AI와 커뮤니티가 함께 만드는 비공식 오픈소스 프로젝트입니다. 학교 로고는 식별 목적으로 표시하며 각 대학의 상표입니다.","ETAVERSE is an unofficial open-source project built by AI and the community. University logos are used for identification and remain their respective owners' marks."],
+    foot2: ["캠퍼스 지도 © OpenStreetMap contributors (ODbL). 전국 지도 Natural Earth. 현황은 GitHub에서 한 시간마다 모읍니다.", "Campus maps © OpenStreetMap contributors (ODbL). Country map from Natural Earth. Status is collected from GitHub every hour."],
+    pName: ["이름 (12자)", "Name (12 chars)"], pColor: ["색", "Color"], stamps: ["방문 도장", "Stamps"], done: ["닫기", "Close"],
+    play: ["플레이", "Play"], code: ["코드", "Code"], idea: ["제안하기","Suggest"], visited: ["방문함", "VISITED"],
+    stCampus: ["캠퍼스", "campuses"], stCommits: ["커밋", "commits"], stStars: ["별", "stars"], stIssues: ["열린 이슈", "open issues"], stDeploy: ["배포 정상", "deploys green"], stMe: ["내 도장", "my stamps"],
+    dOk: ["배포 정상", "Live"], dRun: ["배포 중", "Deploying"], dBad: ["배포 실패", "Deploy failed"], dUnk: ["상태 모름", "Unknown"],
+    upd: ["현황 갱신", "Status updated"],
+    nextGo: ["다음 행선지로 {s} 어때요?", "How about {s} next?"], allDone: ["모든 캠퍼스 도장을 모았어요!", "You collected every campus stamp!"],
+    online: ["지금 {#}명이 캠퍼스를 걷고 있어요.", "{#} people are walking campuses right now."],
+    namePh: ["예: 관악새내기", "e.g. Freshie"],
+    addCardT: ["다음 캠퍼스는 우리 학교","Your campus could be next"], addCardP: ["새로운 캠퍼스를 제안하거나 직접 개발에 참여해 보세요.","Suggest a new campus or help build it yourself."],
+    addEyebrow: ["NEW CAMPUS", "NEW CAMPUS"], addTitle: ["우리 학교 추가하기", "Add your school"],
+    addSub: ["학교 이름과 캠퍼스의 특징을 알려 주세요. GitHub에 공개 제안으로 등록해 함께 개발할 수 있습니다.","Tell us about your school and its distinctive places. Your public GitHub proposal can help others build it with you."],
+    aName: ["학교 이름", "School name"], aEn: ["영문 이름", "English name"], aCampus: ["캠퍼스", "Campus"], aColor: ["학교 색", "School color"], aMotif: ["명물 그림", "Landmark motif"],
+    aPlaces: ["꼭 넣고 싶은 장소와 이야기", "Places and stories to include"], aHow: ["만드는 방법", "How to build it"],
+    aHow1: ["만들어 주세요", "Please build it"], aHow2: ["제가 직접 만들어 볼게요", "I will try building it myself"],
+    aNote: ["GitHub 이슈 화면이 열려요. 로그인 후 제출하면 끝.", "Opens a GitHub issue form. Sign in and submit."],
+    aSubmit: ["신청서 만들기", "Create request"], preview: ["미리 보기", "Preview"],
+    pvName: ["우리 학교", "Your school"], pvCampus: ["본캠퍼스", "Main campus"], pvBlurb: ["여기에 우리 학교 이야기가 들어갑니다. 정문, 도서관, 학식, 그리고 우리만 아는 지름길까지.", "Your school's story goes here. The gate, the library, the cafeteria and the shortcuts only students know."],
+    pvSoon: ["준비 중", "Coming soon"],
+    tplHint: ["템플릿 저장소에서 시작하면 지도와 엔진이 이미 들어 있어요: {s}", "Start from the template repository with the map pipeline and engine ready: {s}"],
+    votes: ["표", "votes"],
+    wip: ["준비 중", "In progress"], wipBlurb: ["캠퍼스의 지도, 건물과 게임 콘텐츠를 준비하고 있습니다. 구현하고 싶은 장소와 이야기를 제안해 주세요.","The campus map, buildings and game content are in development. Suggest places and stories to include."],
+    preview2: ["미리 보기", "Early look"]
+  };
+  function t(k) { var v = T[k]; return v ? v[lang === "en" ? 1 : 0] : k; }
+  function fmt(k, s) { return t(k).replace("{s}", s).replace("{#}", s); }
+  function ago(iso) {
+    var s = (Date.now() - Date.parse(iso)) / 1000;
+    if (!iso || !isFinite(s)) return "";
+    if (s < 60) return lang === "en" ? "just now" : "방금";
+    var u = [[60, "분", "m"], [60, "시간", "h"], [24, "일", "d"], [30, "달", "mo"], [12, "년", "y"]], n = s / 60, i = 0;
+    while (i < u.length - 1 && n >= u[i + 1][0]) { n /= u[i + 1][0]; i++; }
+    n = Math.floor(n);
+    return lang === "en" ? n + u[i][2] + " ago" : n + u[i][1] + " 전";
+  }
+
+  var games = [], owner = "yj-yu", hubRepo = "univ-rpg", status = {}, live = {}, geo = null, filter = "all", searchQuery = "", sortBy = validSort(store.get("univ.sort2")), counts = {}, requests = null, collab = null, template = null;
+  var NUDGE = { snu: [-4, 4], uos: [4, -4], kaist: [9, -3], chungnam: [-9, 3] };
+  var LABEL = { snu: [-12, 16, "end"], uos: [12, -6, "start"], chungnam: [-14, 5, "end"], jbnu: [-14, 5, "end"], chonnam: [-14, 5, "end"] };
+  var ICON = {
+    star: '<svg viewBox="0 0 16 16"><path d="m8 1.5 2 4.1 4.5.6-3.3 3.2.8 4.5L8 11.8 4 13.9l.8-4.5L1.5 6.2 6 5.6z" fill="currentColor"/></svg>',
+    commit: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 8h4m6 0h4" stroke="currentColor" stroke-width="1.6"/></svg>',
+    issue: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>',
+    clock: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+  };
+
+  function g18(g) { return g[lang] || g.ko; }
+  function st(g) { var s = Object.assign({}, status[g.repo] || {}), l = g.repo && live[g.repo.toLowerCase()]; if (l) { s.stars = l.stars; s.issues = l.issues; if (!s.pushed || l.pushed > s.pushed) s.pushed = l.pushed; } return s; }
+  function emb(g, size) {
+    var x = g18(g), label = x.short || x.name || "", logo = g.logo;
+    var safe = logo && /^(?:logos\/[\w-]+\.(?:png|svg|jpg)$|https:\/\/(?:(?:www\.)?studyinkorea\.go\.kr\/file\/imgpreview3\.do\?|upload\.wikimedia\.org\/wikipedia\/(?:commons|en)\/|www\.kunsan\.ac\.kr\/images\/|www\.mmu\.ac\.kr\/images\/|www\.knsu\.ac\.kr\/_res\/|www\.gknu\.ac\.kr\/data\/|fund\.hknu\.ac\.kr\/sites\/kor\/images\/|www\.scnu\.ac\.kr\/images\/|www\.gnu\.ac\.kr\/images\/))/.test(logo.url || "");
+    safe = safe && !failedLogos[logo.url];
+    var wide = safe && logo.w && logo.h && logo.w / logo.h > 2.2;
+    return '<span class="school-logo' + (safe ? ' has-logo' : '') + (wide ? ' wide' : '') + '" style="--logo-size:' + (size || 64) + 'px">' +
+      (safe ? '<img src="' + esc(logo.url) + '" alt="' + esc(x.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
+      '<span class="school-name-fallback">' + esc(label) + '</span></span>';
+  }
+  var failedLogos = Object.create(null);
+  document.addEventListener("error", function (e) {
+    if (e.target && e.target.matches && e.target.matches(".school-logo img")) {
+      failedLogos[e.target.getAttribute("src")] = true;
+      e.target.parentElement.classList.remove("has-logo"); e.target.remove();
+    }
+  }, true);
+  function byId(id) { for (var i = 0; i < games.length; i++) if (games[i].id === id) return games[i]; return null; }
+
+  function applyText() {
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i")); });
+    $("langBtn").textContent = lang === "en" ? "한국어" : "EN";
+    $("pName").placeholder = t("namePh");
+    $("campusSearch").placeholder = t("searchPh");
+    $("map").setAttribute("aria-label", t("mapTitle"));
+    document.querySelectorAll("[data-alt]").forEach(function (el) { el.alt = t(el.getAttribute("data-alt")); });
+  }
+
+  /* ---------- 지도 ---------- */
+  function proj(lon, lat) { return [(lon - geo.W[0]) * geo.k * geo.S, (geo.H[1] - lat) * geo.S]; }
+  function pt(g) { var o = proj(g.lon, g.lat), n = NUDGE[g.id] || [0, 0]; return [+(o[0] + n[0]).toFixed(1), +(o[1] + n[1]).toFixed(1)]; }
+  function drawMap() {
+    if (!geo) return;
+    var svg = $("map"), p = Passport.get(), h = "";
+    var insets = games.filter(function (g) { return g.mapInset; });
+    svg.setAttribute("viewBox", "70 10 " + (geo.w - 90) + " " + (geo.h - 10 + insets.length * 55));
+    h += '<path class="kp" d="' + geo.paths.kp + '"/><path class="kr" d="' + geo.paths.kr + '"/>';
+    var trip = Object.keys(p.stamps).filter(function (id) { var g = byId(id); return g && !g.mapInset; }).sort(function (a, b) { return p.stamps[a].first - p.stamps[b].first; });
+    if (trip.length > 1) h += '<polyline class="route" points="' + trip.map(function (id) { return pt(byId(id)).join(","); }).join(" ") + '"/>';
+    games.filter(function (g) { return !g.mapInset; }).forEach(function (g) {
+      var q = pt(g), o = proj(g.lon, g.lat), lb = LABEL[g.id] || [12, 5, "start"];
+      if (NUDGE[g.id]) h += '<line class="lead" x1="' + o[0].toFixed(1) + '" y1="' + o[1].toFixed(1) + '" x2="' + q[0] + '" y2="' + q[1] + '"/>';
+      h += '<g class="pin' + (g.wip ? " wip" : "") + (p.stamps[g.id] ? " visited" : "") + (visible(g) ? "" : " dim") + '" data-id="' + g.id + '" style="--c:' + g.color + '" tabindex="0" role="link" aria-label="' + esc(g18(g).name) + '">' +
+        '<circle class="halo" cx="' + q[0] + '" cy="' + q[1] + '" r="18"/><circle class="dot" cx="' + q[0] + '" cy="' + q[1] + '" r="8"/>' +
+        '<text x="' + (q[0] + lb[0]) + '" y="' + (q[1] + lb[1]) + '" text-anchor="' + lb[2] + '">' + esc(g18(g).short) + (counts[g.id] ? " 👥" + counts[g.id] : "") + "</text></g>";
+    });
+    insets.forEach(function (g, i) {
+      var y = geo.h + 7 + i * 55, x = 85, w = geo.w - 120;
+      h += '<g class="pin overseas' + (p.stamps[g.id] ? ' visited' : '') + (visible(g) ? '' : ' dim') + '" data-id="' + esc(g.id) + '" style="--c:' + g.color + '" tabindex="0" role="link" aria-label="' + esc(g18(g).name) + '">' +
+        '<rect class="inset-bg" x="' + x + '" y="' + y + '" width="' + w + '" height="45" rx="9"/>' +
+        '<circle class="dot" cx="' + (x + 23) + '" cy="' + (y + 22) + '" r="7"/>' +
+        '<text class="inset-name" x="' + (x + 40) + '" y="' + (y + 19) + '">' + esc(g18(g).name) + '</text>' +
+        '<text class="inset-location" x="' + (x + 40) + '" y="' + (y + 34) + '">' + esc(g18(g).campus) + ' / USA</text>' +
+        '<path class="inset-arrow" d="M' + (x+w-27) + ' ' + (y+16) + 'l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    });
+    svg.innerHTML = h;
+  }
+
+  /* ---------- 현황, 띠, 카드 ---------- */
+  function drawStats() {
+    var tot = { commits: 0, stars: 0, issues: 0, ok: 0 }, known = 0;
+    games.forEach(function (g) { var s = st(g); if (s.commits != null) known++; tot.commits += s.commits || 0; tot.stars += s.stars || 0; tot.issues += s.issues || 0; if (s.deploy && s.deploy.conclusion === "success") tot.ok++; });
+    var cells = [[games.length, "stCampus"], [known ? tot.commits.toLocaleString() : "…", "stCommits"], [tot.stars, "stStars"], [tot.issues, "stIssues"], [(known ? tot.ok : "…") + "/" + games.length, "stDeploy", tot.ok === games.length ? "ok" : ""], [Passport.count() + "/" + games.length, "stMe"]];
+    $("stats").innerHTML = cells.map(function (c) { return '<div class="stat ' + (c[2] || "") + '"><b>' + esc(c[0]) + "</b><span>" + esc(t(c[1])) + "</span></div>"; }).join("");
+    $("campusCount").textContent = games.length;
+  }
+  function drawMarquee() {
+    var one = games.slice().sort(byName).map(function (g) { return '<a href="' + esc(g.url) + '" data-play="' + g.id + '" title="' + esc(g18(g).name) + '">' + emb(g, 96) + "</a>"; }).join("");
+    $("marquee").innerHTML = one + one;
+  }
+  function badge(s) {
+    var d = s.deploy;
+    if (!d) return '<span class="badge unk">' + esc(t("dUnk")) + "</span>";
+    var cls = d.status !== "completed" ? "run" : d.conclusion === "success" ? "ok" : "bad", k = cls === "run" ? "dRun" : cls === "ok" ? "dOk" : "dBad";
+    return '<a class="badge ' + cls + '" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(t(k)) + "</a>";
+  }
+  function searchKey(s) { return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s_-]+/g, ""); }
+  function visible(g) {
+    var v = !!Passport.get().stamps[g.id];
+    if (filter === "visited" && !v || filter === "new" && v) return false;
+    if (!searchQuery) return true;
+    var names = [g.repo, g.id];
+    [g.ko, g.en].forEach(function (x) { if (x) names.push(x.name, x.short, x.campus); });
+    return names.some(function (x) { return searchKey(x).includes(searchQuery); });
+  }
+  /* 학교 이름은 기본 정렬 및 동일 지표의 보조 정렬이다. */
+  function byName(a, b) { var x = g18(a), y = g18(b); return (x.sort || x.name).localeCompare(y.sort || y.name, lang === "en" ? "en" : "ko"); }
+
+  var galleryGame=null,galleryIndex=0,galleryFocus=null,curatedNews=[];
+  function captures(g){return (Array.isArray(g.screenshots)?g.screenshots:[]).filter(function(s){return s&&/^screenshots\/[a-z0-9_-]+\.(png|webp|jpe?g)$/i.test(s.src||"")&&/^https:\/\/github\.com\/yj-yu\/[\w-]+\/blob\/[a-f0-9]{40}\//.test(s.source||"");});}
+  function shotCaption(s){return (lang==="en"?s.en:s.ko)||s.ko||s.en||"";}
+  function shotKind(s){return t(s.kind==="render"?"galleryRender":"galleryGameplay");}
+  function galleryLabel(g){return t("galleryOpen")+" / "+g18(g).name;}
+  function drawGallery(){var list=games.filter(function(g){return captures(g).length;}).sort(byName);$("galleryGrid").innerHTML=list.length?list.map(function(g){var ss=captures(g),x=g18(g),s=ss[0];return '<button type="button" class="gallery-cover" data-gallery="'+esc(g.id)+'" aria-label="'+esc(galleryLabel(g))+'"><img src="'+esc(s.src)+'" alt="'+esc(shotCaption(s))+'" loading="lazy" decoding="async"><span class="gallery-type">'+esc(shotKind(s))+'</span><span class="gallery-cover-copy"><span><small>'+esc(x.campus)+'</small><strong>'+esc(x.name)+'</strong></span><span class="gallery-count">'+esc(fmt("galleryCount",ss.length))+' ↗</span></span></button>';}).join(""):'<p class="activity-note">'+esc(t("galleryEmpty"))+'</p>';}
+  function cardGallery(g){var ss=captures(g);if(!ss.length)return "";return '<button type="button" class="card-gallery" data-gallery="'+esc(g.id)+'" aria-label="'+esc(galleryLabel(g))+'"><img src="'+esc(ss[0].src)+'" alt="" loading="lazy" decoding="async"><span><b>'+esc(t("galleryOpen"))+'</b><small>'+esc(fmt("galleryCount",ss.length))+'</small></span><span aria-hidden="true">↗</span></button>';}
+  function showShot(n){if(!galleryGame)return;var ss=captures(galleryGame);if(!ss.length)return;galleryIndex=(n+ss.length)%ss.length;var s=ss[galleryIndex],img=$("galleryImage");$("galleryError").hidden=true;img.hidden=false;img.alt=shotCaption(s);img.src=s.src;$("gallerySchool").textContent=g18(galleryGame).name;$("galleryCaption").textContent=shotCaption(s);$("galleryKind").textContent=shotKind(s);$("gallerySource").href=s.source;$("galleryPage").textContent=(galleryIndex+1)+" / "+ss.length;$("galleryPrev").setAttribute("aria-label",t("galleryPrev"));$("galleryNext").setAttribute("aria-label",t("galleryNext"));$("galleryPrev").disabled=$("galleryNext").disabled=ss.length<2;$("galleryPlay").href=galleryGame.url+(lang==="en"?"?lang=en":"");$("galleryPlay").setAttribute("data-play",galleryGame.id);$("galleryThumbs").innerHTML=ss.map(function(s,i){return '<button type="button" data-shot="'+i+'" aria-pressed="'+(i===galleryIndex)+'" aria-label="'+esc(t("galleryImage")+" "+(i+1)+": "+shotCaption(s))+'"><img src="'+esc(s.src)+'" alt="" loading="lazy" decoding="async"></button>';}).join("");}
+  function openGallery(id,trigger){var g=byId(id);if(!g||!captures(g).length)return;galleryGame=g;galleryFocus=trigger;showShot(0);openDlg($("galleryDlg"));$("galleryDlg").querySelector(".gallery-close").focus();}
+  $("galleryImage").addEventListener("error",function(){this.hidden=true;$("galleryError").hidden=false;});
+  $("galleryPrev").onclick=function(){showShot(galleryIndex-1);};$("galleryNext").onclick=function(){showShot(galleryIndex+1);};
+  $("galleryThumbs").onclick=function(e){var b=e.target.closest("[data-shot]");if(!b)return;var n=Number(b.dataset.shot);showShot(n);var next=this.querySelector('[data-shot="'+n+'"]');if(next)next.focus();};
+  $("galleryDlg").addEventListener("keydown",function(e){if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();showShot(galleryIndex+(e.key==="ArrowLeft"?-1:1));}});
+  $("galleryDlg").addEventListener("close",function(){var id=galleryGame&&galleryGame.id;galleryGame=null;if(galleryFocus&&galleryFocus.isConnected)galleryFocus.focus();else if(id){var el=Array.from(document.querySelectorAll("[data-gallery]")).find(function(x){return x.dataset.gallery===id;});if(el)el.focus();}});
+
+  function card(g, opt) {
+    opt = opt || {};
+    var x = g18(g), s = opt.preview ? {} : st(g), repo = "https://github.com/" + owner + "/" + g.repo, got = !opt.preview && Passport.get().stamps[g.id];
+    var vars = "--c:" + g.color + ";--c2:" + Emblem.shade(g.color, 0.22) + ";--c3:" + Emblem.shade(g.color, -0.35);
+    return '<article class="card' + (g.wip ? " wip" : "") + '" data-id="' + esc(g.id) + '" style="' + vars + '">' +
+      '<div class="card-head"><div class="em">' + emb(g, 84) + '</div><div class="body"><div class="cp">' + esc(x.campus) + '</div><div class="nm">' + esc(x.name) + (counts[g.id] ? " (" + counts[g.id] + ")" : "") + '<small>' + esc(lang === "en" ? g.ko.name : (g.en && g.en.name)) + '</small></div></div></div>' +
+      '<div class="card-flags">' + (g.wip ? '<span class="wipmark">' + esc(t("wip")) + '</span>' : '') + (got ? '<span class="stampmark">' + esc(t("visited")) + ' ' + new Date(got.first).toISOString().slice(5, 10).replace("-", ".") + '</span>' : '') + '</div>' +
+      '<div class="lower">' + (opt.preview ? "" : cardGallery(g)) + '<p class="blurb">' + esc(x.blurb || (g.wip ? t("wipBlurb") : "")) + "</p>" +
+        (opt.preview ? '<div class="meta"><span class="badge unk">' + esc(t("pvSoon")) + "</span></div>" :
+        '<div class="meta">' + badge(s) +
+          "<span title=\"stars\">" + ICON.star + (s.stars != null ? s.stars : "…") + "</span>" +
+          "<span title=\"commits\">" + ICON.commit + (s.commits != null ? s.commits.toLocaleString() : "…") + "</span>" +
+          "<span title=\"" + esc(t("mIssues")) + "\">" + ICON.issue + (s.issues != null ? s.issues : "…") + "</span>" +
+          (s.pushed ? "<span>" + ICON.clock + esc(ago(s.pushed)) + "</span>" : "") + "</div>" +
+        metricLine(s) + '<div class="last">' + (s.last ? "<code>" + esc(s.last.sha) + "</code> " + esc(ago(s.last.date)) + '<div class="msg">' + esc(s.last.msg) + "</div>" : "&nbsp;") + "</div>") +
+        (opt.preview ? "" : '<div class="acts"><a class="play" href="' + esc(g.url) + (lang === "en" ? "?lang=en" : "") + '" data-play="' + g.id + '">▶ ' + esc(t(g.wip ? "preview2" : "play")) + "</a>" +
+          '<a href="' + repo + '" target="_blank" rel="noopener">' + esc(t("code")) + "</a>" +
+          '<a href="https://github.com/' + owner + '/' + hubRepo + '/issues/new?template=world-update.yml&amp;campus=' + encodeURIComponent(x.name) + '&amp;title=' + encodeURIComponent("[World update] " + x.name + " — ") + '" target="_blank" rel="noopener">' + esc(t("idea")) + "</a></div>") +
+      "</div></article>";
+  }
+  function validSort(key) { return ["name","recent","commits","stars","forks","contributors","issues","size"].indexOf(key) >= 0 ? key : "name"; }
+  function compareMetric(a, b, key, getStatus, nameCompare) {
+    if (key === "name") return nameCompare(a, b);
+    var x = getStatus(a), y = getStatus(b);
+    var av = key === "recent" ? Date.parse(x.pushed || "") : x[key], bv = key === "recent" ? Date.parse(y.pushed || "") : y[key];
+    var ak = typeof av === "number" && Number.isFinite(av), bk = typeof bv === "number" && Number.isFinite(bv);
+    if (ak !== bk) return ak ? -1 : 1;
+    if (ak && av !== bv) return bv - av;
+    return nameCompare(a, b);
+  }
+  function byMetric(a, b) { return compareMetric(a, b, sortBy, st, byName); }
+  function metricLine(s) {
+    var key = sortBy, label = {forks:"mForks",contributors:"mContributors",size:"mSize"}[key];
+    if (!label) return "";
+    var n = s[key], value = typeof n === "number" && Number.isFinite(n) ? (key === "size" ? (n / 1024).toLocaleString(undefined, {maximumFractionDigits:1}) + " MB" : n.toLocaleString()) : t("mUnknown");
+    return '<div class="sort-metric"><span>' + esc(t(label)) + '</span><b>' + esc(value) + '</b></div>';
+  }
+  function drawCards() {
+    var list = games.slice().sort(byMetric);
+    var matches = list.filter(visible);
+    $("searchCount").textContent = fmt("searchCount", matches.length);
+    $("grid").innerHTML = (matches.length ? matches.map(function (g) { return card(g); }).join("") : '<p class="search-empty">' + esc(t("searchEmpty")) + '</p>') +
+      '<button class="card add-card" type="button" data-open="add"><span class="plus">+</span><b>' + esc(t("addCardT")) + "</b><p>" + esc(t("addCardP")) + "</p></button>";
+  }
+  function drawRequests() {
+    if (!requests || !requests.length) { $("requests").hidden = true; return; }
+    $("requests").hidden = false;
+    $("reqList").innerHTML = requests.map(function (r) {
+      return '<a class="req" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + '<span class="school-logo"><span class="school-name-fallback">' + esc(r.name) + '</span></span>' +
+        '<div><div class="nm">' + esc(r.name) + "</div><small>" + esc(r.campus || "") + "</small></div><span class=\"votes\">👍 " + r.votes + "</span></a>";
+    }).join("");
+  }
+  function drawCollab() {
+    var box = $("colList"); if (!box) return;
+    if (!collab) { box.innerHTML = ""; return; }
+    if (!collab.length) { box.innerHTML = '<p class="col-empty">' + esc(t("colEmpty")) + "</p>"; return; }
+    box.innerHTML = collab.map(function (c) {
+      var stt = c.invited ? "inv" : c.ok ? "ok" : "new";
+      var where = c.any || !c.repos.length ? [t("colAny")] : c.repos.map(function (r) { var g = null; games.forEach(function (x) { if (x.repo === r) g = x; }); return g ? g18(g).short : r; });
+      return '<a class="col" href="' + esc(c.url) + '" target="_blank" rel="noopener"><img src="https://github.com/' + encodeURIComponent(c.login) + '.png?size=64" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">' +
+        '<div><b>@' + esc(c.login) + '</b><small>' + esc(where.slice(0, 4).join(", ") + (where.length > 4 ? " +" + (where.length - 4) : "")) + "</small></div>" +
+        '<span class="col-st ' + stt + '">' + esc(t(stt === "inv" ? "colInv" : stt === "ok" ? "colOk" : "colNew")) + "</span></a>";
+    }).join("");
+  }
+  function loadCollab() {
+    return cached("univ.col", 10 * 60 * 1000, "https://api.github.com/repos/" + owner + "/" + hubRepo + "/issues?labels=collaborator&state=all&per_page=60").then(function (list) {
+      collab = (list || []).filter(function (it) { return !it.pull_request && it.state_reason !== "not_planned"; }).map(function (it) {
+        var labels = (it.labels || []).map(function (l) { return l.name; }), raw = field(it.body, ["GitHub 아이디"]).replace(/^@/, "");
+        var m = /###\s*참여하고 싶은 캠퍼스[^\n]*\n+([^#]*)/.exec(it.body || ""), picked = m ? m[1] : "";
+        return { url: it.html_url, login: /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(raw) ? raw : it.user.login, ok: labels.indexOf("approved") >= 0, invited: labels.indexOf("invited") >= 0,
+          any: /전체|Any/.test(picked), repos: (picked.match(/[a-z0-9-]+-rpg/gi) || []).map(function (r) { return r.toLowerCase(); }) };
+      }).slice(0, 30);
+      drawCollab();
+    }).catch(function () { collab = null; drawCollab(); });
+  }
+  /* ---------- 주간 축제: 순위 없이, 내 도전과 다 같이 목표 ---------- */
+  var SEA = ["pknu", "kmou", "mmu", "jejunu", "inu", "kunsan", "pnu", "postech"];
+  function weekInfo() {
+    var KST = 9 * 3600e3, d = new Date(Date.now() + KST), dow = (d.getUTCDay() + 6) % 7;
+    var start = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow) - KST;
+    return { start: start, n: Math.floor((start + KST) / (7 * 864e5)), left: 7 - dow };
+  }
+  function theme(w, p) {
+    var kr = games.filter(function (g) { return g.lat > 32 && g.lat < 39; }), k = ((w.n % 7) + 7) % 7, ids;
+    function top(f, n) { return kr.slice().sort(function (a, b) { return f(b) - f(a); }).slice(0, n || 10); }
+    if (k === 0) ids = top(function (g) { return g.lat; });
+    else if (k === 1) ids = top(function (g) { return -g.lat; });
+    else if (k === 2) ids = top(function (g) { return g.lon; });
+    else if (k === 3) ids = top(function (g) { return -g.lon; });
+    else if (k === 4) ids = kr.filter(function (g) { return SEA.indexOf(g.id) >= 0; });
+    else if (k === 5) ids = kr.filter(function (g) { var s = p.stamps[g.id]; return !s || s.first >= w.start; });
+    else { var at = byId(p.at) || byId("snu") || kr[0]; ids = top(function (g) { return -Math.hypot(g.lat - at.lat, (g.lon - at.lon) * 0.8); }, 7); }
+    return { k: k, list: ids.slice().sort(byName) };
+  }
+  function drawWeek() {
+    if (!$("wkMine") || !games.length) return;
+    var p = Passport.get(), w = weekInfo(), th = theme(w, p), goal = Math.min(3, th.list.length);
+    var got = th.list.filter(function (g) { var s = p.stamps[g.id]; return s && (s.last || s.first) >= w.start; }).length, done = got >= goal;
+    $("wkMine").innerHTML = '<div class="wk-top"><b>' + esc(t("wkMine")) + '</b><small>' + esc(t("wkLeft")) + " " + w.left + "</small></div>" +
+      '<h3>' + esc(t("th" + th.k)) + '</h3><p>' + esc(t("th" + th.k + "d")) + ". " + esc(fmt("wkGoal", goal)) + "</p>" +
+      '<div class="wk-bar"><i style="width:' + Math.round(100 * Math.min(got, goal) / Math.max(1, goal)) + '%"></i><span>' + Math.min(got, goal) + " / " + goal + "</span></div>" +
+      (done ? '<p class="wk-done">🎀 ' + esc(t("wkDone")) + "</p>" : "") +
+      '<div class="wk-chips">' + th.list.map(function (g) { var s = p.stamps[g.id], on = s && (s.last || s.first) >= w.start;
+        return '<a href="' + esc(g.url) + '" data-play="' + esc(g.id) + '" class="wk-chip' + (on ? " on" : "") + '" style="--c:' + g.color + '">' + (on ? "✓ " : "") + esc(g18(g).short) + "</a>"; }).join("") + "</div>";
+    var rows = games.slice().sort(byName).map(function (g) { return { g: g, n: (status[g.repo] || {}).week || 0 }; }), total = 0;
+    rows.forEach(function (r) { total += r.n; });
+    var have = games.some(function (g) { return status[g.repo] && typeof status[g.repo].week === "number"; });
+    var target = Math.max(100, Math.ceil(total / 100) * 100 + (total % 100 ? 0 : 100));
+    var online = 0; Object.keys(counts).forEach(function (k) { online += counts[k]; });
+    $("wkAll").innerHTML = '<div class="wk-top"><b>' + esc(t("wkAll")) + "</b></div>" +
+      (have ? '<h3>' + total.toLocaleString() + ' <small>/ ' + target.toLocaleString() + "</small></h3><p>" + esc(t("wkAllSub")) + "</p>" +
+        '<div class="wk-bar all"><i style="width:' + Math.round(100 * total / target) + '%"></i></div>' +
+        '<p class="wk-each">' + esc(t("wkEach")) + "</p>" +
+        (total ? '<div class="wk-chips">' + rows.filter(function (r) { return r.n > 0; }).map(function (r) { return '<a href="#campuses" class="wk-chip n" style="--c:' + r.g.color + '">' + esc(g18(r.g).short) + " <b>" + r.n + "</b></a>"; }).join("") + "</div>" : '<p class="wk-each">' + esc(t("wkNone")) + "</p>")
+        : '<p>' + esc(t("wkAllSub")) + "</p>") +
+      (online ? '<p class="wk-online"><span class="live"></span>' + esc(fmt("wkOnline", online)) + "</p>" : "");
+  }
+  function drawUpdated() { var gen = window.__generated; $("updated").textContent = gen ? t("upd") + ": " + ago(gen) : ""; }
+
+  /* 실제 커밋 및 공개 제안의 수집 결과. AI 요약은 확인한 SHA에만 적용한다. */
+  var feedLimit = 8, workshop = null;
+  var FEED_SUMMARIES = {
+    "gwanak-rpg:5a383d3": ["화면 중앙을 가리던 구간 타이머 HUD를 제거했습니다.","Removed the segment timer overlay that obscured the center of the screen."],
+    "kaist-rpg:cdaf06f": ["거위 안내 문구가 반복 갱신되는 문제를 줄였습니다.","Prevented repeated refreshes of the goose guidance text."],
+    "postech-rpg:7c142d3": ["실제 OSM 캠퍼스 지도에서도 탐험 퀘스트를 완료할 수 있도록 수정했습니다.","Adjusted exploration quests so they can be completed on the real OSM campus map."],
+    "uw-rpg:101fc9e": ["숲과 벚나무 통합에 맞춰 OSM 지면 재질을 조정했습니다.","Reconciled OSM ground materials with the woodland and cherry-tree integration."]
+  };
+  function feedRows() {
+    var seen = Object.create(null), rows = [];
+    curatedNews.forEach(function(n){var g=byId(n.id);if(!g||!(/^[a-f0-9]{40}$/i.test(n.sha||""))||!Number.isFinite(Date.parse(n.date))||typeof n.ko!=="string"||typeof n.en!=="string")return;var key=g.repo+":"+n.sha.slice(0,7);if(seen[key])return;seen[key]=true;rows.push({g:g,c:{sha:n.sha,date:n.date},summary:[n.ko,n.en]});});
+    games.forEach(function (g) {
+      var s = status[g.repo] || {}, recent = Array.isArray(s.recent) ? s.recent : (s.last ? [s.last] : []);
+      recent.forEach(function (c) {
+        if (!c || !/^[a-f0-9]{7,40}$/i.test(c.sha) || !Number.isFinite(Date.parse(c.date))) return;
+        var key = g.repo + ":" + c.sha.slice(0, 7);
+        if (seen[key]) return;
+        seen[key] = true;
+        rows.push({g:g,c:c,summary:FEED_SUMMARIES[key]});
+      });
+    });
+    return rows.sort(function (a,b) { return Date.parse(b.c.date)-Date.parse(a.c.date) || byName(a.g,b.g); });
+  }
+  function activityDate(iso) {
+    return new Date(iso).toLocaleString(lang === "en" ? "en-US" : "ko-KR", {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Seoul"}) + " KST";
+  }
+  function drawFeed() {
+    var sel = $("feedCampus"), choice = sel.value;
+    sel.innerHTML = '<option value="">' + esc(t("fAll")) + '</option>' + games.slice().sort(byName).map(function (g) { return '<option value="' + esc(g.id) + '">' + esc(g18(g).name) + '</option>'; }).join("");
+    sel.value = choice;
+    var rows = feedRows().filter(function (r) { return (!sel.value || r.g.id === sel.value) && (!$("feedAiOnly").checked || !!r.summary); });
+    $("feedStamp").textContent = window.__generated ? fmt("feedStamp",activityDate(window.__generated)) : "";
+    $("feedList").innerHTML = rows.length ? rows.slice(0,feedLimit).map(function (r) {
+      var g = r.g, c = r.c, url = "https://github.com/" + owner + "/" + g.repo + "/commit/" + c.sha;
+      return '<article class="feed-row"><span class="feed-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg></span><div class="feed-main"><div class="feed-meta"><b>' + esc(g18(g).name) + '</b><time datetime="' + esc(c.date) + '">' + esc(activityDate(c.date)) + '</time></div><p>' + esc(r.summary ? r.summary[lang==="en"?1:0] : c.msg) + '</p><span class="feed-kind">' + esc(t(r.summary ? "feedAi" : "feedRaw")) + '</span></div><a class="activity-source" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(t("feedCommit") + " " + g18(g).name + " " + c.sha.slice(0,7)) + '">' + esc(t("feedCommit")) + ' ↗</a></article>';
+    }).join("") : '<p class="activity-note">' + esc(t("feedEmpty")) + '</p>';
+    $("feedMore").hidden = rows.length <= feedLimit;
+  }
+  var WORK_STATES = {received:"workReceived",review:"workReview",done:"workDone",closed:"workClosed"};
+  function drawWorkshop() {
+    var list = $("workshopList"), counts = $("workshopCounts"), choice = $("workshopFilter").value;
+    if (!workshop || !Array.isArray(workshop.items)) {
+      counts.innerHTML = "";
+      $("workCredits").textContent=t("workshopUnknown");
+      list.textContent = t("workshopUnknown");
+      return;
+    }
+    var rows = workshop.items.filter(function (r) { return r && WORK_STATES[r.stage] && Number.isSafeInteger(r.number) && r.number > 0; });
+    counts.innerHTML = Object.keys(WORK_STATES).map(function (k) {
+      return '<div><span>' + esc(t(WORK_STATES[k])) + '</span><strong>' + rows.filter(function (r) { return r.stage===k; }).length + '</strong></div>';
+    }).join("") + '<p class="activity-note">' + esc(t(workshop.partial ? "workshopPartial" : "workshopRecent")) + '</p>';
+    var credits=rows.filter(function(r){return r.stage==="done"&&r.credit;});
+    $("workCredits").innerHTML=credits.length?credits.map(function(r){return '<a class="work-credit" target="_blank" rel="noopener" href="https://github.com/'+esc(owner)+'/'+esc(hubRepo)+'/issues/'+r.number+'"><b>'+esc(r.credit)+'</b><small>'+esc(r.campus||"")+' #'+r.number+' ↗</small></a>';}).join(""):'<p class="activity-note">'+esc(t("workCreditsEmpty"))+'</p>';
+    var filtered = rows.filter(function (r) { return !choice || choice===r.stage; });
+    list.innerHTML = filtered.length ? filtered.slice(0,20).map(function (r) {
+      var url = "https://github.com/" + owner + "/" + hubRepo + "/issues/" + r.number;
+      return '<article class="feed-row"><span class="feed-mark" aria-hidden="true">#</span><div class="feed-main"><div class="feed-meta"><b>#' + r.number + ' ' + esc(r.campus || "") + '</b><span class="work-state">' + esc(t(WORK_STATES[r.stage])) + '</span></div><p>' + esc(r.title) + '</p>' + (r.stage==="done" && r.credit ? '<span class="feed-kind">' + esc(t("workshopCredit") + ": " + r.credit) + '</span>' : '') + '</div><a class="activity-source" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("workshopSource")) + ' ↗</a></article>';
+    }).join("") : '<p class="activity-note">' + esc(t("workshopEmpty")) + '</p>';
+  }
+  $("feedCampus").addEventListener("change",function(){feedLimit=8;drawFeed();});
+  $("feedMore").addEventListener("click",function(){feedLimit+=8;drawFeed();});
+  $("feedAiOnly").addEventListener("change",function(){feedLimit=8;drawFeed();});
+  $("workshopFilter").addEventListener("change",drawWorkshop);
+
+  function drawAll() { applyText(); drawStats(); drawMap(); drawMarquee(); drawCards(); drawRequests(); drawCollab(); drawWeek(); drawUpdated(); paintPass(); drawFeed(); drawWorkshop(); drawGallery(); }
+  function redrawLive() { drawStats(); drawMap(); drawCards(); drawWeek(); paintPass(); }
+
+  /* ---------- 여권 ---------- */
+  function paintPass() {
+    var p = Passport.get();
+    document.documentElement.style.setProperty("--me", p.color);
+    $("passCount").textContent = Passport.count();
+    $("passLabel").textContent = p.name || t("passport");
+  }
+  function openDlg(d) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  function openPass() {
+    var p = Passport.get();
+    $("pName").value = p.name;
+    $("pColors").innerHTML = Passport.colors.map(function (c) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (c === p.color ? "on" : "") + '" aria-label="' + c + '"></button>'; }).join("");
+    $("pStamps").innerHTML = games.slice().sort(byName).map(function (g, i) {
+      var s = p.stamps[g.id];
+      return '<div class="stp ' + (s ? "got" : "no") + '" style="--r:' + ((i * 37) % 24 - 12) + 'deg" title="' + esc(g18(g).name) + '">' + emb(g, 96) + "</div>";
+    }).join("");
+    $("pCount").textContent = Passport.count() + " / " + games.length;
+    var left = games.filter(function (g) { return !p.stamps[g.id]; });
+    if (!left.length) $("pNext").textContent = t("allDone");
+    else { var n = left[Math.floor(Math.random() * left.length)]; $("pNext").innerHTML = esc(t("nextGo")).replace("{s}", '<a href="' + esc(n.url) + '" data-play="' + n.id + '">' + esc(g18(n).name) + "</a>"); }
+    openDlg($("passDlg"));
+  }
+
+  /* ---------- 우리 학교 추가 ---------- */
+  var ADD_COLORS = ["#0f2d69", "#004ea2", "#0066b3", "#00704a", "#2f7d4f", "#a4123f", "#c8432b", "#d97706", "#6b2fa3", "#1f2937"];
+  var add = { color: "#004ea2", motif: "tower" };
+  function addPreview() {
+    var name = $("aName").value.trim(), en = $("aEn").value.trim(), campus = $("aCampus").value.trim();
+    var initials = en ? en.split(/\s+/).filter(function (w) { return /^[A-Z]/.test(w) && !/^(of|and|the)$/i.test(w); }).map(function (w) { return w[0]; }).join("").slice(0, 5) : "";
+    var g = { id: "new", color: add.color, emblem: { motif: add.motif }, ko: { short: name.replace(/(대학교|학교)$/, "대") || t("pvName"), name: name || t("pvName"), campus: campus || t("pvCampus"), blurb: t("pvBlurb") }, en: { short: initials || "NEW", name: en || "YOUR UNIVERSITY", campus: campus || t("pvCampus"), blurb: t("pvBlurb") } };
+    if (lang === "en") g.en.short = initials || en || "NEW";
+    $("aPreview").innerHTML = card(g, { preview: true });
+  }
+  function openAdd() {
+    $("aColors").innerHTML = ADD_COLORS.map(function (c) { return '<button type="button" data-ac="' + c + '" style="background:' + c + '" class="' + (c === add.color ? "on" : "") + '" aria-label="' + c + '"></button>'; }).join("") +
+      '<input type="color" id="aColorPick" value="' + add.color + '" aria-label="custom color">';
+    var keys = Object.keys(Emblem.motifs);
+    $("aMotifs").innerHTML = keys.map(function (k) { var m = Emblem.motifs[k]; return '<button type="button" data-am="' + k + '" title="' + esc(lang === "en" ? m.en : m.ko) + '" class="' + (k === add.motif ? "on" : "") + '" style="--pc:' + add.color + '">' + Emblem.glyph(k, add.color) + "</button>"; }).join("");
+    $("aColorPick").oninput = function () { setAddColor(this.value); };
+    var self = document.querySelector('input[name="aHow"][value="self"]').checked;
+    $("tplHint").hidden = !(self && template);
+    if (template) $("tplHint").innerHTML = esc(t("tplHint")).replace("{s}", '<a href="' + esc(template) + '" target="_blank" rel="noopener">' + esc(template.replace("https://github.com/", "")) + "</a>");
+    addPreview();
+    openDlg($("addDlg"));
+    setTimeout(function () { $("aName").focus(); }, 50);
+  }
+  function setAddColor(c) {
+    add.color = c;
+    document.querySelectorAll("#aColors button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ac") === c); });
+    document.querySelectorAll("#aMotifs button").forEach(function (b) { b.style.setProperty("--pc", c); });
+    addPreview();
+  }
+  function submitAdd(e) {
+    e.preventDefault();
+    var name = $("aName").value.trim(); if (!name) { $("aName").focus(); return; }
+    var how = document.querySelector('input[name="aHow"]:checked').value, m = Emblem.motifs[add.motif];
+    var q = new URLSearchParams({
+      template: "add-school.yml", labels: "school-request",
+      title: (lang === "en" ? "Add school: " : "학교 추가: ") + name + ($("aCampus").value.trim() ? " " + $("aCampus").value.trim() : ""),
+      school: name, school_en: $("aEn").value.trim(), campus: $("aCampus").value.trim(), color: add.color,
+      motif: add.motif + " (" + m.ko + ")", places: $("aPlaces").value.trim(),
+      how: how === "self" ? "직접 만들어 볼게요" : "만들어 주세요"
+    });
+    window.open("https://github.com/" + owner + "/" + hubRepo + "/issues/new?" + q.toString(), "_blank", "noopener");
+    $("addDlg").close();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function go(id) { var g = byId(id); if (g) Passport.travel(id, g.url + (lang === "en" ? "?lang=en" : "")); }
+  document.addEventListener("click", function (e) {
+    var gal=e.target.closest("[data-gallery]");if(gal){openGallery(gal.dataset.gallery,gal);return;}
+    var a = e.target.closest("[data-play]");
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); go(a.getAttribute("data-play")); return; }
+    if (a) { Passport.stamp(a.getAttribute("data-play")); return; }
+    if (e.target.closest("[data-open=add]")) { openAdd(); return; }
+    if (e.target.closest("[data-close]")) { e.target.closest("dialog").close(); return; }
+    var pin = e.target.closest("#map .pin"); if (pin) { go(pin.getAttribute("data-id")); return; }
+    var chip = e.target.closest(".chip");
+    if (chip) { filter = chip.getAttribute("data-f"); document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c === chip); }); drawMap(); drawCards(); return; }
+    var sw = e.target.closest("#pColors button");
+    if (sw) { Passport.set({ color: sw.getAttribute("data-c") }); document.querySelectorAll("#pColors button").forEach(function (b) { b.classList.toggle("on", b === sw); }); return; }
+    var ac = e.target.closest("#aColors button"); if (ac) { setAddColor(ac.getAttribute("data-ac")); return; }
+    var am = e.target.closest("#aMotifs button");
+    if (am) { add.motif = am.getAttribute("data-am"); document.querySelectorAll("#aMotifs button").forEach(function (b) { b.classList.toggle("on", b === am); }); addPreview(); }
+  });
+  /* 대화상자 바깥을 누르면 닫기 */
+  ["passDlg", "addDlg", "galleryDlg"].forEach(function (id) { $(id).addEventListener("click", function (e) { if (e.target === this) this.close(); }); });
+  document.addEventListener("keydown", function (e) { var pin = e.target.closest && e.target.closest("#map .pin"); if (pin && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(pin.getAttribute("data-id")); } });
+  function hot(id, on) {
+    var c = document.querySelector('#grid .card[data-id="' + id + '"]'), p = document.querySelector('#map .pin[data-id="' + id + '"]');
+    if (c) c.classList.toggle("hot", on); if (p) p.classList.toggle("hot", on);
+  }
+  ["mouseover", "mouseout"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var el = e.target.closest && e.target.closest("#grid .card, #map .pin"); if (!el || !el.getAttribute("data-id")) return;
+      if (ev === "mouseout" && el.contains(e.relatedTarget)) return;
+      hot(el.getAttribute("data-id"), ev === "mouseover");
+    });
+  });
+  $("passBtn").onclick = openPass;
+  $("randomBtn").onclick = function () { var p = Passport.get(), left = games.filter(function (g) { return !p.stamps[g.id]; }), pool = left.length ? left : games; if (pool.length) go(pool[Math.floor(Math.random() * pool.length)].id); };
+  $("pName").addEventListener("input", function () { Passport.set({ name: this.value }); paintPass(); });
+  ["aName", "aEn", "aCampus"].forEach(function (id) { $(id).addEventListener("input", addPreview); });
+  document.querySelectorAll('input[name="aHow"]').forEach(function (r) { r.addEventListener("change", function () { $("tplHint").hidden = !(this.value === "self" && template); }); });
+  $("addForm").addEventListener("submit", submitAdd);
+  $("langBtn").onclick = function () { lang = lang === "en" ? "ko" : "en"; store.set("univ.lang", lang); drawAll(); };
+  $("sortSel").value = sortBy;
+  $("campusSearch").addEventListener("input", function () { searchQuery = searchKey(this.value); drawCards(); drawMap(); });
+  $("sortSel").onchange = function () { sortBy = validSort(this.value); store.set("univ.sort2", sortBy); drawCards(); };
+  Passport.onChange(redrawLive);
+  window.addEventListener("pageshow", function () { if (games.length) redrawLive(); });
+
+  /* ---------- 데이터 ---------- */
+  function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
+  function cached(key, ms, url) {
+    var c = null; try { c = JSON.parse(store.get(key) || "null"); } catch (e) {}
+    if (c && Date.now() - c.t < ms) return Promise.resolve(c.d);
+    return getJSON(url).then(function (d) { store.set(key, JSON.stringify({ t: Date.now(), d: d })); return d; });
+  }
+  function liveRefresh() {
+    return cached("univ.live2", 10 * 60 * 1000, "https://api.github.com/search/repositories?q=" + encodeURIComponent("user:" + owner + " rpg in:name") + "&per_page=100").then(function (r) {
+      var d = {}; (r.items || []).forEach(function (it) { d[it.name.toLowerCase()] = { stars: it.stargazers_count, issues: it.open_issues_count, pushed: it.pushed_at }; });
+      live = d;
+    }).catch(function () {});
+  }
+  /* 이슈 양식 본문은 "### 제목\n\n값" 꼴 */
+  function field(body, names) {
+    for (var i = 0; i < names.length; i++) {
+      var m = new RegExp("###\\s*" + names[i] + "[^\\n]*\\n+([^\\n#][^\\n]*)").exec(body || "");
+      if (m && !/^_No response_$/.test(m[1].trim())) return m[1].trim();
+    }
+    return "";
+  }
+  function loadRequests() {
+    return cached("univ.req", 10 * 60 * 1000, "https://api.github.com/repos/" + owner + "/" + hubRepo + "/issues?labels=school-request&state=open&per_page=60").then(function (list) {
+      requests = (list || []).filter(function (it) { return !it.pull_request; }).map(function (it) {
+        var color = field(it.body, ["학교 색"]), motif = (field(it.body, ["명물 그림"]).split(" ")[0] || "star");
+        return { url: it.html_url, votes: (it.reactions && it.reactions["+1"]) || 0, name: field(it.body, ["학교 이름"]) || it.title.replace(/^(학교 추가|Add school):\s*/, ""), campus: field(it.body, ["캠퍼스"]),
+          color: /^#[0-9a-f]{6}$/i.test(color) ? color : "#5a6b80", motif: Emblem.motifs[motif] ? motif : "star" };
+      }).sort(function (a, b) { return b.votes - a.votes; }).slice(0, 18);
+      drawRequests();
+    }).catch(function () {});
+  }
+  function checkTemplate(url) {
+    if (!url) return;
+    var m = /github\.com\/([^/]+\/[^/]+)/.exec(url); if (!m) return;
+    cached("univ.tpl", 60 * 60 * 1000, "https://api.github.com/repos/" + m[1]).then(function (r) { if (r && !r.private) template = r.html_url; }).catch(function () {});
+  }
+  function lobby() {
+    if (!LOBBY || !window.WebSocket) return;
+    var ws, retry = 0;
+    function open() {
+      try { ws = new WebSocket(LOBBY); } catch (e) { return; }
+      ws.onopen = function () { retry = 0; var p = Passport.get(); ws.send(JSON.stringify({ t: "hello", pid: p.id, name: p.name, color: p.color, at: "hub" })); };
+      ws.onmessage = function (e) {
+        var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (m.t === "counts" && m.c && typeof m.c === "object") {
+          counts = {}; var total = 0;
+          Object.keys(m.c).forEach(function (k) { var n = m.c[k] | 0; if (n > 0 && byId(k)) { counts[k] = n; total += n; } });
+          $("mpText").innerHTML = '<span class="live"></span>' + esc(fmt("online", total));
+          drawMap(); drawCards(); drawWeek();
+        }
+      };
+      ws.onclose = function () { setTimeout(open, Math.min(60000, 2000 * Math.pow(2, retry++))); };
+    }
+    open();
+  }
+
+  Promise.all([getJSON("games.json"), getJSON("korea.json").catch(function () { return null; }), getJSON("status.json").catch(function () { return null; })]).then(function (r) {
+    games = r[0].games; owner = r[0].owner || owner; hubRepo = r[0].hub || hubRepo; geo = r[1];
+    curatedNews=Array.isArray(r[0].news)?r[0].news:[];
+    if (r[2]) { status = r[2].repos || {}; workshop = r[2].workshop || null; window.__generated = /^\d{4}-/.test(r[2].generated) ? r[2].generated : null; }
+    drawAll();
+    liveRefresh().then(function () { drawStats(); drawCards(); });
+    loadRequests();
+    loadCollab();
+    checkTemplate(r[0].template);
+    lobby();
+    if (location.hash === "#add") openAdd();
+    window.UnivHub = { games: games, status: function (id) { var g = byId(id); return g ? st(g) : null; }, go: go, openAdd: openAdd };
+  }).catch(function (e) { console.error(e); });
+})();

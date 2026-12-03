@@ -1,0 +1,59 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect open source status
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/status.mjs || echo "status skipped"
+      - name: Build site folder
+        run: |
+          mkdir -p _site
+          cp -r index.html hub.css hub.js emblem.js passport.js games.json korea.json favicon.svg _site/
+          cp -r logos screenshots _site/
+          [ -f status.json ] && cp status.json _site/ || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: .logo-cache
+          key: logos-${{ hashFiles('games.json') }}
+          restore-keys: logos-
+      - name: Trim and resize school logos
+        run: |
+          pip install --quiet pillow cairosvg || true
+          python3 tools/logos.py _site || echo "logos skipped"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  # 올리기와 배포를 다른 작업으로 나눈다. 한 작업에서 바로 배포하면 가끔 artifact를 못 찾는다.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - id: dep
+        uses: actions/deploy-pages@v4
