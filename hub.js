@@ -103,6 +103,8 @@
     wkAll: ["다 같이 목표", "Together goal"], wkAllSub: ["이번 주 모든 캠퍼스에 올라온 업데이트(커밋) 합계", "Updates (commits) pushed to every campus this week"],
     wkEach: ["캠퍼스마다 이번 주 업데이트, 가나다 순", "This week's updates per campus, A to Z"], wkNone: ["아직 이번 주 업데이트가 없어요.", "No updates yet this week."],
     wkOnline: ["지금 캠퍼스에 있는 사람 {#}명", "{#} people on campus now"],
+    frOn: ["🟢 지금 놀고 있는 친구 {#}명", "🟢 Friends playing now: {#}"], frJoin: ["같이 하기", "Join"], frIn: ["{s}에서", "at {s}"],
+    frNone: ["친구 {#}명 모두 지금은 쉬고 있어요. 캠퍼스에서 친구 코드로 더 사귀어 보세요.", "All {#} friends are offline right now. Add more with a friend code on any campus."],
     wkVisits: ["이번 주 캠퍼스 방문 {#}번", "{#} campus visits this week"], wkVisitsSub: ["한 사람이 한 캠퍼스에 들르면 한 번, 모두 함께 쌓는 숫자예요.", "One person dropping by one campus counts once. We fill this together."],
     th0: ["북쪽으로", "Head north"], th0d: ["지도에서 가장 북쪽에 있는 캠퍼스들", "The northernmost campuses on the map"],
     th1: ["남쪽으로", "Head south"], th1d: ["지도에서 가장 남쪽에 있는 캠퍼스들", "The southernmost campuses on the map"],
@@ -778,6 +780,39 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
   }
 
+  /* 친구 접속: 게임에서 더한 친구(localStorage univ.friends, 같은 출처)가 있으면 월드 서버 채팅에 school=hub, hide=1로 붙어
+     {t:"friends"}를 보내고 {t:"where"}로 어느 캠퍼스, 어느 방에 있는지 받는다(친구로 더한 사이만, 숨기기를 켠 친구는 안 보임). */
+  function friendsLive() {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem("univ.friends") || "[]") || []; } catch (e) {}
+    var pids = list.map(function (f) { return f && f.pid; }).filter(function (p) { return /^[a-z0-9]{6,24}$/.test(p || ""); }).slice(0, 40);
+    var el = $("hubFriends");
+    if (!el || !pids.length || !WORLD || WORLD === "off" || !window.WebSocket) return;
+    var ws, retry = 0;
+    function draw(where) {
+      el.hidden = false;
+      if (!where.length) { el.innerHTML = '<p class="fr-none">' + esc(fmt("frNone", pids.length)) + "</p>"; return; }
+      el.innerHTML = '<p class="fr-head">' + esc(fmt("frOn", where.length)) + "</p><ul>" + where.map(function (w) {
+        var g = byId(w[2]), room = String(w[3] || "");
+        var href = g ? g.url + (room ? (g.url.indexOf("?") < 0 ? "?" : "&") + "room=" + encodeURIComponent(room) + "&autojoin=1" : "") : "";
+        return "<li><b>" + esc(String(w[1] || "").slice(0, 12)) + "</b> <span>" + esc(fmt("frIn", g ? g18(g).short || g18(g).name : w[2])) + (room ? " #" + esc(room) : "") + "</span>" +
+          (href ? ' <a class="btn fr-go" href="' + esc(href) + '">' + esc(t("frJoin")) + "</a>" : "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    function open() {
+      var u; try { u = new URL(WORLD); } catch (e) { return; }
+      u.protocol = u.protocol === "http:" ? "ws:" : "wss:"; u.pathname = "/ws";
+      var p = Passport.get() || {};
+      u.searchParams.set("chat", "1"); u.searchParams.set("school", "hub"); u.searchParams.set("hide", "1"); u.searchParams.set("name", p.name || "hub");
+      if (/^[a-z0-9]{6,24}$/.test(p.id || "")) u.searchParams.set("pid", p.id);
+      try { ws = new WebSocket(u.href); } catch (e) { return; }
+      ws.onopen = function () { retry = 0; ws.send(JSON.stringify({ t: "friends", pids: pids })); };
+      ws.onmessage = function (e) { var m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m && m.t === "where" && Array.isArray(m.list)) draw(m.list); };
+      ws.onclose = function () { if (retry < 6) setTimeout(open, Math.min(60000, 3000 * Math.pow(2, retry++))); };
+    }
+    open();
+  }
+
   Promise.all([getJSON("games.json"), getJSON("korea.json").catch(function () { return null; }), getJSON("status.json").catch(function () { return null; })]).then(function (r) {
     games = r[0].games; owner = r[0].owner || owner; hubRepo = r[0].hub || hubRepo; geo = r[1];
     curatedNews=Array.isArray(r[0].news)?r[0].news:[];
@@ -787,7 +822,7 @@
     loadRequests();
     loadCollab();
     checkTemplate(r[0].template);
-    lobby(); presence();
+    lobby(); presence(); friendsLive();
     if (location.hash === "#add") openAdd();
     window.UnivHub = { games: games, status: function (id) { var g = byId(id); return g ? st(g) : null; }, go: go, openAdd: openAdd };
   }).catch(function (e) { console.error(e); });
