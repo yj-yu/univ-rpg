@@ -624,7 +624,7 @@ body::before{background:none}
 .wk-chip:hover{background:color-mix(in srgb,var(--c) 16%,transparent)}
 .wk-chip.on{background:var(--c);border-color:var(--c);color:#fff}
 .wk-chip.n b{font:600 11.5px var(--mono);opacity:.75}
-.wk-online{margin-top:12px!important;font-size:13px!important}
+.wk-online,.wk-visits{margin-top:12px!important;font-size:13px!important}
 .wk-online .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3cbf6b;margin-right:6px}
 @media(max-width:760px){.week{padding:30px 16px 4px}.week-grid{grid-template-columns:1fr}.wk-card h3{font-size:22px}}
 

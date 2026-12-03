@@ -5,6 +5,9 @@
 (function () {
   "use strict";
   var LOBBY = new URLSearchParams(location.search).get("lobby") || window.UNIV_LOBBY || "";
+  /* 월드 서버(univ-world)의 GET /presence: 지금 캠퍼스별 접속자 수와 이번 주 캠퍼스 방문 수(같은 여권은 캠퍼스마다 한 번). 로비가 없을 때 30초마다 읽는다. ?world=off 로 끈다. */
+  var WORLD = new URLSearchParams(location.search).get("world") || window.UNIV_WORLD || "https://univ-world.youngjae4yu.workers.dev";
+  var visits = null;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var store = {
@@ -99,6 +102,7 @@
     wkAll: ["다 같이 목표", "Together goal"], wkAllSub: ["이번 주 모든 캠퍼스에 올라온 업데이트(커밋) 합계", "Updates (commits) pushed to every campus this week"],
     wkEach: ["캠퍼스마다 이번 주 업데이트, 가나다 순", "This week's updates per campus, A to Z"], wkNone: ["아직 이번 주 업데이트가 없어요.", "No updates yet this week."],
     wkOnline: ["지금 캠퍼스에 있는 사람 {#}명", "{#} people on campus now"],
+    wkVisits: ["이번 주 캠퍼스 방문 {#}번", "{#} campus visits this week"], wkVisitsSub: ["한 사람이 한 캠퍼스에 들르면 한 번, 모두 함께 쌓는 숫자예요.", "One person dropping by one campus counts once. We fill this together."],
     th0: ["북쪽으로", "Head north"], th0d: ["지도에서 가장 북쪽에 있는 캠퍼스들", "The northernmost campuses on the map"],
     th1: ["남쪽으로", "Head south"], th1d: ["지도에서 가장 남쪽에 있는 캠퍼스들", "The southernmost campuses on the map"],
     th2: ["해 뜨는 쪽", "Toward the sunrise"], th2d: ["동쪽 끝에 가까운 캠퍼스들", "Campuses toward the east coast"],
@@ -441,7 +445,8 @@
         '<p class="wk-each">' + esc(t("wkEach")) + "</p>" +
         (total ? '<div class="wk-chips">' + rows.filter(function (r) { return r.n > 0; }).map(function (r) { return '<a href="#campuses" class="wk-chip n" style="--c:' + r.g.color + '">' + esc(g18(r.g).short) + " <b>" + r.n + "</b></a>"; }).join("") + "</div>" : '<p class="wk-each">' + esc(t("wkNone")) + "</p>")
         : '<p>' + esc(t("wkAllSub")) + "</p>") +
-      (online ? '<p class="wk-online"><span class="live"></span>' + esc(fmt("wkOnline", online)) + "</p>" : "");
+      (online ? '<p class="wk-online"><span class="live"></span>' + esc(fmt("wkOnline", online)) + "</p>" : "") +
+      (visits && visits.total ? '<p class="wk-visits" title="' + esc(t("wkVisitsSub")) + '">🚶 ' + esc(fmt("wkVisits", visits.total)) + "</p>" : "");
   }
   function drawUpdated() { var gen = window.__generated; $("updated").textContent = gen ? t("upd") + ": " + ago(gen) : ""; }
 
@@ -712,6 +717,26 @@
     open();
   }
 
+  function presence() {
+    if (LOBBY || !WORLD || WORLD === "off" || !window.fetch) return;
+    var busy = false;
+    function poll() {
+      if (busy || document.hidden) return; busy = true;
+      fetch(WORLD.replace(/\/$/, "") + "/presence", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+        busy = false; if (!m || typeof m.schools !== "object") return;
+        var c = {}, total = 0;
+        Object.keys(m.schools).forEach(function (k) { var n = m.schools[k] | 0; if (n > 0 && byId(k)) { c[k] = n; total += n; } });
+        visits = m.week && typeof m.week.total === "number" ? m.week : null;
+        var changed = JSON.stringify(c) !== JSON.stringify(counts); counts = c;
+        if (total) $("mpText").innerHTML = '<span class="live"></span>' + esc(fmt("online", total));
+        if (changed) { drawMap(); drawCards(); }
+        drawWeek();
+      }).catch(function () { busy = false; });
+    }
+    poll(); setInterval(poll, 30000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
+  }
+
   Promise.all([getJSON("games.json"), getJSON("korea.json").catch(function () { return null; }), getJSON("status.json").catch(function () { return null; })]).then(function (r) {
     games = r[0].games; owner = r[0].owner || owner; hubRepo = r[0].hub || hubRepo; geo = r[1];
     curatedNews=Array.isArray(r[0].news)?r[0].news:[];
@@ -721,7 +746,7 @@
     loadRequests();
     loadCollab();
     checkTemplate(r[0].template);
-    lobby();
+    lobby(); presence();
     if (location.hash === "#add") openAdd();
     window.UnivHub = { games: games, status: function (id) { var g = byId(id); return g ? st(g) : null; }, go: go, openAdd: openAdd };
   }).catch(function (e) { console.error(e); });
