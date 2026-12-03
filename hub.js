@@ -238,7 +238,7 @@
     if (el.id === "resetCampusSearch") return { reset: true };
     var card = el.closest(".card[data-id]");
     if (!card) return null;
-    var action = [".card-gallery", ".badge", ".play", ".acts a:nth-child(2)", ".acts a:nth-child(3)"].find(function (selector) { return el.matches(selector); });
+    var action = [".card-gallery", ".badge", ".plazamark", ".play", ".acts a:nth-child(2)", ".acts a:nth-child(3)"].find(function (selector) { return el.matches(selector); });
     return action ? { id: card.dataset.id, action: action } : null;
   }
   function restoreCardFocus(grid, key) {
@@ -788,7 +788,7 @@
     var next = {};
     if (valid) Object.keys(raw).sort().forEach(function (k) { if (raw[k] > 0 && byId(k)) next[k] = raw[k]; });
     var nextPlaza = {};
-    if (valid && rawPlaza && typeof rawPlaza === "object") Object.keys(rawPlaza).forEach(function (k) { if (Number.isSafeInteger(rawPlaza[k]) && rawPlaza[k] > 0 && byId(k)) nextPlaza[k] = rawPlaza[k]; });
+    if (valid && rawPlaza && typeof rawPlaza === "object" && !Array.isArray(rawPlaza)) Object.keys(rawPlaza).sort().forEach(function (k) { if (Number.isSafeInteger(rawPlaza[k]) && rawPlaza[k] > 0 && byId(k)) nextPlaza[k] = rawPlaza[k]; });
     var changed = JSON.stringify(next) !== JSON.stringify(counts) || JSON.stringify(nextPlaza) !== JSON.stringify(plaza);
     counts = next; plaza = nextPlaza;
     presenceState = valid ? "ready" : "unavailable";
