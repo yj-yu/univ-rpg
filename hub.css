@@ -817,3 +817,6 @@ body::before{background:none}
 .pp-state .btn{min-height:40px;color:var(--ink)}
 .pp-foot .btn:disabled{opacity:.6;cursor:wait}
 .pp-copy small{overflow-wrap:anywhere}
+
+/* 배포 미확인 시 무작위 이동은 잠시 비활성화한다. 직접 링크는 유지한다. */
+.map-random:disabled{opacity:.65;cursor:not-allowed;background:transparent;border-color:#91b1a94f}

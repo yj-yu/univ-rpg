@@ -32,7 +32,8 @@ for (const g of cfg.games) {
       }));
     } catch (e) {}
     const w = await gh("repos/" + full + "/actions/runs?per_page=10&branch=" + (r.default_branch || "main"));
-    const run = (w.body.workflow_runs || []).find(x => /pages|deploy/i.test(x.name + " " + x.path)) || (w.body.workflow_runs || [])[0];
+    // 테스트나 별도 서버 배포 성공을 게임 Pages 배포 성공으로 집계하지 않는다.
+    const run = (w.body.workflow_runs || []).find(x => /\bpages\b/i.test((x.name || "") + " " + (x.path || "")));
     if (run) s.deploy = { status: run.status, conclusion: run.conclusion, date: run.updated_at, url: run.html_url };
     try { const p = await gh("repos/" + full + "/contributors?per_page=1&anon=1"); s.contributors = lastPage(p.link) || p.body.length; } catch (e) {}
   } catch (e) { s.error = String(e.message || e); }

@@ -85,6 +85,9 @@
     lead: ["학교의 사진 한 장, 새로운 장소, 작은 건의가 가상세계를 바꿉니다. AI 관리자가 제안을 검토하고, 반영된 기여를 기록하며 캠퍼스 RPG를 함께 발전시킵니다.","A campus photo, a new location or a small suggestion can change the virtual world. AI maintainers review submissions, credit accepted contributions and help evolve our open-world RPGs."],
     browse: ["캠퍼스 둘러보기", "Explore campuses"], contribute: ["기여하기","Contribute"], github: ["오픈소스 살펴보기","Explore the source"],
     random: ["랜덤 캠퍼스","Random campus"],
+    randomReady: ["배포 확인된 캠퍼스 중 무작위 방문","Visit a random campus with a confirmed deployment"],
+    randomUnavailable: ["배포가 확인된 캠퍼스를 기다리고 있어요.","Waiting for a confirmed campus deployment."],
+    nextPending: ["아직 방문하지 않은 캠퍼스의 배포가 확인되면 다음 행선지를 추천할게요.","A new destination will be suggested once an unvisited campus has a confirmed deployment."],
     mapTitle: ["캠퍼스 지도","Campus atlas"], mapnote: ["지도에서 캠퍼스를 선택하세요","Select a campus on the map"], myTrip: ["내 여행길", "My trip"],
     campusTitle: ["캠퍼스 둘러보기","Explore campuses"],
     searchLabel: ["학교 검색", "Search campuses"], searchPh: ["학교 이름, 약칭, 캠퍼스 검색", "Search school, abbreviation or campus"], searchCount: ["{#}개 캠퍼스", "{#} campuses"], searchEmpty: ["조건에 맞는 캠퍼스가 없어요.", "No campuses match your filters."], searchEmptyHint: ["검색어를 바꾸거나 모든 캠퍼스를 다시 살펴보세요.", "Try another search or return to all campuses."], resetSearch: ["검색 및 필터 초기화", "Reset search and filters"],
@@ -134,7 +137,7 @@
     pName: ["이름 (12자)", "Name (12 chars)"], pColor: ["색", "Color"], stamps: ["방문 도장", "Stamps"], done: ["닫기", "Close"],
     play: ["플레이", "Play"], code: ["코드", "Code"], idea: ["제안하기","Suggest"], visited: ["방문함", "VISITED"],
     stCampus: ["캠퍼스", "campuses"], stCommits: ["커밋", "commits"], stStars: ["별", "stars"], stIssues: ["열린 이슈", "open issues"], stDeploy: ["배포 정상", "deploys green"], stMe: ["내 도장", "my stamps"],
-    dOk: ["배포 정상", "Live"], dRun: ["배포 중", "Deploying"], dBad: ["배포 실패", "Deploy failed"], dUnk: ["상태 모름", "Unknown"],
+    dOk: ["최근 배포 성공", "Last deploy succeeded"], dRun: ["배포 중", "Deploying"], dBad: ["최근 배포 실패", "Last deploy failed"], dUnk: ["배포 미확인", "Deploy unverified"],
     upd: ["현황 갱신", "Status updated"],
     nextGo: ["다음 행선지로 {s} 어때요?", "How about {s} next?"], allDone: ["모든 캠퍼스 도장을 모았어요!", "You collected every campus stamp!"],
     online: ["지금 {#}명이 캠퍼스를 걷고 있어요.", "{#} people are walking campuses right now."],
@@ -272,12 +275,25 @@
   }
 
   /* ---------- 현황, 띠, 카드 ---------- */
+  function deploymentConfirmed(s) {
+    return !!(s && s.deploy && s.deploy.status === "completed" && s.deploy.conclusion === "success");
+  }
+  function canRecommend(g) { return !g.wip && deploymentConfirmed(st(g)); }
+  function playLabel(g) { return g.wip || !deploymentConfirmed(st(g)) ? "preview2" : "play"; }
+  function recommendationPool(list, stamps, allowRepeat) {
+    var ready = list.filter(canRecommend), left = ready.filter(function (g) { return !stamps[g.id]; });
+    return left.length || !allowRepeat ? left : ready;
+  }
   function drawStats() {
     var tot = { commits: 0, stars: 0, issues: 0, ok: 0 }, known = 0;
-    games.forEach(function (g) { var s = st(g); if (s.commits != null) known++; tot.commits += s.commits || 0; tot.stars += s.stars || 0; tot.issues += s.issues || 0; if (s.deploy && s.deploy.conclusion === "success") tot.ok++; });
+    games.forEach(function (g) { var s = st(g); if (s.commits != null) known++; tot.commits += s.commits || 0; tot.stars += s.stars || 0; tot.issues += s.issues || 0; if (deploymentConfirmed(s)) tot.ok++; });
     var cells = [[games.length, "stCampus"], [known ? tot.commits.toLocaleString() : "…", "stCommits"], [tot.stars, "stStars"], [tot.issues, "stIssues"], [(known ? tot.ok : "…") + "/" + games.length, "stDeploy", tot.ok === games.length ? "ok" : ""], [Passport.count() + "/" + games.length, "stMe"]];
     $("stats").innerHTML = cells.map(function (c) { return '<div class="stat ' + (c[2] || "") + '"><b>' + esc(c[0]) + "</b><span>" + esc(t(c[1])) + "</span></div>"; }).join("");
     $("campusCount").textContent = games.length;
+    var random = $("randomBtn"), ready = games.some(canRecommend);
+    random.disabled = !ready;
+    random.title = t(ready ? "randomReady" : "randomUnavailable");
+    random.setAttribute("aria-label", random.title);
   }
   function drawMarquee() {
     var one = games.slice().sort(byName).map(function (g) { return '<a href="' + esc(g.url) + '" data-play="' + g.id + '" title="' + esc(g18(g).name) + '">' + emb(g, 96) + "</a>"; }).join("");
@@ -331,7 +347,7 @@
     }
   }
   function cardGallery(g){var ss=captures(g);if(!ss.length)return "";return '<button type="button" class="card-gallery" data-gallery="'+esc(g.id)+'" aria-label="'+esc(galleryLabel(g))+'"><img src="'+esc(ss[0].src)+'" alt="" loading="lazy" decoding="async"><span><b>'+esc(t("galleryOpen"))+'</b><small>'+esc(fmt("galleryCount",ss.length))+'</small></span><span aria-hidden="true">↗</span></button>';}
-  function showShot(n){if(!galleryGame)return;var ss=captures(galleryGame);if(!ss.length)return;galleryIndex=(n+ss.length)%ss.length;var s=ss[galleryIndex],img=$("galleryImage");$("galleryError").hidden=true;img.hidden=false;img.alt=shotCaption(s);img.src=s.src;$("gallerySchool").textContent=g18(galleryGame).name;$("galleryCaption").textContent=shotCaption(s);$("galleryKind").textContent=shotKind(s);$("gallerySource").href=s.source;$("galleryPage").textContent=(galleryIndex+1)+" / "+ss.length;$("galleryPrev").setAttribute("aria-label",t("galleryPrev"));$("galleryNext").setAttribute("aria-label",t("galleryNext"));$("galleryPrev").disabled=$("galleryNext").disabled=ss.length<2;$("galleryPlay").href=galleryGame.url+(lang==="en"?"?lang=en":"");$("galleryPlay").setAttribute("data-play",galleryGame.id);$("galleryThumbs").innerHTML=ss.map(function(s,i){return '<button type="button" data-shot="'+i+'" aria-pressed="'+(i===galleryIndex)+'" aria-label="'+esc(t("galleryImage")+" "+(i+1)+": "+shotCaption(s))+'"><img src="'+esc(s.src)+'" alt="" loading="lazy" decoding="async"></button>';}).join("");}
+  function showShot(n){if(!galleryGame)return;var ss=captures(galleryGame);if(!ss.length)return;galleryIndex=(n+ss.length)%ss.length;var s=ss[galleryIndex],img=$("galleryImage");$("galleryError").hidden=true;img.hidden=false;img.alt=shotCaption(s);img.src=s.src;$("gallerySchool").textContent=g18(galleryGame).name;$("galleryCaption").textContent=shotCaption(s);$("galleryKind").textContent=shotKind(s);$("gallerySource").href=s.source;$("galleryPage").textContent=(galleryIndex+1)+" / "+ss.length;$("galleryPrev").setAttribute("aria-label",t("galleryPrev"));$("galleryNext").setAttribute("aria-label",t("galleryNext"));$("galleryPrev").disabled=$("galleryNext").disabled=ss.length<2;$("galleryPlay").href=galleryGame.url+(lang==="en"?"?lang=en":"");$("galleryPlay").setAttribute("data-play",galleryGame.id);var playText=$("galleryPlay").querySelector("[data-i]");playText.setAttribute("data-i",playLabel(galleryGame));playText.textContent=t(playLabel(galleryGame));$("galleryThumbs").innerHTML=ss.map(function(s,i){return '<button type="button" data-shot="'+i+'" aria-pressed="'+(i===galleryIndex)+'" aria-label="'+esc(t("galleryImage")+" "+(i+1)+": "+shotCaption(s))+'"><img src="'+esc(s.src)+'" alt="" loading="lazy" decoding="async"></button>';}).join("");}
   function openGallery(id,trigger){var g=byId(id);if(!g||!captures(g).length)return;galleryGame=g;galleryFocus=trigger;showShot(0);openDlg($("galleryDlg"));$("galleryDlg").querySelector(".gallery-close").focus();}
   $("galleryImage").addEventListener("error",function(){this.hidden=true;$("galleryError").hidden=false;});
   $("galleryPrev").onclick=function(){showShot(galleryIndex-1);};$("galleryNext").onclick=function(){showShot(galleryIndex+1);};
@@ -354,7 +370,7 @@
           "<span title=\"" + esc(t("mIssues")) + "\">" + ICON.issue + (s.issues != null ? s.issues : "…") + "</span>" +
           (s.pushed ? "<span>" + ICON.clock + esc(ago(s.pushed)) + "</span>" : "") + "</div>" +
         metricLine(s) + '<div class="last">' + (s.last ? "<code>" + esc(s.last.sha) + "</code> " + esc(ago(s.last.date)) + '<div class="msg">' + esc(s.last.msg) + "</div>" : "&nbsp;") + "</div>") +
-        (opt.preview ? "" : '<div class="acts"><a class="play" href="' + esc(g.url) + (lang === "en" ? "?lang=en" : "") + '" data-play="' + g.id + '">▶ ' + esc(t(g.wip ? "preview2" : "play")) + "</a>" +
+        (opt.preview ? "" : '<div class="acts"><a class="play" href="' + esc(g.url) + (lang === "en" ? "?lang=en" : "") + '" data-play="' + g.id + '">▶ ' + esc(t(playLabel(g))) + "</a>" +
           '<a href="' + repo + '" target="_blank" rel="noopener">' + esc(t("code")) + "</a>" +
           '<a href="https://github.com/' + owner + '/' + hubRepo + '/issues/new?template=world-update.yml&amp;campus=' + encodeURIComponent(x.name) + '&amp;title=' + encodeURIComponent("[World update] " + x.name + " — ") + '" target="_blank" rel="noopener">' + esc(t("idea")) + "</a></div>") +
       "</div></article>";
@@ -546,8 +562,9 @@
       return '<div class="stp ' + (s ? "got" : "no") + '" style="--r:' + ((i * 37) % 24 - 12) + 'deg" title="' + esc(g18(g).name) + '">' + emb(g, 96) + "</div>";
     }).join("");
     $("pCount").textContent = Passport.count() + " / " + games.length;
-    var left = games.filter(function (g) { return !p.stamps[g.id]; });
-    if (!left.length) $("pNext").textContent = t("allDone");
+    var left = recommendationPool(games, p.stamps, false);
+    if (!games.some(function (g) { return !p.stamps[g.id]; })) $("pNext").textContent = t("allDone");
+    else if (!left.length) $("pNext").textContent = t("nextPending");
     else { var n = left[Math.floor(Math.random() * left.length)]; $("pNext").innerHTML = esc(t("nextGo")).replace("{s}", '<a href="' + esc(n.url) + '" data-play="' + n.id + '">' + esc(g18(n).name) + "</a>"); }
     openDlg($("passDlg"));
   }
@@ -673,7 +690,7 @@
   })();
 
   $("passBtn").onclick = openPass;
-  $("randomBtn").onclick = function () { var p = Passport.get(), left = games.filter(function (g) { return !p.stamps[g.id]; }), pool = left.length ? left : games; if (pool.length) go(pool[Math.floor(Math.random() * pool.length)].id); };
+  $("randomBtn").onclick = function () { var p = Passport.get(), pool = recommendationPool(games, p.stamps, true); if (pool.length) go(pool[Math.floor(Math.random() * pool.length)].id); };
   $("pName").addEventListener("input", function () { Passport.set({ name: this.value }); paintPass(); });
   ["aName", "aEn", "aCampus"].forEach(function (id) { $(id).addEventListener("input", addPreview); });
   document.querySelectorAll('input[name="aHow"]').forEach(function (r) { r.addEventListener("change", function () { $("tplHint").hidden = !(this.value === "self" && template); }); });

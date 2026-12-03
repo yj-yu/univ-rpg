@@ -83,6 +83,16 @@ const [url = "http://localhost:8000/", out = "/tmp/hub"] = process.argv.slice(2)
       }
     }
     await p.locator("#sortSel").selectOption("name");
+    const deployUI = await p.evaluate(() => {
+      const confirmed = g => { const d = (UnivHub.status(g.id) || {}).deploy; return !!(d && d.status === "completed" && d.conclusion === "success"); };
+      const eligible = UnivHub.games.filter(g => !g.wip && confirmed(g));
+      const wrong = UnivHub.games.filter(g => { const a = document.querySelector(`#grid .card[data-id="${g.id}"] .play`); return !a || !a.href || (a.textContent.includes("미리 보기") !== (g.wip || !confirmed(g))); }).map(g=>g.id);
+      const random = document.getElementById("randomBtn"), original = Passport.travel;
+      let picked = null;
+      try { Passport.travel = id => { picked = id; }; random.click(); } finally { Passport.travel = original; }
+      return {wrong, ok: random.disabled === !eligible.length && (eligible.length ? eligible.some(g => g.id === picked) : picked === null)};
+    });
+    if (deployUI.wrong.length || !deployUI.ok) errs.push(n + ": deployment readiness " + JSON.stringify(deployUI));
     await p.evaluate(() => Passport.stamp("snu")); await p.waitForTimeout(200);
     if (!(await p.locator('.card[data-id="snu"] .stampmark').count())) errs.push(n + ": stamp not drawn");
     await p.screenshot({ path: `${out}/${n}.png`, fullPage: n === "desk" });
