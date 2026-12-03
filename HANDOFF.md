@@ -54,3 +54,6 @@
 - 응답 `{n, schools:{id:n}, week:{id:"월요일 날짜", visits:{id:n}, total}}`. 접속자는 게임 전체 채팅(ChatHub)에 붙어 있는 사람 수, 방문은 여권 id가 그 주 그 캠퍼스에 처음 들어온 횟수(접속 주소마다 한 주 30번까지).
 - 지도 라벨(👥), 카드 이름 옆 숫자, 멀티 문구, 이번 주 축제 "다 같이 목표" 아래 접속자와 방문 합계. 순위는 두지 않는다(사용자 결정).
 - `?world=<주소>`로 다른 서버, `?world=off`로 끈다. `window.UNIV_LOBBY`가 있으면 로비를 쓴다.
+
+## 공용 실세계 재현 스킬
+- 사용자 요청에 따라 원본 MIT 스킬 전체를 `.agents/skills/real-world-reconstruction/`에 보관했다. 다른 대학 RPG의 지도 현실화 작업에서도 이 경로를 참고한다. 원본 커밋과 사용 방법은 `docs/REAL-WORLD-RECONSTRUCTION.md`에 기록했다. 허브 페이지 배포 파일에 포함하지 않는다.
