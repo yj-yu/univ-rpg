@@ -824,5 +824,7 @@ body::before{background:none}
 /* 좁은 화면에서도 사진 출처와 게임 입장 버튼을 충분한 크기로 표시한다. */
 @media(max-width:480px){.gallery-caption,.gallery-bottom{flex-direction:column;align-items:stretch;gap:8px}.gallery-caption a{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px}.gallery-bottom .btn{width:100%;min-height:44px;white-space:normal;text-align:center}.gallery-bottom .activity-note{margin:0}}
 /* 광장에 사람이 있으면 카드에서 바로 같이 들어가기 */
-.card .plazamark{position:static;display:inline-block;padding:3px 10px;border-radius:999px;background:#2f9e5a;color:#fff;font:600 12px/1.3 var(--mono);text-decoration:none;box-shadow:0 2px 8px #0004}
-.card .plazamark:hover,.card .plazamark:focus-visible{background:#38b86a}
+.card-flags:has(.plazamark){align-items:center}
+.card .plazamark{position:static;display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 10px;border-radius:999px;background:#17623a;color:#fff;font:600 12px/1.3 var(--mono);text-decoration:none;box-shadow:0 2px 8px #0003;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.card .plazamark:hover,.card .plazamark:focus-visible{background:#104b2c}
+@media(max-width:760px){.card .plazamark{min-height:44px;padding-inline:12px}}
