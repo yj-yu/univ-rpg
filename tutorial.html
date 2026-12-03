@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI로 캠퍼스 고치기 | 에타버스</title>
+<meta name="description" content="ChatGPT나 Claude로 캠퍼스 RPG 코드를 받아 고치고 보내는 방법. 처음 해 보는 사람도 따라 할 수 있는 튜토리얼.">
+<meta name="theme-color" content="#f5f6f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=tutorial-1">
+<style>
+.tut{max-width:880px;margin:0 auto;padding:28px 24px 80px}
+.tut-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.tut h1{font:400 clamp(34px,5vw,54px)/1.08 var(--disp);letter-spacing:-.5px;margin:6px 0 12px}
+.tut .lead{font-size:16px;color:var(--ink2);max-width:680px}
+.tut-toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px;padding:0;list-style:none}
+.tut-toc a{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-size:13.5px;text-decoration:none;color:inherit}
+.step{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px 24px;margin-top:18px}
+.step h2{display:flex;gap:12px;align-items:baseline;font-size:22px;margin:0 0 10px}
+.step h2 .n{font:600 13px var(--mono);color:#fff;background:#1d5c58;border-radius:999px;padding:3px 9px;flex:none}
+.step h3{font-size:16px;margin:18px 0 6px}
+.step p,.step li{font-size:15px;line-height:1.7;color:var(--ink2)}
+.step ul,.step ol{padding-left:20px;margin:6px 0}
+.step code{font:13px var(--mono);background:var(--paper2);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.cmd{position:relative;margin:8px 0 12px}
+.cmd pre{margin:0;font:13px/1.6 var(--mono);background:#14201f;color:#e8f3ec;border-radius:12px;padding:12px 14px;white-space:pre-wrap;word-break:break-all;padding-right:64px}
+.cmd button{position:absolute;top:8px;right:8px;font:600 12px var(--mono);border:0;border-radius:8px;padding:4px 9px;background:#ffffff22;color:#fff;cursor:pointer}
+.cmd button.ok{background:#3cbf6b}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 4px}
+.pick select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-width:220px}
+.files{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;margin:8px 0}
+.files code{justify-self:start}
+.files span{font-size:14px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two>div{background:var(--paper2);border-radius:14px;padding:14px 16px}
+.two h3{margin-top:0}
+.note{border-left:4px solid #e8a23a;background:color-mix(in srgb,#e8a23a 10%,transparent);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--ink2);margin:12px 0}
+.prompts .cmd pre{background:var(--paper2);color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:14px}
+.prompts .cmd button{background:#1d5c58}
+.tut-end{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:700px){.tut{padding:18px 16px 60px}.step{padding:18px 16px}.two{grid-template-columns:1fr}.files{grid-template-columns:1fr;gap:2px}.files span{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<main class="tut">
+  <div class="tut-top">
+    <a class="navlink" href="./" data-en="← ETAVERSE">← 에타버스</a>
+    <button id="tLang" class="ghost" type="button">EN</button>
+  </div>
+  <p class="section-kicker">TUTORIAL</p>
+  <h1 data-en="Improve a campus with AI">AI와 함께 우리 캠퍼스 고치기</h1>
+  <p class="lead" data-en="Every campus here is open source. You don't need to be a programmer: hand the code to ChatGPT or Claude, ask in plain words, check the result in your browser, and send it in. Here is the whole path.">모든 캠퍼스는 공개 코드입니다. 개발자가 아니어도 괜찮아요. 코드를 ChatGPT나 Claude에게 건네고 말로 부탁한 뒤, 브라우저에서 확인하고 보내면 됩니다. 처음부터 끝까지 따라 해 보세요.</p>
+  <ul class="tut-toc">
+    <li><a href="#s1" data-en="1. Pick a campus">1. 캠퍼스 고르기</a></li>
+    <li><a href="#s2" data-en="2. Know the files">2. 파일 지도</a></li>
+    <li><a href="#s3" data-en="3. Claude Code">3. Claude Code로</a></li>
+    <li><a href="#s4" data-en="4. Chat apps">4. 채팅 AI로</a></li>
+    <li><a href="#s5" data-en="5. Prompts">5. 부탁 문장</a></li>
+    <li><a href="#s6" data-en="6. Check">6. 확인하기</a></li>
+    <li><a href="#s7" data-en="7. Send it">7. 보내기</a></li>
+  </ul>
+
+  <section class="step" id="s1">
+    <h2><span class="n">1</span><span data-en="Pick a campus and get the code">캠퍼스를 고르고 코드 받기</span></h2>
+    <div class="pick"><select id="tSchool" aria-label="campus"></select><a class="btn" id="tRepo" href="#" target="_blank" rel="noopener" data-en="Open repository ↗">저장소 열기 ↗</a><a class="btn" id="tZip" href="#" data-en="Download ZIP">ZIP 받기</a></div>
+    <p data-en="With git installed, cloning is the easiest way to keep up with updates:">git이 있다면 아래 명령으로 받는 게 가장 편해요. 나중에 새 버전을 받아 오기도 쉽습니다.</p>
+    <div class="cmd"><pre id="tClone">git clone https://github.com/yj-yu/kaist-rpg.git</pre><button type="button" data-copy="tClone">copy</button></div>
+    <p data-en="To send changes back later, first press Fork on the repository page to make your own copy, then clone your fork instead.">고친 것을 나중에 보내려면 저장소 화면에서 먼저 <b>Fork</b>를 눌러 내 계정에 사본을 만들고, 그 사본을 받으세요.</p>
+  </section>
+
+  <section class="step" id="s2">
+    <h2><span class="n">2</span><span data-en="A map of the files">파일 지도: 무엇을 어디서 고치나</span></h2>
+    <div class="files">
+      <code>CLAUDE.md, HANDOFF.md</code><span data-en="House rules and structure. Always give these to the AI first.">작업 규칙과 구조 설명. AI에게 가장 먼저 읽히세요.</span>
+      <code>school.js</code><span data-en="School name, colors, start point, symbol. Different for every campus.">학교 이름, 색, 시작 위치, 상징물. 학교마다 다릅니다.</span>
+      <code>content/*.json</code><span data-en="School data such as fun facts (facts.json), roles and stories. Each line has its English next to it. The best place to start.">학교 상식(facts.json), 역할, 이야기 같은 자료. 항목마다 영어가 옆에 붙어 있어요. 처음 고치기에 가장 좋아요.</span>
+      <code>campus.json</code><span data-en="Map data built from OpenStreetMap. Very large: don't paste it whole into a chat.">OpenStreetMap으로 만든 지도 자료. 아주 커서 채팅에 통째로 붙이면 안 돼요.</span>
+      <code>world.js, player.js, rpg.js, ui.js, main.js</code><span data-en="The shared engine (3D world, movement, RPG rules, screens). Changes here affect many campuses.">여러 학교가 같이 쓰는 엔진(3D 세계, 이동, RPG 규칙, 화면). 여기를 고치면 여러 캠퍼스에 영향이 가요.</span>
+      <code>index.html</code><span data-en="Loads everything. Add new features as a new file plus one script line.">모든 파일을 불러옵니다. 새 기능은 새 파일을 만들고 script 한 줄만 더해요.</span>
+    </div>
+    <div class="note" data-en="Rules every change keeps: no real names or personal info, public sources only (no login-only boards), humor that doesn't put anyone down, and every new on-screen sentence comes with its English version.">모든 변경이 지키는 규칙: 실명과 개인정보 금지, 공개 자료만(로그인해야 보이는 게시판 금지), 누구도 깎아내리지 않는 웃음, 화면에 나오는 새 문장은 영어도 같이.</div>
+  </section>
+
+  <section class="step" id="s3">
+    <h2><span class="n">3</span><span data-en="Option A: Claude Code (edits files for you)">방법 A: Claude Code (파일을 직접 고쳐 줌)</span></h2>
+    <p data-en="Claude Code reads the whole folder, edits files, and runs checks. It works in a terminal, in the desktop app, or on the web (claude.ai/code) connected to your GitHub fork.">Claude Code는 폴더 전체를 읽고 파일을 고치고 검사까지 돌립니다. 터미널, 데스크톱 앱, 웹(claude.ai/code)에서 쓸 수 있고 웹에서는 내 GitHub 사본을 연결해 바로 작업해요.</p>
+    <ol>
+      <li data-en="Install it by following the official guide.">공식 안내를 따라 설치합니다. <a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code 문서 ↗</a></li>
+      <li data-en="Move into the folder you cloned and start it:">받은 폴더로 들어가 실행합니다.</li>
+    </ol>
+    <div class="cmd"><pre id="tCc">cd kaist-rpg
+claude</pre><button type="button" data-copy="tCc">copy</button></div>
+    <p data-en="It reads CLAUDE.md on its own. Then just ask in plain words, like the prompts in step 5. Ask it to show the change before committing if you want to review.">CLAUDE.md는 알아서 읽습니다. 그다음 5단계 같은 문장으로 말하면 돼요. 바꾼 내용을 먼저 보고 싶으면 "커밋하기 전에 바뀐 점을 보여 줘"라고 덧붙이세요.</p>
+  </section>
+
+  <section class="step" id="s4">
+    <h2><span class="n">4</span><span data-en="Option B: ChatGPT or Claude chat">방법 B: ChatGPT나 Claude 채팅</span></h2>
+    <div class="two">
+      <div><h3 data-en="Small changes">작은 변경</h3><p data-en="Attach CLAUDE.md and only the files you need (e.g. content/facts.json). Ask for the full updated file back, then replace your copy. You can even edit and commit directly on GitHub with the pencil button.">CLAUDE.md와 고칠 파일만(예: content/facts.json) 첨부하고, 고친 파일 전체를 다시 달라고 하세요. 받은 내용으로 파일을 바꾸면 끝. GitHub 화면의 연필 단추로 바로 고쳐 저장해도 됩니다.</p></div>
+      <div><h3 data-en="Bigger changes">큰 변경</h3><p data-en="Upload the ZIP (remove campus.json and three.min.js first to keep it small) and ask the AI to explain the structure, then plan the change before writing code.">ZIP을 올리되 campus.json과 three.min.js는 빼서 작게 만드세요. 먼저 구조를 설명해 달라고 하고, 코드를 쓰기 전에 계획부터 세우게 하면 실수가 줄어요.</p></div>
+    </div>
+    <div class="note" data-en="Chat AIs sometimes return only part of a file. Ask for 'the whole file' or 'exactly what to replace', and always test in step 6.">채팅 AI는 가끔 파일 일부만 돌려줍니다. "파일 전체를" 또는 "바꿀 부분만 정확히" 달라고 하고, 6단계에서 꼭 확인하세요.</div>
+  </section>
+
+  <section class="step prompts" id="s5">
+    <h2><span class="n">5</span><span data-en="Prompts you can copy">그대로 써도 되는 부탁 문장</span></h2>
+    <div class="cmd"><pre id="p1" data-en="Read CLAUDE.md and HANDOFF.md first. Find how quests are written in this game, then add one at the main library: a lost student ID that the player returns to the front desk. Follow the existing format and add the English text too.">CLAUDE.md와 HANDOFF.md를 먼저 읽어 줘. 이 게임에서 퀘스트가 어떻게 만들어지는지 찾아본 다음, 중앙도서관에서 잃어버린 학생증을 찾아 안내 데스크에 돌려주는 퀘스트를 하나 추가해 줘. 기존 형식을 따르고 영어 문구도 같이 넣어 줘.</pre><button type="button" data-copy="p1">copy</button></div>
+    <div class="cmd"><pre id="p2" data-en="Some buildings on the map have no name. Using the school's public campus map, fill in names for the buildings near the main gate. Don't use street-view images. Note your source in the commit message.">지도에 이름 없는 건물이 있어. 학교 공개 캠퍼스맵을 참고해서 정문 근처 건물 이름을 채워 줘. 거리뷰 사진은 쓰지 말고, 참고한 출처는 커밋 메시지에 적어 줘.</pre><button type="button" data-copy="p2">copy</button></div>
+    <div class="cmd"><pre id="p3" data-en="On a phone the game stutters near the stadium. Find what is heavy there and make it lighter without removing parts of buildings. Explain what you changed.">휴대폰에서 운동장 근처에 가면 끊겨. 거기서 무거운 걸 찾아서 건물 부품을 지우지 말고 가볍게 만들어 줘. 무엇을 바꿨는지 설명해 줘.</pre><button type="button" data-copy="p3">copy</button></div>
+    <div class="cmd"><pre id="p4" data-en="Open the game with ?lang=en and find on-screen Korean text that has no English. Add natural English for it, following the rules in CLAUDE.md.">?lang=en으로 열었을 때 영어 없이 한국어로 남는 화면 문구를 찾아서, CLAUDE.md 규칙대로 자연스러운 영어를 넣어 줘.</pre><button type="button" data-copy="p4">copy</button></div>
+    <div class="cmd"><pre id="p5" data-en="I'm new to coding. Explain how this game starts up, which file runs first, and where I could add a small feature, in simple words.">나는 코딩 초보야. 이 게임이 어떻게 시작되는지, 어떤 파일이 먼저 도는지, 작은 기능을 넣는다면 어디가 좋은지 쉬운 말로 설명해 줘.</pre><button type="button" data-copy="p5">copy</button></div>
+  </section>
+
+  <section class="step" id="s6">
+    <h2><span class="n">6</span><span data-en="Check it in your browser">브라우저에서 확인하기</span></h2>
+    <p data-en="The games are plain web pages. Serve the folder and open it:">게임은 그냥 웹 페이지예요. 폴더에서 아래 명령을 실행하고 브라우저로 여세요.</p>
+    <div class="cmd"><pre id="tServe">python3 -m http.server 8000
+# http://localhost:8000/?server=off</pre><button type="button" data-copy="tServe">copy</button></div>
+    <ul>
+      <li data-en="Add ?lang=en to check the English screen, and ?gfx=low to see what phones get.">영어 화면은 <code>?lang=en</code>, 휴대폰 화질은 <code>?gfx=low</code>를 붙여 보세요.</li>
+      <li data-en="Open the browser console (F12). Red errors mean something broke; paste them back to the AI.">브라우저 콘솔(F12)에 빨간 오류가 있으면 뭔가 깨진 거예요. 그 오류를 AI에게 그대로 붙여 주면 고쳐 줍니다.</li>
+      <li data-en="Quick syntax check for JavaScript files:">자바스크립트 문법 검사:</li>
+    </ul>
+    <div class="cmd"><pre id="tCheck">for f in *.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" || echo $f; done</pre><button type="button" data-copy="tCheck">copy</button></div>
+  </section>
+
+  <section class="step" id="s7">
+    <h2><span class="n">7</span><span data-en="Send it in">보내기</span></h2>
+    <ol>
+      <li data-en="Commit to your fork with a short message saying what and why.">내 사본(fork)에 커밋합니다. 무엇을 왜 바꿨는지 짧게 적어 주세요.</li>
+      <li data-en="On GitHub, press Contribute then Open pull request. Describe what you changed and how you checked it, with a screenshot if you can.">GitHub에서 <b>Contribute</b>, <b>Open pull request</b>를 누르고 무엇을 바꿨고 어떻게 확인했는지 적어 주세요. 스크린샷이 있으면 더 좋아요.</li>
+      <li data-en="AI game masters and maintainers review it, and accepted changes go live on the next deploy.">AI 게임마스터와 관리자가 검토하고, 받아들여진 변경은 다음 배포 때 바로 게임에 반영됩니다.</li>
+    </ol>
+    <p data-en="If you'd like to keep contributing, apply as a collaborator and you can push to the repository directly.">꾸준히 같이 만들고 싶다면 협업자로 신청하세요. 승인되면 저장소에 직접 push할 수 있어요.</p>
+    <div class="tut-end">
+      <a class="btn primary" href="https://github.com/yj-yu/univ-rpg/issues/new?template=collaborator.yml" target="_blank" rel="noopener" data-en="Apply as a collaborator ↗">협업자 신청하기 ↗</a>
+      <a class="btn" href="https://github.com/yj-yu/univ-rpg/issues/new?template=world-update.yml" target="_blank" rel="noopener" data-en="Just send an idea ↗">아이디어만 보내기 ↗</a>
+      <a class="btn" href="./#campuses" data-en="Back to campuses">캠퍼스 목록으로</a>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var q = new URLSearchParams(location.search), lang = q.get("lang") || get("univ.lang") || ((navigator.language || "ko").slice(0, 2) === "ko" ? "ko" : "en");
+  if (lang !== "en") lang = "ko";
+  var ko = new Map();
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!ko.has(el)) ko.set(el, el.innerHTML);
+      if (lang === "en") el.textContent = el.getAttribute("data-en"); else el.innerHTML = ko.get(el);
+    });
+    document.getElementById("tLang").textContent = lang === "en" ? "한국어" : "EN";
+    document.title = lang === "en" ? "Improve a campus with AI | ETAVERSE" : "AI로 캠퍼스 고치기 | 에타버스";
+  }
+  document.getElementById("tLang").onclick = function () { lang = lang === "en" ? "ko" : "en"; set("univ.lang", lang); apply(); };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]"); if (!b) return;
+    var text = document.getElementById(b.getAttribute("data-copy")).textContent;
+    var done = function () { b.textContent = "✓"; b.classList.add("ok"); setTimeout(function () { b.textContent = "copy"; b.classList.remove("ok"); }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+  });
+  var sel = document.getElementById("tSchool");
+  function pick(repo) {
+    var url = "https://github.com/yj-yu/" + repo;
+    document.getElementById("tRepo").href = url;
+    document.getElementById("tZip").href = url + "/archive/refs/heads/main.zip";
+    document.getElementById("tClone").textContent = "git clone " + url + ".git";
+    document.getElementById("tCc").textContent = "cd " + repo + "\nclaude";
+  }
+  fetch("games.json").then(function (r) { return r.json(); }).then(function (d) {
+    var gs = d.games.slice().sort(function (a, b) { var x = a.ko.sort || a.ko.name, y = b.ko.sort || b.ko.name; return x.localeCompare(y, "ko"); });
+    var want = q.get("repo");
+    sel.innerHTML = gs.map(function (g) { var n = (lang === "en" ? g.en : g.ko).name; return '<option value="' + g.repo + '">' + n.replace(/</g, "&lt;") + " (" + g.repo + ")</option>"; }).join("") +
+      '<option value="univ-rpg">' + (lang === "en" ? "This hub page" : "이 허브 페이지") + " (univ-rpg)</option>";
+    sel.value = want && gs.some(function (g) { return g.repo === want; }) ? want : "kaist-rpg";
+    pick(sel.value);
+  }).catch(function () {});
+  sel.onchange = function () { pick(sel.value); };
+  apply();
+})();
+</script>
+</body>
+</html>

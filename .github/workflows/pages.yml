@@ -28,7 +28,7 @@ jobs:
       - name: Build site folder
         run: |
           mkdir -p _site
-          cp -r index.html gallery.html player-photos.js hub.css hub.js emblem.js passport.js games.json korea.json favicon.svg _site/
+          cp -r index.html gallery.html tutorial.html player-photos.js hub.css hub.js emblem.js passport.js games.json korea.json favicon.svg _site/
           cp -r logos screenshots _site/
           [ -f status.json ] && cp status.json _site/ || true
       - uses: actions/setup-python@v5

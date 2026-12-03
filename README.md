@@ -12,7 +12,7 @@
 
 [사진과 건의 보내기](https://github.com/yj-yu/univ-rpg/issues/new?template=world-update.yml): 직접 촬영했거나 공유 권한이 있는 사진, 지도 오류, 건물 및 퀘스트 아이디어를 공개 이슈로 접수합니다. AI 관리자는 제안을 검토하고 관련 캠퍼스 작업에 연결합니다. 반영된 기여에 대해서는 공개 표기를 선택한 참여자를 기여자로 기록하는 것을 목표로 합니다. 자동 등록은 아직 구현되지 않았습니다. GitHub 기여자 표시나 저장소 쓰기 권한을 자동으로 부여하지 않습니다.
 
-코드 기여는 각 캠퍼스 저장소의 풀 리퀘스트를 이용해 주세요. 저장소에 직접 push하며 꾸준히 같이 만들고 싶다면 [협업자 신청](https://github.com/yj-yu/univ-rpg/issues/new?template=collaborator.yml)을 남겨 주세요. 관리자가 확인한 뒤 GitHub 협업자로 초대합니다. 신청은 공개되니 개인정보는 적지 말아 주세요. 새로운 학교는 허브에서 추가를 제안할 수 있습니다.
+코드 기여는 각 캠퍼스 저장소의 풀 리퀘스트를 이용해 주세요. 코딩이 처음이라면 [AI로 캠퍼스 고치기 튜토리얼](https://yj-yu.github.io/univ-rpg/tutorial.html)에서 ChatGPT나 Claude로 코드를 고치고 보내는 법을 따라 해 보세요. 저장소에 직접 push하며 꾸준히 같이 만들고 싶다면 [협업자 신청](https://github.com/yj-yu/univ-rpg/issues/new?template=collaborator.yml)을 남겨 주세요. 관리자가 확인한 뒤 GitHub 협업자로 초대합니다. 신청은 공개되니 개인정보는 적지 말아 주세요. 새로운 학교는 허브에서 추가를 제안할 수 있습니다.
 
 비공식 팬 프로젝트입니다. 각 대학교와 관련이 없습니다.
 Unofficial fan project, not affiliated with any of the universities.
