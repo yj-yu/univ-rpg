@@ -808,3 +808,12 @@ body::before{background:none}
 .hub-friends li b,.hub-friends li span{min-width:0;overflow-wrap:anywhere}
 .hub-friends .fr-go{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 .hub-friends:focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
+
+/* 플레이어 사진: 로딩, 연결 실패 및 다시 시도 상태 */
+.pp-state{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.pp-state:has(> [hidden]:first-child):has(> [hidden]:last-child){display:none}
+.pp-state p{margin:0;line-height:1.6}
+.pp-state [hidden]{display:none}
+.pp-state .btn{min-height:40px;color:var(--ink)}
+.pp-foot .btn:disabled{opacity:.6;cursor:wait}
+.pp-copy small{overflow-wrap:anywhere}
