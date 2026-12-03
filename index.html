@@ -23,6 +23,7 @@
   <nav class="tools">
     <a class="navlink" href="#campuses" data-i="navCampus">캠퍼스</a>
     <a class="navlink gallery-nav" href="#gallery" data-i="galleryNav">게임 갤러리</a>
+    <a class="navlink" href="gallery.html" data-pp="title">플레이어 사진</a>
     <a class="navlink" href="#updates" data-i="navUpdates">업데이트</a>
     <a class="navlink" href="#contribute" data-i="contribute">기여하기</a>
     <a class="navlink" href="#collab" data-i="navCollab">협업 신청</a>
@@ -56,6 +57,8 @@
 <section class="overview"><div class="overview-heading"><span class="section-kicker">OPEN SOURCE</span><strong data-i="overviewTitle">함께 커가는 세계</strong></div><div class="stats" id="stats" aria-label="오픈소스 현황"></div></section>
 
 <section class="world-activity world-gallery" id="gallery"><div class="sec-head activity-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h2 data-i="galleryTitle">게임 속 캠퍼스</h2><p data-i="galleryNote">저장소에서 확인한 실제 게임 화면입니다. 현재 버전과 다를 수 있습니다.</p></div></div><div class="activity-gallery" id="galleryGrid"></div></section>
+
+<section class="world-activity player-photos" id="photos"><div class="sec-head activity-head"><div><p class="section-kicker">PLAYER PHOTOS</p><h2 data-pp="title">플레이어 사진</h2><p data-pp="sub">게임에서 P로 찍고 📤 올리기를 누르면 여기에 올라와요.</p></div><a class="btn" href="gallery.html" data-pp="seeAll">사진 전체 보기 →</a></div><div class="pp-grid" id="playerPhotos"></div></section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
@@ -223,5 +226,6 @@
 <script src="emblem.js"></script>
 <script src="passport.js"></script>
 <script src="hub.js?v=gallery-2"></script>
+<script src="player-photos.js?v=1"></script>
 </body>
 </html>
