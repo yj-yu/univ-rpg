@@ -264,7 +264,28 @@
   function galleryLabel(g){return t("galleryOpen")+" / "+g18(g).name;}
   var galleryAllOpen=false;
   /* 첫 화면에는 커밋이 많은 4곳만, 나머지는 전체 보기로 (사용자 결정) */
-  function drawGallery(){var all=games.filter(function(g){return captures(g).length;}).sort(function(a,b){return ((st(b).commits||0)-(st(a).commits||0))||byName(a,b);});var list=galleryAllOpen?all:all.slice(0,4);var more=all.length>4?'<p class="gallery-more"><button type="button" class="btn" id="galleryMore">'+esc(galleryAllOpen?t("galleryLess"):fmt("galleryAll",all.length))+'</button></p>':"";$("galleryGrid").innerHTML=(list.length?list.map(function(g){var ss=captures(g),x=g18(g),s=ss[0];return '<button type="button" class="gallery-cover" data-gallery="'+esc(g.id)+'" aria-label="'+esc(galleryLabel(g))+'"><img src="'+esc(s.src)+'" alt="'+esc(shotCaption(s))+'" loading="lazy" decoding="async"><span class="gallery-type">'+esc(shotKind(s))+'</span><span class="gallery-cover-copy"><span><small>'+esc(x.campus)+'</small><strong>'+esc(x.name)+'</strong></span><span class="gallery-count">'+esc(fmt("galleryCount",ss.length))+' ↗</span></span></button>';}).join(""):'<p class="activity-note">'+esc(t("galleryEmpty"))+'</p>')+more;var mb=$("galleryMore");if(mb)mb.onclick=function(){galleryAllOpen=!galleryAllOpen;drawGallery();if(!galleryAllOpen)$("gallery").scrollIntoView({block:"start"});};}
+  function drawGallery(){
+    var grid=$("galleryGrid"),active=document.activeElement;
+    var focused=grid.contains(active)?active:null;
+    var focusedId=focused&&focused.dataset.gallery;
+    var all=games.filter(function(g){return captures(g).length;}).sort(function(a,b){return ((st(b).commits||0)-(st(a).commits||0))||byName(a,b);});
+    var list=galleryAllOpen?all:all.slice(0,4);
+    var more=all.length>4?'<p class="gallery-more"><button type="button" class="btn" id="galleryMore" aria-expanded="'+galleryAllOpen+'" aria-controls="galleryGrid">'+esc(galleryAllOpen?t("galleryLess"):fmt("galleryAll",all.length))+'</button></p>':"";
+    grid.innerHTML=(list.length?list.map(function(g){var ss=captures(g),x=g18(g),s=ss[0];return '<button type="button" class="gallery-cover" data-gallery="'+esc(g.id)+'" aria-label="'+esc(galleryLabel(g))+'"><img src="'+esc(s.src)+'" alt="'+esc(shotCaption(s))+'" loading="lazy" decoding="async"><span class="gallery-type">'+esc(shotKind(s))+'</span><span class="gallery-cover-copy"><span><small>'+esc(x.campus)+'</small><strong>'+esc(x.name)+'</strong></span><span class="gallery-count">'+esc(fmt("galleryCount",ss.length))+' ↗</span></span></button>';}).join(""):'<p class="activity-note">'+esc(t("galleryEmpty"))+'</p>')+more;
+    var mb=$("galleryMore");
+    if(mb)mb.onclick=function(){
+      galleryAllOpen=!galleryAllOpen;
+      drawGallery();
+      // 펼친 뒤에는 새로 보이는 첫 캡처부터 탐색할 수 있게 한다.
+      var next=galleryAllOpen?grid.querySelectorAll(".gallery-cover")[4]:$("galleryMore");
+      if(next)next.focus();
+    };
+    if(focused){
+      var restored=focusedId&&Array.from(grid.querySelectorAll(".gallery-cover")).find(function(b){return b.dataset.gallery===focusedId;});
+      var target=restored||mb||grid.querySelector(".gallery-cover");
+      if(target)target.focus({preventScroll:true});
+    }
+  }
   function cardGallery(g){var ss=captures(g);if(!ss.length)return "";return '<button type="button" class="card-gallery" data-gallery="'+esc(g.id)+'" aria-label="'+esc(galleryLabel(g))+'"><img src="'+esc(ss[0].src)+'" alt="" loading="lazy" decoding="async"><span><b>'+esc(t("galleryOpen"))+'</b><small>'+esc(fmt("galleryCount",ss.length))+'</small></span><span aria-hidden="true">↗</span></button>';}
   function showShot(n){if(!galleryGame)return;var ss=captures(galleryGame);if(!ss.length)return;galleryIndex=(n+ss.length)%ss.length;var s=ss[galleryIndex],img=$("galleryImage");$("galleryError").hidden=true;img.hidden=false;img.alt=shotCaption(s);img.src=s.src;$("gallerySchool").textContent=g18(galleryGame).name;$("galleryCaption").textContent=shotCaption(s);$("galleryKind").textContent=shotKind(s);$("gallerySource").href=s.source;$("galleryPage").textContent=(galleryIndex+1)+" / "+ss.length;$("galleryPrev").setAttribute("aria-label",t("galleryPrev"));$("galleryNext").setAttribute("aria-label",t("galleryNext"));$("galleryPrev").disabled=$("galleryNext").disabled=ss.length<2;$("galleryPlay").href=galleryGame.url+(lang==="en"?"?lang=en":"");$("galleryPlay").setAttribute("data-play",galleryGame.id);$("galleryThumbs").innerHTML=ss.map(function(s,i){return '<button type="button" data-shot="'+i+'" aria-pressed="'+(i===galleryIndex)+'" aria-label="'+esc(t("galleryImage")+" "+(i+1)+": "+shotCaption(s))+'"><img src="'+esc(s.src)+'" alt="" loading="lazy" decoding="async"></button>';}).join("");}
   function openGallery(id,trigger){var g=byId(id);if(!g||!captures(g).length)return;galleryGame=g;galleryFocus=trigger;showShot(0);openDlg($("galleryDlg"));$("galleryDlg").querySelector(".gallery-close").focus();}
