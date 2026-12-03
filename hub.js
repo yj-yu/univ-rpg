@@ -164,7 +164,7 @@
     return lang === "en" ? n + u[i][2] + " ago" : n + u[i][1] + " 전";
   }
 
-  var games = [], owner = "yj-yu", hubRepo = "univ-rpg", status = {}, live = {}, geo = null, filter = "all", searchQuery = "", sortBy = validSort(store.get("univ.sort2")), counts = {}, requests = null, collab = null, template = null;
+  var games = [], owner = "yj-yu", hubRepo = "univ-rpg", status = {}, live = {}, geo = null, filter = "all", searchQuery = "", sortBy = validSort(store.get("univ.sort3")), counts = {}, requests = null, collab = null, template = null;
   var NUDGE = { snu: [-4, 4], uos: [4, -4], kaist: [9, -3], chungnam: [-9, 3] };
   var LABEL = { snu: [-12, 16, "end"], uos: [12, -6, "start"], chungnam: [-14, 5, "end"], jbnu: [-14, 5, "end"], chonnam: [-14, 5, "end"] };
   var ICON = {
@@ -293,7 +293,7 @@
     [g.ko, g.en].forEach(function (x) { if (x) names.push(x.name, x.short, x.campus); });
     return names.some(function (x) { return searchKey(x).includes(searchQuery); });
   }
-  /* 학교 이름은 기본 정렬 및 동일 지표의 보조 정렬이다. */
+  /* 학교 이름은 동일 지표의 보조 정렬이다. 기본은 열린 이슈 및 PR 많은 순이다. */
   function byName(a, b) { var x = g18(a), y = g18(b); return (x.sort || x.name).localeCompare(y.sort || y.name, lang === "en" ? "en" : "ko"); }
 
   var galleryGame=null,galleryIndex=0,galleryFocus=null,curatedNews=[];
@@ -354,7 +354,7 @@
           '<a href="https://github.com/' + owner + '/' + hubRepo + '/issues/new?template=world-update.yml&amp;campus=' + encodeURIComponent(x.name) + '&amp;title=' + encodeURIComponent("[World update] " + x.name + " — ") + '" target="_blank" rel="noopener">' + esc(t("idea")) + "</a></div>") +
       "</div></article>";
   }
-  function validSort(key) { return ["name","recent","commits","stars","forks","contributors","issues","size"].indexOf(key) >= 0 ? key : "name"; }
+  function validSort(key) { return ["name","recent","commits","stars","forks","contributors","issues","size"].indexOf(key) >= 0 ? key : "issues"; }
   function compareMetric(a, b, key, getStatus, nameCompare) {
     if (key === "name") return nameCompare(a, b);
     var x = getStatus(a), y = getStatus(b);
@@ -662,7 +662,7 @@
   $("langBtn").onclick = function () { lang = lang === "en" ? "ko" : "en"; store.set("univ.lang", lang); drawAll(); };
   $("sortSel").value = sortBy;
   $("campusSearch").addEventListener("input", function () { searchQuery = searchKey(this.value); drawCards(); drawMap(); });
-  $("sortSel").onchange = function () { sortBy = validSort(this.value); store.set("univ.sort2", sortBy); drawCards(); };
+  $("sortSel").onchange = function () { sortBy = validSort(this.value); store.set("univ.sort3", sortBy); drawCards(); };
   Passport.onChange(redrawLive);
   window.addEventListener("pageshow", function () { if (games.length) redrawLive(); });
 

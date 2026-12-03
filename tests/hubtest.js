@@ -8,6 +8,8 @@ const [url = "http://localhost:8000/", out = "/tmp/hub"] = process.argv.slice(2)
     const p = await b.newPage({ viewport: vp }); p.on("pageerror", e => errs.push(n + ": " + e.message));
     await p.goto(url, { waitUntil: "networkidle" });
     await p.waitForFunction(() => !!window.UnivHub);
+    if (await p.locator("#sortSel").inputValue() !== "issues") errs.push(n + ": incorrect default sort");
+    await p.waitForFunction(() => !!window.UnivHub);
     for (const width of [1440, 1280, 1200, 1024, 768, 760, 480, 390, 320]) {
       await p.setViewportSize({width,height:vp.height});
       for (const language of ["ko","en"]) {
