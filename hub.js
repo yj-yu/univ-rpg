@@ -75,7 +75,7 @@
     navCampus: ["캠퍼스", "Campuses"], navAdd: ["우리 학교 추가하기","Add your school"],
     passport: ["캠퍼스 여권", "Campus Passport"], passCover: ["CAMPUS PASSPORT", "CAMPUS PASSPORT"],
     eyebrow: ["AI-MANAGED / COMMUNITY-BUILT","AI-MANAGED / COMMUNITY-BUILT"],
-    h1a: ["AI가 관리하는,","Managed by AI."], h1b: ["우리가 만드는 오픈월드 RPG","Built by us."],
+    h1a: ["AI 게임마스터가 관리하는,","Run by an AI game master."], h1b: ["우리가 만드는 오픈월드 RPG","Built by us."],
     lead: ["학교의 사진 한 장, 새로운 장소, 작은 건의가 가상세계를 바꿉니다. AI 관리자가 제안을 검토하고, 반영된 기여를 기록하며 캠퍼스 RPG를 함께 발전시킵니다.","A campus photo, a new location or a small suggestion can change the virtual world. AI maintainers review submissions, credit accepted contributions and help evolve our open-world RPGs."],
     browse: ["캠퍼스 둘러보기", "Explore campuses"], contribute: ["기여하기","Contribute"], github: ["오픈소스 살펴보기","Explore the source"],
     random: ["랜덤 캠퍼스","Random campus"],
