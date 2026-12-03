@@ -104,7 +104,9 @@
     wkEach: ["캠퍼스마다 이번 주 업데이트, 가나다 순", "This week's updates per campus, A to Z"], wkNone: ["아직 이번 주 업데이트가 없어요.", "No updates yet this week."],
     wkOnline: ["지금 캠퍼스에 있는 사람 {#}명", "{#} people on campus now"],
     frOn: ["🟢 지금 놀고 있는 친구 {#}명", "🟢 Friends playing now: {#}"], frJoin: ["같이 하기", "Join"], frIn: ["{s}에서", "at {s}"],
-    frNone: ["친구 {#}명 모두 지금은 쉬고 있어요. 캠퍼스에서 친구 코드로 더 사귀어 보세요.", "All {#} friends are offline right now. Add more with a friend code on any campus."],
+    frNone: ["현재 접속 위치를 공유하는 친구가 없어요.", "No friends are sharing their location right now."],
+    frLoading: ["친구 접속 현황을 확인하는 중이에요.", "Checking which friends are playing…"],
+    frUnavailable: ["친구 접속 현황을 확인할 수 없어요.", "Friend presence is temporarily unavailable."],
     wkVisits: ["이번 주 캠퍼스 방문 {#}번", "{#} campus visits this week"], wkVisitsSub: ["한 사람이 한 캠퍼스에 들르면 한 번, 모두 함께 쌓는 숫자예요.", "One person dropping by one campus counts once. We fill this together."],
     th0: ["북쪽으로", "Head north"], th0d: ["지도에서 가장 북쪽에 있는 캠퍼스들", "The northernmost campuses on the map"],
     th1: ["남쪽으로", "Head south"], th1d: ["지도에서 가장 남쪽에 있는 캠퍼스들", "The southernmost campuses on the map"],
@@ -523,7 +525,8 @@
   $("feedAiOnly").addEventListener("change",function(){feedLimit=8;drawFeed();});
   $("workshopFilter").addEventListener("change",drawWorkshop);
 
-  function drawAll() { applyText(); drawPresence(); drawStats(); drawMap(); drawMarquee(); drawCards(); drawRequests(); drawCollab(); drawWeek(); drawUpdated(); paintPass(); drawFeed(); drawWorkshop(); drawGallery(); }
+  var drawFriends = function () {};
+  function drawAll() { applyText(); drawFriends(); drawPresence(); drawStats(); drawMap(); drawMarquee(); drawCards(); drawRequests(); drawCollab(); drawWeek(); drawUpdated(); paintPass(); drawFeed(); drawWorkshop(); drawGallery(); }
   function redrawLive() { drawStats(); drawMap(); drawCards(); drawWeek(); paintPass(); }
 
   /* ---------- 여권 ---------- */
@@ -784,33 +787,67 @@
      {t:"friends"}를 보내고 {t:"where"}로 어느 캠퍼스, 어느 방에 있는지 받는다(친구로 더한 사이만, 숨기기를 켠 친구는 안 보임). */
   function friendsLive() {
     var list = [];
-    try { list = JSON.parse(localStorage.getItem("univ.friends") || "[]") || []; } catch (e) {}
-    var pids = list.map(function (f) { return f && f.pid; }).filter(function (p) { return /^[a-z0-9]{6,24}$/.test(p || ""); }).slice(0, 40);
-    var el = $("hubFriends");
-    if (!el || !pids.length || !WORLD || WORLD === "off" || !window.WebSocket) return;
-    var ws, retry = 0;
-    function draw(where) {
+    try { list = JSON.parse(localStorage.getItem("univ.friends") || "[]"); } catch (e) {}
+    if (!Array.isArray(list)) list = [];
+    var validPid = function (p) { return typeof p === "string" && /^[a-z0-9]{6,24}$/.test(p); };
+    var pids = Array.from(new Set(list.map(function (f) { return f && f.pid; }).filter(validPid))).slice(0, 40);
+    var el = $("hubFriends"), note = $("hubFriendsStatus"), rows = $("hubFriendsList");
+    if (!el || !note || !rows || !pids.length || !WORLD || WORLD === "off" || !window.WebSocket) return;
+    var allowed = new Set(pids), ws, retry = 0, state = "loading", where = [], previous = null;
+    function accept(raw) {
+      var seen = new Set();
+      return raw.filter(function (w) {
+        if (!Array.isArray(w) || !allowed.has(w[0]) || seen.has(w[0]) || typeof w[1] !== "string" || typeof w[2] !== "string" || !byId(w[2])) return false;
+        seen.add(w[0]); return true;
+      }).map(function (w) { return [w[0], w[1].slice(0, 12), w[2], typeof w[3] === "string" ? w[3].slice(0, 80) : ""]; });
+    }
+    drawFriends = function () {
       el.hidden = false;
-      if (!where.length) { el.innerHTML = '<p class="fr-none">' + esc(fmt("frNone", pids.length)) + "</p>"; return; }
-      el.innerHTML = '<p class="fr-head">' + esc(fmt("frOn", where.length)) + "</p><ul>" + where.map(function (w) {
-        var g = byId(w[2]), room = String(w[3] || "");
-        var href = g ? g.url + (room ? (g.url.indexOf("?") < 0 ? "?" : "&") + "room=" + encodeURIComponent(room) + "&autojoin=1" : "") : "";
-        return "<li><b>" + esc(String(w[1] || "").slice(0, 12)) + "</b> <span>" + esc(fmt("frIn", g ? g18(g).short || g18(g).name : w[2])) + (room ? " #" + esc(room) : "") + "</span>" +
-          (href ? ' <a class="btn fr-go" href="' + esc(href) + '">' + esc(t("frJoin")) + "</a>" : "") + "</li>";
-      }).join("") + "</ul>";
+      var signature = JSON.stringify([lang, state, where]);
+      if (signature === previous) return;
+      previous = signature;
+      var active = document.activeElement;
+      var focused = rows.contains(active) && active.getAttribute("data-friend");
+      var online = state === "ready" && where.length > 0;
+      var message = state === "loading" ? t("frLoading") : state === "unavailable" ? t("frUnavailable") : online ? fmt("frOn", where.length) : t("frNone");
+      if (note.textContent !== message) note.textContent = message;
+      note.className = online ? "fr-head" : "fr-none";
+      rows.hidden = !online;
+      rows.innerHTML = !online ? "" : where.map(function (w) {
+        var g = byId(w[2]), room = w[3], href = new URL(g.url, location.href);
+        if (room) { href.searchParams.set("room", room); href.searchParams.set("autojoin", "1"); }
+        if (lang === "en") href.searchParams.set("lang", "en");
+        return "<li><b>" + esc(w[1]) + "</b> <span>" + esc(fmt("frIn", g18(g).short || g18(g).name)) + (room ? " #" + esc(room) : "") + "</span>" +
+          ' <a class="btn fr-go" data-friend="' + esc(w[0]) + '" href="' + esc(href.href) + '">' + esc(t("frJoin")) + "</a></li>";
+      }).join("");
+      if (focused) (rows.querySelector('[data-friend="' + focused + '"]') || el).focus({ preventScroll: true });
+    };
+    function setState(next, data) {
+      state = next; where = data || []; drawFriends();
     }
     function open() {
-      var u; try { u = new URL(WORLD); } catch (e) { return; }
-      u.protocol = u.protocol === "http:" ? "ws:" : "wss:"; u.pathname = "/ws";
+      var u; try { u = new URL(WORLD); } catch (e) { setState("unavailable"); return; }
+      u.protocol = u.protocol === "http:" || u.protocol === "ws:" ? "ws:" : "wss:"; u.pathname = "/ws";
       var p = Passport.get() || {};
       u.searchParams.set("chat", "1"); u.searchParams.set("school", "hub"); u.searchParams.set("hide", "1"); u.searchParams.set("name", p.name || "hub");
-      if (/^[a-z0-9]{6,24}$/.test(p.id || "")) u.searchParams.set("pid", p.id);
-      try { ws = new WebSocket(u.href); } catch (e) { return; }
-      ws.onopen = function () { retry = 0; ws.send(JSON.stringify({ t: "friends", pids: pids })); };
-      ws.onmessage = function (e) { var m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m && m.t === "where" && Array.isArray(m.list)) draw(m.list); };
-      ws.onclose = function () { if (retry < 6) setTimeout(open, Math.min(60000, 3000 * Math.pow(2, retry++))); };
+      if (validPid(p.id)) u.searchParams.set("pid", p.id);
+      try { ws = new WebSocket(u.href); } catch (e) { setState("unavailable"); return; }
+      var socket = ws;
+      var timer = setTimeout(function () { if (ws === socket) socket.close(); }, 12000);
+      socket.onopen = function () { socket.send(JSON.stringify({ t: "friends", pids: pids })); };
+      socket.onmessage = function (e) {
+        if (ws !== socket) return;
+        var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (m && m.t === "where" && Array.isArray(m.list)) { clearTimeout(timer); retry = 0; setState("ready", accept(m.list)); }
+      };
+      socket.onclose = function () {
+        clearTimeout(timer);
+        if (ws !== socket) return;
+        setState("unavailable");
+        if (retry < 6) setTimeout(open, Math.min(60000, 3000 * Math.pow(2, retry++)));
+      };
     }
-    open();
+    drawFriends(); open();
   }
 
   Promise.all([getJSON("games.json"), getJSON("korea.json").catch(function () { return null; }), getJSON("status.json").catch(function () { return null; })]).then(function (r) {

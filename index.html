@@ -109,7 +109,10 @@
     <div class="wk-card" id="wkMine"></div>
     <div class="wk-card" id="wkAll"></div>
   </div>
-  <div class="hub-friends" id="hubFriends" hidden></div>
+  <div class="hub-friends" id="hubFriends" role="group" aria-labelledby="hubFriendsStatus" tabindex="-1" hidden>
+    <p class="fr-none" id="hubFriendsStatus" role="status"></p>
+    <ul id="hubFriendsList" hidden></ul>
+  </div>
 </section>
 
 <section class="requests" id="requests" hidden>

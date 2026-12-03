@@ -52,6 +52,7 @@
 ## 지금 접속자와 이번 주 방문(2026-12-03)
 - 로비(`server/`)를 따로 올리지 않고 게임들이 이미 쓰는 월드 서버 univ-world(저장소 yj-yu/univ-rpg-template의 `server/`, Cloudflare가 자동 배포)의 `GET /presence`를 30초마다 읽는다(탭이 숨으면 쉼). `hub.js presence()`.
 - 친구 접속(`hub.js friendsLive()`, `#hubFriends`): 게임에서 더한 친구(localStorage `univ.friends`)가 있을 때만 univ-world 채팅에 `school=hub&hide=1`로 붙어 `{t:"friends"}` → `{t:"where"}`. 어느 캠퍼스, 어느 방인지와 "같이 하기"(`?room=&autojoin=1`). 허브 접속은 접속자 수에 안 셈.
+- 친구 현황은 첫 응답 전 확인 중, 연결 끊김은 확인 불가로 표시한다. 숨긴 친구를 오프라인으로 단정하지 않고, 연결 끊김 시 이전 위치 및 입장 링크를 지운다. 한영 전환과 키보드 포커스를 유지한다.
 - 응답 `{n, schools:{id:n}, week:{id:"월요일 날짜", visits:{id:n}, total}}`. 접속자는 게임 전체 채팅(ChatHub)에 붙어 있는 사람 수, 방문은 여권 id가 그 주 그 캠퍼스에 처음 들어온 횟수(접속 주소마다 한 주 30번까지).
 - 지도 라벨(👥), 카드 이름 옆 숫자, 멀티 문구, 이번 주 축제 "다 같이 목표" 아래 접속자와 방문 합계. 순위는 두지 않는다(사용자 결정).
 - `?world=<주소>`로 다른 서버, `?world=off`로 끈다. `window.UNIV_LOBBY`가 있으면 로비를 쓴다.
