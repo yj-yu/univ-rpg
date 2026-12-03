@@ -9,7 +9,6 @@ const [url = "http://localhost:8000/", out = "/tmp/hub"] = process.argv.slice(2)
     await p.goto(url, { waitUntil: "networkidle" });
     await p.waitForFunction(() => !!window.UnivHub);
     if (await p.locator("#sortSel").inputValue() !== "issues") errs.push(n + ": incorrect default sort");
-    await p.waitForFunction(() => !!window.UnivHub);
     for (const width of [1440, 1280, 1200, 1024, 768, 760, 480, 390, 320]) {
       await p.setViewportSize({width,height:vp.height});
       for (const language of ["ko","en"]) {
@@ -45,6 +44,14 @@ const [url = "http://localhost:8000/", out = "/tmp/hub"] = process.argv.slice(2)
       const pressed = await p.locator("#campusFilters [aria-pressed=true]").evaluateAll(els=>els.map(el=>el.dataset.f));
       if (pressed.length!==1 || pressed[0]!==f) errs.push(n+": filter state "+f);
     }
+
+    await p.locator("#campusFilters [data-f=visited]").click();
+    await p.locator("#campusSearch").fill("zz-no-campus-zz");
+    const reset = p.locator("#resetCampusSearch");
+    await reset.waitFor();
+    if (await p.locator("#grid .card[data-id]").count()) errs.push(n + ": empty search has cards");
+    await reset.click();
+    if (await p.locator("#campusSearch").inputValue() !== "" || await p.locator("#campusFilters [data-f=all]").getAttribute("aria-pressed") !== "true" || !(await p.locator("#campusSearch").evaluate(el=>document.activeElement===el)) || await p.locator("#grid .card[data-id]").count() !== await p.evaluate(() => UnivHub.games.length)) errs.push(n + ": search reset failed");
 
     if (!(await p.locator("#updates").count()) || !(await p.locator("#contribution-log").count())) errs.push(n + ": activity sections missing");
     const feedOptions = await p.locator("#feedCampus option").count();

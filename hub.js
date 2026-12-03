@@ -87,7 +87,7 @@
     random: ["랜덤 캠퍼스","Random campus"],
     mapTitle: ["캠퍼스 지도","Campus atlas"], mapnote: ["지도에서 캠퍼스를 선택하세요","Select a campus on the map"], myTrip: ["내 여행길", "My trip"],
     campusTitle: ["캠퍼스 둘러보기","Explore campuses"],
-    searchLabel: ["학교 검색", "Search campuses"], searchPh: ["학교 이름, 약칭, 캠퍼스 검색", "Search school, abbreviation or campus"], searchCount: ["{#}개 캠퍼스", "{#} campuses"], searchEmpty: ["검색 결과가 없어요. 다른 이름으로 검색해 보세요.", "No matches. Try another school name."],
+    searchLabel: ["학교 검색", "Search campuses"], searchPh: ["학교 이름, 약칭, 캠퍼스 검색", "Search school, abbreviation or campus"], searchCount: ["{#}개 캠퍼스", "{#} campuses"], searchEmpty: ["조건에 맞는 캠퍼스가 없어요.", "No campuses match your filters."], searchEmptyHint: ["검색어를 바꾸거나 모든 캠퍼스를 다시 살펴보세요.", "Try another search or return to all campuses."], resetSearch: ["검색 및 필터 초기화", "Reset search and filters"],
     mpTitle: ["캠퍼스와 캠퍼스를 연결하는 세계","A world connecting campuses"],
     mpSoon: ["하나의 여권으로 여러 캠퍼스를 방문하고 친구와 함께 탐험하는 경험을 준비하고 있습니다. 지금은 캠퍼스마다 방문 도장을 모을 수 있습니다.","We are working toward a shared passport for exploring campuses with friends. For now, collect a stamp for each campus you visit."],
     fAll: ["전체", "All"], fVisited: ["가 본 곳", "Visited"], fNew: ["아직 안 가 본 곳", "Not visited yet"],
@@ -226,6 +226,7 @@
   function cardFocusKey(el) {
     if (!el) return null;
     if (el.matches(".add-card")) return { add: true };
+    if (el.id === "resetCampusSearch") return { reset: true };
     var card = el.closest(".card[data-id]");
     if (!card) return null;
     var action = [".card-gallery", ".badge", ".play", ".acts a:nth-child(2)", ".acts a:nth-child(3)"].find(function (selector) { return el.matches(selector); });
@@ -233,8 +234,8 @@
   }
   function restoreCardFocus(grid, key) {
     if (!key) return;
-    var card = key.add ? null : findById(grid, ".card[data-id]", key.id);
-    var target = key.add ? grid.querySelector(".add-card") : card && (card.querySelector(key.action) || card.querySelector(".play"));
+    var card = key.add || key.reset ? null : findById(grid, ".card[data-id]", key.id);
+    var target = key.reset ? $("resetCampusSearch") : key.add ? grid.querySelector(".add-card") : card && (card.querySelector(key.action) || card.querySelector(".play"));
     restoreFocus(target || $("campusSearch"));
   }
   function drawMap() {
@@ -375,8 +376,9 @@
     var list = games.slice().sort(byMetric);
     var matches = list.filter(visible);
     var grid = $("grid"), key = cardFocusKey(focusIn(grid));
-    $("searchCount").textContent = fmt("searchCount", matches.length);
-    grid.innerHTML = (matches.length ? matches.map(function (g) { return card(g); }).join("") : '<p class="search-empty">' + esc(t("searchEmpty")) + '</p>') +
+    var countText = fmt("searchCount", matches.length);
+    if ($("searchCount").textContent !== countText) $("searchCount").textContent = countText;
+    grid.innerHTML = (matches.length ? matches.map(function (g) { return card(g); }).join("") : '<div class="search-empty"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="17" cy="17" r="10"/><path d="m24 24 9 9M13 17h8" stroke-linecap="round"/></svg><b>' + esc(t("searchEmpty")) + '</b><p>' + esc(t("searchEmptyHint")) + '</p><button type="button" class="btn" id="resetCampusSearch">' + esc(t("resetSearch")) + '</button></div>') +
       '<button class="card add-card" type="button" data-open="add"><span class="plus">+</span><b>' + esc(t("addCardT")) + "</b><p>" + esc(t("addCardP")) + "</p></button>";
     restoreCardFocus(grid, key);
   }
@@ -590,6 +592,17 @@
   }
 
   /* ---------- 이벤트 ---------- */
+  function setCampusFilter(value) {
+    filter = value;
+    document.querySelectorAll("#campusFilters [data-f]").forEach(function (c) {
+      var active = c.getAttribute("data-f") === value;
+      c.classList.toggle("on", active); c.setAttribute("aria-pressed", String(active));
+    });
+  }
+  function resetCampusSearch() {
+    $("campusSearch").value = ""; searchQuery = ""; setCampusFilter("all");
+    drawCards(); drawMap(); $("campusSearch").focus();
+  }
   function go(id) { var g = byId(id); if (g) Passport.travel(id, g.url + (lang === "en" ? "?lang=en" : "")); }
   document.addEventListener("click", function (e) {
     var gal=e.target.closest("[data-gallery]");if(gal){openGallery(gal.dataset.gallery,gal);return;}
@@ -599,8 +612,9 @@
     if (e.target.closest("[data-open=add]")) { openAdd(); return; }
     if (e.target.closest("[data-close]")) { e.target.closest("dialog").close(); return; }
     var pin = e.target.closest("#map .pin"); if (pin) { go(pin.getAttribute("data-id")); return; }
-    var chip = e.target.closest(".chip");
-    if (chip) { filter = chip.getAttribute("data-f"); document.querySelectorAll("#campusFilters [data-f]").forEach(function (c) { var active = c === chip; c.classList.toggle("on", active); c.setAttribute("aria-pressed", String(active)); }); drawMap(); drawCards(); return; }
+    if (e.target.closest("#resetCampusSearch")) { resetCampusSearch(); return; }
+    var chip = e.target.closest("#campusFilters [data-f]");
+    if (chip) { setCampusFilter(chip.getAttribute("data-f")); drawMap(); drawCards(); return; }
     var sw = e.target.closest("#pColors button");
     if (sw) { Passport.set({ color: sw.getAttribute("data-c") }); document.querySelectorAll("#pColors button").forEach(function (b) { b.classList.toggle("on", b === sw); }); return; }
     var ac = e.target.closest("#aColors button"); if (ac) { setAddColor(ac.getAttribute("data-ac")); return; }
