@@ -30,7 +30,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Logo_of_kangwon_national_university.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_of_kangwon_national_university.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/kangwon-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kangwon-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kangwon-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kangwon-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "gknu",
@@ -59,7 +75,23 @@
     "url": "https://www.gknu.ac.kr/data/menuModule/h1/%EA%B5%90%ED%91%9C01.png",
     "source": "https://www.gknu.ac.kr/main/html.do?menu_idx=84",
     "license": "공식 상징 페이지 원본, 별도 이용 허락 미확인"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/gknu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/gknu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/gknu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/gknu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "kyungpook",
@@ -92,7 +124,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Knuemblem00.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Knuemblem00.jpg",
     "license": "CC BY 4.0 (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/kyungpook-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kyungpook-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kyungpook-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kyungpook-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "gnu",
@@ -121,7 +169,23 @@
     "url": "https://www.gnu.ac.kr/images/web/main/sub_cnt/img_symbol.png",
     "source": "https://www.gnu.ac.kr/main/cm/cntnts/cntntsView.do?cntntsId=6225&mi=13278",
     "license": "공식 심벌마크 안내 원본, 디자인 변경 금지"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/gnu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/gnu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/gnu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/gnu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "kongju",
@@ -155,7 +219,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/KNU_Logo_2013.png",
     "source": "https://commons.wikimedia.org/wiki/File:KNU_Logo_2013.png",
     "license": "CC BY-SA 3.0 (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/kongju-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kongju-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kongju-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kongju-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "kunsan",
@@ -189,7 +269,23 @@
     "url": "https://www.kunsan.ac.kr/images/001kunsan/new_main/common/logo.png",
     "source": "https://www.kunsan.ac.kr/",
     "license": "공식 홈페이지 머리글 로고, 별도 이용 허락 미확인"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/kunsan-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kunsan-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kunsan-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kunsan-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "kumoh",
@@ -219,7 +315,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Logo_of_kumoh_national_institute_of_technology.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_of_kumoh_national_institute_of_technology.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/kumoh-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kumoh-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kumoh-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kumoh-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "dgist",
@@ -249,7 +361,23 @@
     "url": "https://www.studyinkorea.go.kr/file/imgpreview3.do?filename=635&orgfilename=100122",
     "source": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?univCd=100122",
     "license": "정부 운영 대학 소개의 실제 로고 원본, 별도 재사용 허락 미확인"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/dgist-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/dgist-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/dgist-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/dgist-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "mokpo",
@@ -279,7 +407,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Mokpo_National_University_logo.png",
     "source": "https://commons.wikimedia.org/wiki/File:Mokpo_National_University_logo.png",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/mokpo-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/mokpo-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/mokpo-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/mokpo-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "mmu",
@@ -313,7 +457,23 @@
     "url": "https://www.mmu.ac.kr/images/main/main/logo.png",
     "source": "https://www.mmu.ac.kr/",
     "license": "공식 홈페이지 머리글 로고, 별도 이용 허락 미확인"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/mmu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/mmu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/mmu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/mmu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "pknu",
@@ -343,7 +503,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Pknu_title.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Pknu_title.jpg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/pknu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/pknu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/pknu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/pknu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "pnu",
@@ -372,7 +548,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Pusan_national_university_logotype.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Pusan_national_university_logotype.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/pnu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/pnu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/pnu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/pnu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "seoultech",
@@ -405,7 +597,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Seoultech_LOGO.png",
     "source": "https://commons.wikimedia.org/wiki/File:Seoultech_LOGO.png",
     "license": "Public domain (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/seoultech-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/seoultech-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/seoultech-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/seoultech-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "snu",
@@ -438,25 +646,18 @@
    },
    "screenshots": [
     {
-     "src": "screenshots/snu-trail.png",
-     "source": "https://github.com/yj-yu/gwanak-rpg/blob/5a383d3b19e5f88e3838563675e7b171985a36a4/docs/ingame-trail.png",
-     "ko": "관악 캠퍼스와 탐험 UI",
-     "en": "Gwanak campus and exploration UI",
-     "kind": "gameplay"
+     "src": "screenshots/snu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/snu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
     },
     {
-     "src": "screenshots/snu-hikers.png",
-     "source": "https://github.com/yj-yu/gwanak-rpg/blob/5a383d3b19e5f88e3838563675e7b171985a36a4/docs/ingame-hikers.png",
-     "ko": "캠퍼스 산책과 캐릭터",
-     "en": "Campus paths and characters",
-     "kind": "gameplay"
-    },
-    {
-     "src": "screenshots/snu-food.png",
-     "source": "https://github.com/yj-yu/gwanak-rpg/blob/5a383d3b19e5f88e3838563675e7b171985a36a4/docs/detail-food.png",
-     "ko": "캠퍼스 휴게 공간",
-     "en": "Campus outdoor seating",
-     "kind": "gameplay"
+     "src": "screenshots/snu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/snu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
     }
    ]
   },
@@ -488,7 +689,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/University_of_Seoul.svg",
     "source": "https://commons.wikimedia.org/wiki/File:University_of_Seoul.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/uos-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/uos-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/uos-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/uos-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "sunchon",
@@ -518,7 +735,23 @@
     "url": "https://www.scnu.ac.kr/images/web/SCNU/sub/img_ui1.png",
     "source": "https://www.scnu.ac.kr/SCNU/cm/cntnts/cntntsView.do?cntntsId=1150&mi=1150",
     "license": "공식 심벌마크 안내 원본, 별도 이용 허락 미확인"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/sunchon-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/sunchon-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/sunchon-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/sunchon-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "uw",
@@ -579,7 +812,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/%EC%9C%A0%EB%8B%88%EC%8A%A4%ED%8A%B8_%EB%A1%9C%EA%B3%A0.svg",
     "source": "https://commons.wikimedia.org/wiki/File:%EC%9C%A0%EB%8B%88%EC%8A%A4%ED%8A%B8_%EB%A1%9C%EA%B3%A0.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/unist-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/unist-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/unist-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/unist-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "inu",
@@ -608,7 +857,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Logo_of_INCHEON_NATIONAL_UNIVERSITY.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_of_INCHEON_NATIONAL_UNIVERSITY.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/inu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/inu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/inu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/inu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "chonnam",
@@ -641,7 +906,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Logo_of_Chonnam_National_University.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Chonnam_National_University.svg",
     "license": "Public domain (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/chonnam-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/chonnam-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/chonnam-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/chonnam-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "jbnu",
@@ -670,7 +951,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Emblem_of_Jeonbuk_National_University.png",
     "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Jeonbuk_National_University.png",
     "license": "CC0 1.0 (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/jbnu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/jbnu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/jbnu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/jbnu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "jejunu",
@@ -699,7 +996,23 @@
     "url": "https://www.studyinkorea.go.kr/file/imgpreview3.do?filename=1325&orgfilename=100360",
     "source": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?univCd=100360",
     "license": "정부 운영 대학 소개의 실제 로고 원본, 별도 재사용 허락 미확인"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/jejunu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/jejunu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/jejunu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/jejunu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "gist",
@@ -729,7 +1042,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/gist-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/gist-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/gist-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/gist-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "changwon",
@@ -763,7 +1092,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/%EA%B5%AD%EB%A6%BD%EC%B0%BD%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.png",
     "source": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD%EC%B0%BD%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.png",
     "license": "CC0 (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/changwon-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/changwon-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/changwon-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/changwon-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "chungnam",
@@ -792,7 +1137,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Chungnam_National_University_Symbol.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Chungnam_National_University_Symbol.jpg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/chungnam-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/chungnam-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/chungnam-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/chungnam-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "cbnu",
@@ -821,7 +1182,23 @@
     "url": "logos/cbnu.png",
     "source": "https://ko.wikipedia.org/wiki/%ED%8C%8C%EC%9D%BC:%EC%B6%A9%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.png",
     "license": "한국어 위키백과 파일(학교 교표), 저장소에 사본"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/cbnu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/cbnu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/cbnu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/cbnu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "kaist",
@@ -854,24 +1231,17 @@
    },
    "screenshots": [
     {
-     "src": "screenshots/kaist-east.webp",
-     "source": "https://github.com/yj-yu/kaist-rpg/blob/cdaf06f023152d7d077578b6461503f124550c58/docs/realism/e19-main.webp",
-     "ko": "동쪽 캠퍼스 건물 렌더링",
-     "en": "East campus building render",
+     "src": "screenshots/kaist-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kaist-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
      "kind": "render"
     },
     {
-     "src": "screenshots/kaist-north.webp",
-     "source": "https://github.com/yj-yu/kaist-rpg/blob/cdaf06f023152d7d077578b6461503f124550c58/docs/realism/n19-main.webp",
-     "ko": "북쪽 캠퍼스 캐릭터 시점",
-     "en": "North campus character view",
-     "kind": "render"
-    },
-    {
-     "src": "screenshots/kaist-west.webp",
-     "source": "https://github.com/yj-yu/kaist-rpg/blob/cdaf06f023152d7d077578b6461503f124550c58/docs/realism/w4-1-main.webp",
-     "ko": "서쪽 캠퍼스 산책로",
-     "en": "West campus walkway",
+     "src": "screenshots/kaist-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kaist-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
      "kind": "render"
     }
    ]
@@ -934,7 +1304,23 @@
     "url": "https://fund.hknu.ac.kr/sites/kor/images/sub/ui_1.png",
     "source": "https://fund.hknu.ac.kr/kor/601/subview.do",
     "license": "공식 UI 원본, 디자인 변경 금지"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/hknu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/hknu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/hknu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/hknu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "knue",
@@ -963,7 +1349,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/KNUE_logotype.svg",
     "source": "https://commons.wikimedia.org/wiki/File:KNUE_logotype.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/knue-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/knue-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/knue-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/knue-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "ut",
@@ -992,7 +1394,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Korea_National_University_of_Transportation_Logotype.JPG",
     "source": "https://commons.wikimedia.org/wiki/File:Korea_National_University_of_Transportation_Logotype.JPG",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/ut-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/ut-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/ut-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/ut-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "knsu",
@@ -1025,7 +1443,23 @@
     "url": "https://www.knsu.ac.kr/_res/knsu/_share/img/common/img-logo.png",
     "source": "https://www.knsu.ac.kr/",
     "license": "공식 홈페이지 머리글 로고, 별도 이용 허락 미확인"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/knsu-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/knsu-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/knsu-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/knsu-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "kmou",
@@ -1055,7 +1489,23 @@
     "url": "logos/kmou.png",
     "source": "https://namu.wiki/w/%EA%B5%AD%EB%A6%BD%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90",
     "license": "사용자가 나무위키에서 가져와 보낸 교표, 저장소에 200px 사본"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/kmou-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kmou-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/kmou-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/kmou-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "hanbat",
@@ -1089,7 +1539,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/en/3/30/Hanbat_National_University_logo.svg",
     "source": "https://en.wikipedia.org/wiki/File:Hanbat_National_University_logo.svg",
     "license": "PD (English Wikipedia file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/hanbat-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/hanbat-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/hanbat-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/hanbat-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   }
  ],
  "news": [
