@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=tut-1">
+<link rel="stylesheet" href="hub.css?v=tut-2">
 </head>
 <body>
 <header class="bar">
@@ -27,7 +27,7 @@
     <a class="navlink" href="#updates" data-i="navUpdates">업데이트</a>
     <a class="navlink" href="#contribute" data-i="contribute">기여하기</a>
     <a class="navlink" href="#collab" data-i="navCollab">협업 신청</a>
-    <a class="navlink" href="tutorial.html" data-i="navTut">AI로 고치기</a>
+    <a class="navlink" href="tutorial.html" data-i="navTut">AI활용 기여 튜토리얼</a>
     <button class="navlink" type="button" data-open="add" data-i="navAdd">우리 학교 추가하기</button>
     <button id="passBtn" class="pass-btn" type="button"><span class="pass-dot"></span><span id="passLabel" data-i="passport">캠퍼스 여권</span><b id="passCount">0</b></button>
     <button id="langBtn" class="ghost" type="button">EN</button>
@@ -42,6 +42,7 @@
     <div class="cta">
       <a class="btn primary" href="#campuses"><span data-i="browse">캠퍼스 둘러보기</span> <span aria-hidden="true">→</span></a>
       <a class="btn contribution-cta" href="https://github.com/yj-yu/univ-rpg/issues/new?template=world-update.yml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v14H4z" stroke-linejoin="round"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4" stroke-linejoin="round"/></svg><span data-i="submitIdea">사진과 건의 보내기</span></a>
+      <a class="btn contribution-cta ai-cta" href="tutorial.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M13.5 6l-3 12" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="aiTut">AI활용 기여 튜토리얼</span></a>
     </div>
     <p class="credit-note" data-i="creditNote">제안은 GitHub 공개 이슈로 접수됩니다. 사진은 제출 화면에서 첨부할 수 있습니다. 자동 기여자 등록은 준비 중이며, 실제 반영 여부는 검토 후 결정됩니다.</p>
     
@@ -56,8 +57,6 @@
 </section>
 
 <section class="overview"><div class="overview-heading"><span class="section-kicker">OPEN SOURCE</span><strong data-i="overviewTitle">함께 커가는 세계</strong></div><div class="stats" id="stats" aria-label="오픈소스 현황"></div></section>
-
-<section class="world-activity world-gallery" id="gallery"><div class="sec-head activity-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h2 data-i="galleryTitle">게임 속 캠퍼스</h2><p data-i="galleryNote">배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.</p></div></div><div class="activity-gallery" id="galleryGrid"></div></section>
 
 <section class="world-activity player-photos" id="photos"><div class="sec-head activity-head"><div><p class="section-kicker">PLAYER PHOTOS</p><h2 data-pp="title">플레이어 사진</h2><p data-pp="sub">게임에서 P로 찍고 📤 올리기를 누르면 여기에 올라와요.</p></div><a class="btn" href="gallery.html" data-pp="seeAll">사진 전체 보기 →</a></div><div class="pp-grid" id="playerPhotos"></div></section>
 
@@ -86,6 +85,8 @@
   <div class="campus-search"><label class="search-field" for="campusSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span class="sr-only" data-i="searchLabel">학교 검색</span><input id="campusSearch" type="search" autocomplete="off" placeholder="학교 이름, 약칭, 캠퍼스 검색"></label><span id="searchCount" class="search-count" role="status"></span></div>
   <div class="grid" id="grid"></div>
 </main>
+
+<section class="world-activity world-gallery" id="gallery"><div class="sec-head activity-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h2 data-i="galleryTitle">게임 속 캠퍼스</h2><p data-i="galleryNote">배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.</p></div></div><div class="activity-gallery" id="galleryGrid"></div></section>
 
 <section class="world-activity" id="updates">
   <div class="sec-head activity-head"><div><p class="section-kicker">WORLD UPDATE LOG</p><h2 data-i="feedTitle">AI 업데이트 피드</h2><p data-i="feedIntro">캠퍼스의 실제 개발 기록을 최신순으로 확인하세요. 커밋과 게임 배포는 다를 수 있습니다.</p></div>
@@ -227,7 +228,7 @@
 
 <script src="emblem.js"></script>
 <script src="passport.js"></script>
-<script src="hub.js?v=tut-1"></script>
+<script src="hub.js?v=tut-2"></script>
 <script src="player-photos.js?v=1"></script>
 </body>
 </html>

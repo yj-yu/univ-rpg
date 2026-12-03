@@ -715,3 +715,5 @@ body::before{background:none}
 .ai-guide p{margin:4px 0 0;font-size:14px;color:var(--ink3);max-width:720px}
 .ai-guide .btn{flex:none}
 @media(max-width:760px){.ai-guide{flex-direction:column;align-items:stretch}}
+
+.hero .cta{flex-wrap:wrap}
