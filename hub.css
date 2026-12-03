@@ -717,3 +717,5 @@ body::before{background:none}
 @media(max-width:760px){.ai-guide{flex-direction:column;align-items:stretch}}
 
 .hero .cta{flex-wrap:wrap}
+
+.gallery-more{grid-column:1/-1;text-align:center;margin:6px 0 0}
