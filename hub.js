@@ -16,6 +16,7 @@
   if (lang !== "en") lang = "ko";
 
   var T = {
+    headerMenu: ["메뉴","Menu"], headerNavLabel: ["주 메뉴","Main navigation"],
     galleryNav: ["게임 갤러리","Gallery"],
     galleryAll: ["전체 보기 ({#}곳)", "View all ({#})"], galleryLess: ["접기", "Show less"],
     galleryOpen: ["스크린샷 보기","View screenshots"],
@@ -191,6 +192,7 @@
     document.title = t("title");
     document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i")); });
     $("langBtn").textContent = lang === "en" ? "한국어" : "EN";
+    $("headerNav").setAttribute("aria-label", t("headerNavLabel"));
     $("pName").placeholder = t("namePh");
     $("campusSearch").placeholder = t("searchPh");
     $("map").setAttribute("aria-label", t("mapTitle"));
@@ -609,6 +611,38 @@
       hot(el.getAttribute("data-id"), ev === "mouseover");
     });
   });
+
+  /* Keep each navigation label intact. On narrow screens the menu is an accessible disclosure. */
+  (function () {
+    var header = document.querySelector(".site-header"), nav = $("headerNav"), button = $("headerMenuBtn");
+    var compact = window.matchMedia("(max-width:760px)");
+    function setMenu(open, restoreFocus) {
+      nav.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      if (restoreFocus) button.focus();
+    }
+    button.addEventListener("click", function () { setMenu(button.getAttribute("aria-expanded") !== "true", false); });
+    nav.addEventListener("click", function (e) {
+      if (compact.matches && e.target.closest(".navlink")) setMenu(false, false);
+    });
+    document.addEventListener("click", function (e) {
+      if (compact.matches && button.getAttribute("aria-expanded") === "true" && !header.contains(e.target)) setMenu(false, false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && compact.matches && button.getAttribute("aria-expanded") === "true" && !document.querySelector("dialog[open]")) {
+        e.preventDefault(); setMenu(false, true);
+      }
+    });
+    var resizeMenu = function () {
+      if (!compact.matches) setMenu(false, false);
+      else if (nav.contains(document.activeElement)) setMenu(false, true);
+      else setMenu(false, false);
+    };
+    if (compact.addEventListener) compact.addEventListener("change", resizeMenu);
+    else if (compact.addListener) compact.addListener(resizeMenu);
+    header.setAttribute("data-menu-ready", "");
+  })();
+
   $("passBtn").onclick = openPass;
   $("randomBtn").onclick = function () { var p = Passport.get(), left = games.filter(function (g) { return !p.stamps[g.id]; }), pool = left.length ? left : games; if (pool.length) go(pool[Math.floor(Math.random() * pool.length)].id); };
   $("pName").addEventListener("input", function () { Passport.set({ name: this.value }); paintPass(); });

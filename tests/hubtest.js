@@ -7,6 +7,35 @@ const [url = "http://localhost:8000/", out = "/tmp/hub"] = process.argv.slice(2)
   for (const [n, vp] of [["desk", { width: 1400, height: 1000 }], ["phone", { width: 390, height: 844 }]]) {
     const p = await b.newPage({ viewport: vp }); p.on("pageerror", e => errs.push(n + ": " + e.message));
     await p.goto(url, { waitUntil: "networkidle" });
+    await p.waitForFunction(() => !!window.UnivHub);
+    for (const width of [1440, 1280, 1200, 1024, 768, 760, 480, 390, 320]) {
+      await p.setViewportSize({width,height:vp.height});
+      for (const language of ["ko","en"]) {
+        if (await p.evaluate(() => document.documentElement.lang) !== language) await p.locator("#langBtn").click();
+        const toggle=p.locator("#headerMenuBtn");
+        if (await toggle.isVisible()) {
+          if (await p.locator("#headerNav").isVisible()) await toggle.click();
+          await toggle.click();
+        }
+        const layout=await p.evaluate(() => {
+          const h=document.querySelector(".site-header"), links=Array.from(h.querySelectorAll("#headerNav .navlink"));
+          return { count:links.length, bad:links.filter(el=>{
+            const rect=el.getBoundingClientRect(), range=document.createRange();range.selectNodeContents(el);
+            const textRects=Array.from(range.getClientRects()).filter(r=>r.width>0);
+            const tops=new Set(textRects.map(r=>Math.round(r.top)));
+            return getComputedStyle(el).whiteSpace!=="nowrap" || tops.size>1 || rect.width===0 || rect.left < -1 || rect.right > innerWidth+1 || el.scrollWidth>el.clientWidth+2;
+          }).map(el=>el.textContent.trim()), overflow:h.scrollWidth>h.clientWidth+2 };
+        });
+        if (layout.count<8 || layout.bad.length || layout.overflow) errs.push(n+": header "+width+" "+language+" "+JSON.stringify(layout));
+        if (await toggle.isVisible()) {
+          await p.keyboard.press("Escape");
+          if (await toggle.getAttribute("aria-expanded")!=="false" || await p.locator("#headerNav").isVisible()) errs.push(n+": menu close "+width);
+        }
+      }
+    }
+    await p.setViewportSize(vp);
+    if (await p.evaluate(() => document.documentElement.lang)!=="ko") await p.locator("#langBtn").click();
+
     if (!(await p.locator("#updates").count()) || !(await p.locator("#contribution-log").count())) errs.push(n + ": activity sections missing");
     const feedOptions = await p.locator("#feedCampus option").count();
     if (feedOptions < 2) errs.push(n + ": feed filter missing");

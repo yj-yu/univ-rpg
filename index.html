@@ -12,15 +12,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=tut-3">
+<link rel="stylesheet" href="hub.css?v=header-fit-1">
 </head>
 <body>
-<header class="bar">
+<header class="bar site-header">
   <a class="brand" href="./">
     <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5.7 11.8 14.3 8.3 14.3-8.3M20 20.1v16.4M12.9 7.7l14.2 8.3v8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="27.1" cy="24.2" r="2.2" fill="currentColor"/></svg>
     <b data-i="title">에타버스</b><span class="brand-en" aria-hidden="true">ETAVERSE</span>
   </a>
-  <nav class="tools">
+  <nav class="tools" id="headerNav" aria-label="주 메뉴">
     <a class="navlink" href="#campuses" data-i="navCampus">캠퍼스</a>
     <a class="navlink gallery-nav" href="#gallery" data-i="galleryNav">게임 갤러리</a>
     <a class="navlink" href="gallery.html" data-pp="title">플레이어 사진</a>
@@ -29,9 +29,12 @@
     <a class="navlink" href="#collab" data-i="navCollab">협업 신청</a>
     <a class="navlink" href="tutorial.html" data-i="navTut">AI활용 기여 튜토리얼</a>
     <button class="navlink" type="button" data-open="add" data-i="navAdd">우리 학교 추가하기</button>
+  </nav>
+  <div class="header-actions">
     <button id="passBtn" class="pass-btn" type="button"><span class="pass-dot"></span><span id="passLabel" data-i="passport">캠퍼스 여권</span><b id="passCount">0</b></button>
     <button id="langBtn" class="ghost" type="button">EN</button>
-  </nav>
+    <button id="headerMenuBtn" class="ghost header-menu-toggle" type="button" aria-controls="headerNav" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="sr-only" data-i="headerMenu">메뉴</span></button>
+  </div>
 </header>
 
 <section class="hero">
@@ -228,7 +231,7 @@
 
 <script src="emblem.js"></script>
 <script src="passport.js"></script>
-<script src="hub.js?v=tut-3"></script>
+<script src="hub.js?v=header-fit-1"></script>
 <script src="player-photos.js?v=1"></script>
 </body>
 </html>
