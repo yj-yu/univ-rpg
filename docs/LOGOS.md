@@ -17,7 +17,7 @@
 | 전북대학교 | [원본](https://commons.wikimedia.org/wiki/File:Emblem_of_Jeonbuk_National_University.png) | CC0 1.0 (Commons file page) |
 | 광주과학기술원 | [원본](https://commons.wikimedia.org/wiki/File:Logo_of_GWANGJU_INSTITUTE_OF_SCIENCE_AND_TECHNOLOGY.svg) | PD-textlogo (Commons file page) |
 | 충남대학교 | [원본](https://commons.wikimedia.org/wiki/File:Chungnam_National_University_Symbol.jpg) | PD-textlogo (Commons file page) |
-| 충북대학교 | [원본](https://commons.wikimedia.org/wiki/File:Cbnu7.png) | PD-textlogo (Commons file page) |
+| 충북대학교 | [원본](https://ko.wikipedia.org/wiki/%ED%8C%8C%EC%9D%BC:%EC%B6%A9%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.png), 저장소 사본 `logos/cbnu.png` | 한국어 위키백과 파일 (2026-12-03 사용자 요청으로 Cbnu7.png에서 교체) |
 | KAIST | [원본](https://commons.wikimedia.org/wiki/File:KAIST_logo.svg) | PD-textlogo (Commons file page) |
 | 포항공과대학교 | [원본](https://commons.wikimedia.org/wiki/File:Postech_Logotype.svg) | PD-textlogo (Commons file page) |
 | 한국교원대학교 | [원본](https://commons.wikimedia.org/wiki/File:KNUE_logotype.svg) | PD-textlogo (Commons file page) |
