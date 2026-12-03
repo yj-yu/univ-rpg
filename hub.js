@@ -135,6 +135,7 @@
     foot1: ["에타버스는 AI와 커뮤니티가 함께 만드는 비공식 오픈소스 프로젝트입니다. 학교 로고는 식별 목적으로 표시하며 각 대학의 상표입니다.","ETAVERSE is an unofficial open-source project built by AI and the community. University logos are used for identification and remain their respective owners' marks."],
     foot2: ["캠퍼스 지도 © OpenStreetMap contributors (ODbL). 전국 지도 Natural Earth. 현황은 GitHub에서 한 시간마다 모읍니다.", "Campus maps © OpenStreetMap contributors (ODbL). Country map from Natural Earth. Status is collected from GitHub every hour."],
     pName: ["이름 (12자)", "Name (12 chars)"], pColor: ["색", "Color"], stamps: ["방문 도장", "Stamps"], done: ["닫기", "Close"],
+    stampVisited: ["방문함", "Visited"], stampUnvisited: ["미방문", "Not visited"], customColor: ["직접 색 선택", "Custom color"],
     play: ["플레이", "Play"], code: ["코드", "Code"], idea: ["제안하기","Suggest"], visited: ["방문함", "VISITED"],
     stCampus: ["캠퍼스", "campuses"], stCommits: ["커밋", "commits"], stStars: ["별", "stars"], stIssues: ["열린 이슈", "open issues"], stDeploy: ["배포 정상", "deploys green"], stMe: ["내 도장", "my stamps"],
     dOk: ["최근 배포 성공", "Last deploy succeeded"], dRun: ["배포 중", "Deploying"], dBad: ["최근 배포 실패", "Last deploy failed"], dUnk: ["배포 미확인", "Deploy unverified"],
@@ -547,22 +548,28 @@
   function redrawLive() { drawStats(); drawMap(); drawCards(); drawWeek(); paintPass(); }
 
   /* ---------- 여권 ---------- */
+  function registeredStampCount(p) { return games.reduce(function (n, g) { return n + (p.stamps[g.id] ? 1 : 0); }, 0); }
+  function setChoice(buttons, isSelected) {
+    buttons.forEach(function (b) { var selected = isSelected(b); b.classList.toggle("on", selected); b.setAttribute("aria-pressed", String(selected)); });
+  }
   function paintPass() {
     var p = Passport.get();
     document.documentElement.style.setProperty("--me", p.color);
-    $("passCount").textContent = Passport.count();
+    $("passCount").textContent = registeredStampCount(p);
     $("passLabel").textContent = p.name || t("passport");
   }
   function openDlg(d) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
   function openPass() {
     var p = Passport.get();
     $("pName").value = p.name;
-    $("pColors").innerHTML = Passport.colors.map(function (c) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (c === p.color ? "on" : "") + '" aria-label="' + c + '"></button>'; }).join("");
+    $("pColors").setAttribute("role", "group"); $("pColors").setAttribute("aria-label", t("pColor"));
+    $("pColors").innerHTML = Passport.colors.map(function (c) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (c === p.color ? "on" : "") + '" aria-pressed="' + (c === p.color) + '" aria-label="' + c + '"></button>'; }).join("");
     $("pStamps").innerHTML = games.slice().sort(byName).map(function (g, i) {
       var s = p.stamps[g.id];
-      return '<div class="stp ' + (s ? "got" : "no") + '" style="--r:' + ((i * 37) % 24 - 12) + 'deg" title="' + esc(g18(g).name) + '">' + emb(g, 96) + "</div>";
+      var label = g18(g).name + " / " + t(s ? "stampVisited" : "stampUnvisited");
+      return '<div class="stp ' + (s ? "got" : "no") + '" style="--r:' + ((i * 37) % 24 - 12) + 'deg" role="img" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + emb(g, 96) + "</div>";
     }).join("");
-    $("pCount").textContent = Passport.count() + " / " + games.length;
+    $("pCount").textContent = registeredStampCount(p) + " / " + games.length;
     var left = recommendationPool(games, p.stamps, false);
     if (!games.some(function (g) { return !p.stamps[g.id]; })) $("pNext").textContent = t("allDone");
     else if (!left.length) $("pNext").textContent = t("nextPending");
@@ -581,10 +588,12 @@
     $("aPreview").innerHTML = card(g, { preview: true });
   }
   function openAdd() {
-    $("aColors").innerHTML = ADD_COLORS.map(function (c) { return '<button type="button" data-ac="' + c + '" style="background:' + c + '" class="' + (c === add.color ? "on" : "") + '" aria-label="' + c + '"></button>'; }).join("") +
-      '<input type="color" id="aColorPick" value="' + add.color + '" aria-label="custom color">';
+    $("aColors").setAttribute("role", "group"); $("aColors").setAttribute("aria-label", t("aColor"));
+    $("aMotifs").setAttribute("role", "group"); $("aMotifs").setAttribute("aria-label", t("aMotif"));
+    $("aColors").innerHTML = ADD_COLORS.map(function (c) { return '<button type="button" data-ac="' + c + '" style="background:' + c + '" class="' + (c === add.color ? "on" : "") + '" aria-pressed="' + (c === add.color) + '" aria-label="' + c + '"></button>'; }).join("") +
+      '<input type="color" id="aColorPick" value="' + add.color + '" aria-label="' + esc(t("customColor")) + '">';
     var keys = Object.keys(Emblem.motifs);
-    $("aMotifs").innerHTML = keys.map(function (k) { var m = Emblem.motifs[k]; return '<button type="button" data-am="' + k + '" title="' + esc(lang === "en" ? m.en : m.ko) + '" class="' + (k === add.motif ? "on" : "") + '" style="--pc:' + add.color + '">' + Emblem.glyph(k, add.color) + "</button>"; }).join("");
+    $("aMotifs").innerHTML = keys.map(function (k) { var m = Emblem.motifs[k]; return '<button type="button" data-am="' + k + '" title="' + esc(lang === "en" ? m.en : m.ko) + '" aria-label="' + esc(lang === "en" ? m.en : m.ko) + '" aria-pressed="' + (k === add.motif) + '" class="' + (k === add.motif ? "on" : "") + '" style="--pc:' + add.color + '">' + Emblem.glyph(k, add.color) + "</button>"; }).join("");
     $("aColorPick").oninput = function () { setAddColor(this.value); };
     var self = document.querySelector('input[name="aHow"][value="self"]').checked;
     $("tplHint").hidden = !(self && template);
@@ -595,7 +604,8 @@
   }
   function setAddColor(c) {
     add.color = c;
-    document.querySelectorAll("#aColors button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ac") === c); });
+    setChoice(document.querySelectorAll("#aColors button"), function (b) { return b.getAttribute("data-ac") === c; });
+    if ($("aColorPick").value !== c) $("aColorPick").value = c;
     document.querySelectorAll("#aMotifs button").forEach(function (b) { b.style.setProperty("--pc", c); });
     addPreview();
   }
@@ -639,10 +649,10 @@
     var chip = e.target.closest("#campusFilters [data-f]");
     if (chip) { setCampusFilter(chip.getAttribute("data-f")); drawMap(); drawCards(); return; }
     var sw = e.target.closest("#pColors button");
-    if (sw) { Passport.set({ color: sw.getAttribute("data-c") }); document.querySelectorAll("#pColors button").forEach(function (b) { b.classList.toggle("on", b === sw); }); return; }
+    if (sw) { Passport.set({ color: sw.getAttribute("data-c") }); setChoice(document.querySelectorAll("#pColors button"), function (b) { return b === sw; }); return; }
     var ac = e.target.closest("#aColors button"); if (ac) { setAddColor(ac.getAttribute("data-ac")); return; }
     var am = e.target.closest("#aMotifs button");
-    if (am) { add.motif = am.getAttribute("data-am"); document.querySelectorAll("#aMotifs button").forEach(function (b) { b.classList.toggle("on", b === am); }); addPreview(); }
+    if (am) { add.motif = am.getAttribute("data-am"); setChoice(document.querySelectorAll("#aMotifs button"), function (b) { return b === am; }); addPreview(); }
   });
   /* 대화상자 바깥을 누르면 닫기 */
   ["passDlg", "addDlg", "galleryDlg"].forEach(function (id) { $(id).addEventListener("click", function (e) { if (e.target === this) this.close(); }); });
