@@ -678,9 +678,20 @@
       button.setAttribute("aria-expanded", String(open));
       if (restoreFocus) button.focus();
     }
-    button.addEventListener("click", function () { setMenu(button.getAttribute("aria-expanded") !== "true", false); });
+    button.addEventListener("click", function () {
+      var open = button.getAttribute("aria-expanded") !== "true";
+      setMenu(open, false);
+      // The nav precedes the toggle in DOM order. Enter the menu rather than tabbing past it.
+      if (open && compact.matches) {
+        var first = nav.querySelector(".navlink");
+        if (first) first.focus({ preventScroll: true });
+      }
+    });
     nav.addEventListener("click", function (e) {
-      if (compact.matches && e.target.closest(".navlink")) setMenu(false, false);
+      if (compact.matches && e.target.closest(".navlink")) {
+        // The dialog should restore focus to the visible toggle, not a hidden nav item.
+        setMenu(false, !!e.target.closest("[data-open=add]"));
+      }
     });
     document.addEventListener("click", function (e) {
       if (compact.matches && button.getAttribute("aria-expanded") === "true" && !header.contains(e.target)) setMenu(false, false);
