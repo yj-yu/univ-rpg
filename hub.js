@@ -356,7 +356,23 @@
   $("galleryPrev").onclick=function(){showShot(galleryIndex-1);};$("galleryNext").onclick=function(){showShot(galleryIndex+1);};
   $("galleryThumbs").onclick=function(e){var b=e.target.closest("[data-shot]");if(!b)return;showShot(Number(b.dataset.shot));};
   $("galleryDlg").addEventListener("keydown",function(e){if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&galleryGame&&captures(galleryGame).length>1){e.preventDefault();showShot(galleryIndex+(e.key==="ArrowLeft"?-1:1));}});
-  $("galleryDlg").addEventListener("close",function(){var id=galleryGame&&galleryGame.id;galleryGame=null;if(galleryFocus&&galleryFocus.isConnected)galleryFocus.focus();else if(id){var el=Array.from(document.querySelectorAll("[data-gallery]")).find(function(x){return x.dataset.gallery===id;});if(el)el.focus();}});
+  function restoreGalleryFocus(id, trigger) {
+    if (trigger && trigger.isConnected) { trigger.focus(); return; }
+    if (!id || !trigger) return;
+    // 실시간 현황 갱신으로 카드가 교체되어도 원래 열었던 영역으로 돌아간다.
+    var fromCard = trigger.classList.contains("card-gallery");
+    var root = $(fromCard ? "grid" : "galleryGrid");
+    var replacement = Array.from(root.querySelectorAll("[data-gallery]")).find(function (el) {
+      return el.dataset.gallery === id;
+    });
+    var target = replacement || $(fromCard ? "campusSearch" : "galleryMore") || root.querySelector(".gallery-cover");
+    if (target) target.focus();
+  }
+  $("galleryDlg").addEventListener("close",function(){
+    var id=galleryGame&&galleryGame.id, trigger=galleryFocus;
+    galleryGame=null;galleryFocus=null;
+    restoreGalleryFocus(id,trigger);
+  });
 
   function card(g, opt) {
     opt = opt || {};
