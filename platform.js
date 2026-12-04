@@ -446,7 +446,16 @@
   function categoryName(id){return local(catalog?.categories.find(c=>c.id===id)?.title)||id;}
   function categories(){if(!catalog)return;const controls=[{id:"all",title:{ko:t("all"),en:t("all")},count:catalog.entries.length},...catalog.categories.filter(c=>primaryCategories.includes(c.id))];$("worldCategories").innerHTML=controls.map(c=>'<button class="world-category" type="button" data-category="'+c.id+'" aria-pressed="'+(category===c.id)+'" aria-controls="worldGrid"><span>'+esc(local(c.title))+'</span><b>'+c.count+'</b></button>').join("");$("worldExtraCategory").innerHTML='<option value="">'+esc(t("moreCategories"))+'</option>'+catalog.categories.filter(c=>!primaryCategories.includes(c.id)).map(c=>'<option value="'+c.id+'">'+esc(local(c.title))+' ('+c.count+')</option>').join("");$("worldExtraCategory").value=primaryCategories.includes(category)||category==="all"?"":category;$("worldExtraCategory").classList.toggle("is-active",!!$("worldExtraCategory").value);}
   function metric(entry,key){const row=statusDocument?.repos?.[entry.repo];if(key==="issues")return Number.isFinite(row?.issues)?row.issues:-1;if(key==="recent"){const date=Date.parse(row?.pushed||entry.deployment.checkedAt||"");return Number.isFinite(date)?date:0;}return entry.stage==="prototype"?1:0;}
-  function matches(entry){if(category!=="all"&&entry.category!==category)return false;if(savedOnly&&!saved.has(entry.id))return false;if(!query.trim())return true;const words=query.trim().toLocaleLowerCase().normalize("NFKC").split(/\s+/);const hay=[...Object.values(entry.title),...Object.values(entry.short||{}),...Object.values(entry.summary),...Object.values(entry.location||{}),entry.id,entry.repo,categoryName(entry.category),...entry.gameModes.map(t)].join(" ").toLocaleLowerCase().normalize("NFKC");return words.every(word=>hay.includes(word));}
+  function matches(entry){
+    if(category!=="all"&&entry.category!==category)return false;
+    if(savedOnly&&!saved.has(entry.id))return false;
+    if(!query.trim())return true;
+    const words=query.trim().toLowerCase().normalize("NFKC").split(/\s+/);
+    const categoryTerms=catalog.categories.find(c=>c.id===entry.category)?.title||{};
+    const modeTerms=entry.gameModes.flatMap(mode=>[mode,...(text[mode]||[])]);
+    const hay=[...Object.values(entry.title),...Object.values(entry.short||{}),...Object.values(entry.summary),...Object.values(entry.location||{}),entry.id,entry.repo,entry.category,...Object.values(categoryTerms),...modeTerms].join(" ").toLowerCase().normalize("NFKC");
+    return words.every(word=>hay.includes(word));
+  }
   function entries(){return catalog.entries.filter(matches).slice().sort((a,b)=>{const cmp=sort==="name"?0:metric(b,sort)-metric(a,sort);return cmp||local(a.title).localeCompare(local(b.title),language());});}
   function illustration(){return '<svg viewBox="0 0 170 115" fill="none" aria-hidden="true"><path d="m25 34 38-13 44 14 38-13v60l-38 13-44-14-38 13V34Z" stroke="#7d9c89" stroke-width="2"/><path d="M63 22v60m44-47v60" stroke="#9cb09c" stroke-width="1.5"/><path d="M99 49c0 11-14 27-14 27S71 60 71 49a14 14 0 1 1 28 0Z" fill="#315e50"/><circle cx="85" cy="49" r="4" fill="#e5ebdd"/></svg>';}
   const bookmarkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
