@@ -33,3 +33,11 @@ English: Haneul Park is the next evidence-gathering candidate, with a small dayt
 - 네트워크 DNS 제한으로 ZIP, XLSX, DEM 및 사진 원본을 내려받지 못했다. 다음 단계는 공원 지물 추출, OSM 공개 보행로 대조, 고도 샘플링, 권리 확인 사진 목록과 원본 에셋 검증이다. 기존 20장 기준 및 독립 배포 조건은 유지한다. 착수 및 허브 등록은 계속 보류한다.
 
 English: Seoul's official point and two downloadable municipal datasets are identified, not acquired or inspected. The point is not a surveyed entrance or playable route. WORLD staging succeeded for the current reviewed SHA, not for a new park. Do not infer terrain or path geometry from the point; download, transform and cross-check source geometry and rights before implementation.
+
+## 2026-12-05 탐방로 및 자료 시점 대조 / Route and source-date checks
+- [서울시 테마산책길 하늘공원 하늘길](https://gil.seoul.go.kr/trail/view.do?key=2405200009&sc_trailSeCd=SE003&sc_trailSn=22)은 공개 보행 코스 2.8km, 예상 50분, 초급으로 안내한다. 스마트서울맵 경로를 제공하지만 이번에 좌표열을 추출하지 못했다. 이는 전체 안내 코스의 수치이며 첫 게임 구역의 길이, 경사 또는 보행시간으로 사용하지 않는다.
+- [서울시 2026-05-19 보도자료](https://www.seoul.go.kr/news/news_report.do?nttNo=458275)는 하늘공원 남측 Z형 계단 신설과 산책로 및 정원 개선을 알리고, [2026-06-01 현장 기사](https://mediahub.seoul.go.kr/archives/2018268)는 새 계단과 전망 공간을 소개한다. 2018년 공간정보 및 과거 사진만으로 현재 길을 확정하지 않는다. 기사 사진의 재사용 권한은 확인하지 않았으며 원본을 복사하지 않는다. 첫 범위는 자료가 일치하는 상단 공개 보행로 일부로 유지하고 신규 계단 구현은 보류한다.
+- [국토지리정보원 수치지도 V2.0](https://www.data.go.kr/data/15059719/fileData.do)은 무료, 공공누리 1유형, NGI 형식 및 로그인 후 다운로드 절차를 안내한다. 실제 대상 도엽, 등고선의 시점과 정밀도는 확인하지 못했다. DEM을 확보한 것으로 간주하지 않는다.
+- 기존 허브 목록(캠퍼스 34개, 용암동 1개, ARMY/WILD 2개), RPG 이름 검색 41개 및 기존 담당 범위 재확인. 자료 다운로드는 환경의 DNS 제한으로 여전히 불가하다. 후보 착수 및 공개 등록은 보류한다.
+
+English: The official 2.8 km walking route is a reference, not the proposed game boundary. May and June 2026 municipal reports describe new stairs and landscaping, so older spatial data and photos need date-aware cross-checking. The national digital map is a further source candidate, not an acquired DEM. No geometry, images or new game repository were created.
