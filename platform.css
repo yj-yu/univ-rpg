@@ -100,3 +100,11 @@ html[lang=en] .hero h1 { font-size: clamp(38px, 4.25vw, 58px); line-height: 1.18
 .world-card-actions > a:last-child:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
 .world-card-source summary { min-height: 44px; box-sizing: border-box; padding-block: 10px; }
 .platform-worlds .world-card-source summary:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+
+/* Keep the city shortcut available on touch screens, without another hero image. */
+.hero-place-invite { min-height: 44px; padding: 12px 2px; }
+.hero-place-invite > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.hero-place-invite > span:last-child { flex: none; }
+@media (max-width: 760px) {
+  .hero-place-invite { display: flex; margin-top: 4px; }
+}
