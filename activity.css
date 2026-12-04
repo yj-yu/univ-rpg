@@ -145,3 +145,10 @@
 .repo-deployment { font-size:12px; margin:5px 0; }
 .development-disclosure { font-size:11px; line-height:1.6; margin:8px 0 0; padding-top:8px; }
 @media(max-width:760px) { .development-section { margin-block:30px; } .development-heading { flex-direction:row; align-items:center; } .development-heading h2 { font-size:19px; } .development-layout { grid-template-columns:minmax(0,1fr); gap:10px; } .development-section .opensource-overview { gap:5px 12px; } .development-section .opensource-overview .stats { flex-basis:100%; column-gap:14px; } .development-aside { margin:0; } .development-bottom { gap:6px; } }
+
+/* Keep the compact desktop log, but restore comfortable touch targets. */
+@media (pointer: coarse) {
+  .development-section :is(.development-guide,.development-toolbar select,.commit-repo,.development-bottom .activity-more,.repo-links a,.repo-deployment a) { min-height:44px; }
+  .development-section .activity-commit .activity-source { display:flex; align-items:center; min-height:44px; }
+  .development-section .repo-deployment a { display:inline-flex; align-items:center; }
+}
