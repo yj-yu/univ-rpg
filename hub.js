@@ -242,7 +242,7 @@
 
   function applyText() {
     document.documentElement.lang = lang;
-    document.title = t("title");
+    document.title = t("title") + (lang === "en" ? " | Virtual worlds from real places" : " | 실제 장소를 함께 만드는 가상 세계");
     document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i")); });
     $("langBtn").textContent = lang === "en" ? "한국어" : "EN";
     $("headerNav").setAttribute("aria-label", t("headerNavLabel"));

@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142d35">
+<meta name="theme-color" content="#f8f8f4">
 <title>실제 장소의 가상 세계 등록 | 에타버스</title>
 <meta name="description" content="실제 위치를 재현한 가상 공간의 지도 근거, 독립 저장소와 실행 주소를 제안하세요. 확인 후 에타버스에서 함께 방문할 수 있게 연결합니다.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="register.css?v=real-worlds-4"><script src="register.js?v=real-worlds-4" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="register.css?v=refine-1"><link rel="stylesheet" href="design.css?v=refine-1"><script src="register.js?v=refine-1" defer></script>
 </head>
-<body>
+<body class="ev-page">
 <a class="skip" href="#registration-form" data-ko="등록 양식으로 이동" data-en="Skip to registration form">등록 양식으로 이동</a>
-<header><a class="brand" href="./" data-local-link>ETAVERSE</a><span class="header-label" data-ko="열린 세계의 제작자들" data-en="Creators of open worlds">열린 세계의 제작자들</span><nav aria-label="등록 메뉴" id="registration-nav"><a href="developers.html" data-local-link data-ko="개발자 시작하기" data-en="Developer guide">개발자 시작하기</a><a href="./" data-local-link data-ko="모든 세계" data-en="All worlds">모든 세계</a><button id="registration-lang" type="button">EN</button></nav></header>
+<header><a class="brand" href="./" data-local-link>ETAVERSE</a><span class="header-label" data-ko="세계 연결" data-en="Connect a place">세계 연결</span><nav aria-label="등록 메뉴" id="registration-nav"><a href="developers.html" data-local-link data-ko="만들기 안내" data-en="Creator guide">만들기 안내</a><a href="./" data-local-link data-ko="모든 세계" data-en="All worlds">모든 세계</a><button id="registration-lang" type="button">EN</button></nav></header>
 <main class="registration-shell">
   <section class="intro"><p class="eyebrow">BRING YOUR WORLD</p><h1 data-ko="내 가상 세계를 연결해요" data-en="Connect a virtual version of a real place">내 가상 세계를 연결해요</h1><p data-ko="마을과 거리, 도시와 캠퍼스. 실제 위치를 재현한 가상 공간 프로젝트의 지도 근거와 독립 저장소, 배포 주소를 알려 주세요." data-en="Neighborhoods, streets, cities and campuses: share the map references, independent source repository and deployment of your real-place virtual-world project.">마을과 거리, 도시와 캠퍼스. 실제 위치를 재현한 가상 공간 프로젝트의 지도 근거와 독립 저장소, 배포 주소를 알려 주세요.</p></section>
   <div class="registration-layout">
@@ -32,7 +32,7 @@
         <div id="reg-source" class="source-result" hidden><strong id="reg-source-name"></strong><dl id="reg-source-details"></dl><p data-ko="이 확인은 저장소 정보 조회예요. 코드 실행, 안전성 검사나 실제 플레이 검증을 뜻하지 않아요." data-en="This is a repository metadata lookup. It does not run the code or verify safety or playability.">이 확인은 저장소 정보 조회예요. 코드 실행, 안전성 검사나 실제 플레이 검증을 뜻하지 않아요.</p></div>
         <label for="reg-parent" data-ko="원본 또는 기반 저장소 (선택)" data-en="Original or upstream repository (optional)">원본 또는 기반 저장소 (선택)</label><input id="reg-parent" type="url" inputmode="url" spellcheck="false" placeholder="https://github.com/original/project"><p class="help" data-ko="포크한 저장소는 확인된 원본을 자동으로 기록해요. 따로 참고한 기반 코드가 있다면 여기에 남겨 주세요." data-en="Detected forks keep their original repository automatically. Add another codebase you used here, if relevant.">포크한 저장소는 확인된 원본을 자동으로 기록해요. 따로 참고한 기반 코드가 있다면 여기에 남겨 주세요.</p>
         <label for="reg-attribution" data-ko="원저작자와 이용 조건 메모 (선택)" data-en="Authors and permissions note (optional)">원저작자와 이용 조건 메모 (선택)</label><textarea id="reg-attribution" maxlength="400" rows="3" placeholder="원저작자, 별도 허락, 에셋과 음악의 출처를 알려 주세요."></textarea>
-        <p class="help important" data-ko="공개 저장소라고 자유롭게 복제할 수 있는 것은 아니에요. 코드와 이미지, 음악의 이용 조건을 각각 검토하고 원저작자와 라이선스를 유지해요." data-en="Public access alone does not grant permission to copy. Code, images and music are reviewed separately, with original authors and licenses preserved.">공개 저장소라고 자유롭게 복제할 수 있는 것은 아니에요. 코드와 이미지, 음악의 이용 조건을 각각 검토하고 원저작자와 라이선스를 유지해요.</p>
+        <details class="field-note"><summary data-ko="공개 소스의 이용 조건" data-en="Using public source code">공개 소스의 이용 조건</summary><p class="help" data-ko="공개 저장소라고 자유롭게 복제할 수 있는 것은 아니에요. 코드와 이미지, 음악의 이용 조건을 각각 검토하고 원저작자와 라이선스를 유지해요." data-en="Public access alone does not grant permission to copy. Code, images and music are reviewed separately, with original authors and licenses preserved.">공개 저장소라고 자유롭게 복제할 수 있는 것은 아니에요. 코드와 이미지, 음악의 이용 조건을 각각 검토하고 원저작자와 라이선스를 유지해요.</p></details>
       </fieldset>
       <fieldset><legend data-ko="어떻게 연결할까요?" data-en="How should we connect it?">어떻게 연결할까요?</legend>
         <label class="route-card"><input type="radio" name="reg-route" value="external" checked><span><b data-ko="내 게임 주소 연결" data-en="Link my existing game">내 게임 주소 연결</b><small data-ko="원래 저장소와 배포를 유지하고, 검토 후 세계 목록에 연결해요." data-en="Keep your repository and deployment. After review, the directory links to your game.">원래 저장소와 배포를 유지하고, 검토 후 세계 목록에 연결해요.</small></span></label>

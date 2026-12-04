@@ -32,7 +32,7 @@
 - 신규 화면은 실제 장소 종류, 위치, 선택적 공개 지도 URL, 건물과 길, 이야기, 사진을 받는다. 새 장소 재현 요청에는 위치와 사진 20장 이상을 요구한다. 기존 실제 장소에 이야기와 활동을 더하는 요청은 위치와 목표를 받고 사진은 선택이다.
 - `etaverse.studio.v1` 초안 규격을 유지하면서 `location`과 `mapUrl`을 더했다. 구초안의 글과 사진을 지우지 않으며 내용이 있는 초안은 `mode`와 `kind` 링크로 덮어쓰지 않는다. 현재 분류에 없는 과거 종류는 초안 내부에만 보존하고 실제 위치와 종류를 선택하기 전 새 공개 요청을 막는다.
 - 지도 링크는 공개 HTTPS 주소만 받으며 자격 증명, 비공개 토큰, 로컬 주소와 임의 포트가 있는 링크를 거부한다. 입력 URL을 자동으로 요청하지 않는다. 빈 지도 URL은 허용한다. 사진과 연락처 없는 선택적 이름, 장면 모음 PNG, 초안 JSON과 검토용 제안문을 준비한다.
-- 사진은 기기 안에서 처리한다. 원본 첨부와 최종 GitHub 제출은 사용자가 한다. 초안 복원과 가져오기에서 공개 동의를 승계하지 않는다. 한국어 조합 중 Enter는 기본 제출을 막는다. 자산 캐시 버전은 `real-worlds-3`이다.
+- 사진은 기기 안에서 처리한다. 원본 첨부와 최종 GitHub 제출은 사용자가 한다. 초안 복원과 가져오기에서 공개 동의를 승계하지 않는다. 한국어 조합 중 Enter는 기본 제출을 막는다. 이번 화면 개선의 자산 캐시 버전은 `refine-1`이다.
 - `studio-core.js`의 범위 검사와 구초안 보존, 실제 장소 요청, 지도 URL과 사진 수 기준은 `tests/studio.test.cjs`에서 검증한다. 제안을 준비했다고 가상 공간이 완성된 것은 아니다.
 
 ### 장소별 개발과 등록
@@ -140,3 +140,18 @@ The developer guide explains place repositories, reuse terms, implementation, in
 Exploration links share `category`, `q`, `sort` and `saved=1`; valid sorts are `issues`, `name`, `recent`. The `etaverse.saved-worlds.v1` list remains local and separate from game progress. Do not claim universal shared saves or live session transfer. Track proposals, PRs, accepted commits and visible changes, with verified optional credit and no rankings.
 
 Run `node tools/check.mjs` and build with `node tools/build-static.mjs`. Studio, registration and catalog boundary checks remain in their dedicated tests. Browser verification and deployment evidence must be recorded separately from syntax, format and unit checks. Follow the permitted environment and authorized repository route, preserving parallel work.
+
+## 공통 화면 스타일
+
+`design.css`는 메인, 제작실, 개발 안내와 등록 화면의 공통 색, 한글 줄바꿈과 키보드 포커스를 정의한다. 각 페이지는 `ev-page` 클래스를 사용한다. 기존 다크 테마를 지원하는 메인과 제작실만 `ev-adaptive`를 함께 사용한다. 페이지별 레이아웃과 동작은 기존 파일에 유지하며 실제 게임 화면을 장식 이미지보다 우선한다.
+
+The home, studio, developer guide and registration pages share `design.css` through `ev-page`. Only the home and studio opt into their existing adaptive dark theme with `ev-adaptive`. Keep layouts and behavior in the page files, and use actual game captures as the visual reference. The current visual asset version is `refine-1`.
+
+### refine-1 확인 기록 (2026-12-04)
+
+- 자동 검사: `node tools/check.mjs`의 제작실, 인증서, 등록, 기여 활동과 카탈로그 검사를 통과했다. 13개 스크립트와 9개 페이지의 문법, JSON과 로컬 참조도 확인했다.
+- 정적 빌드: `_site`와 `dist`를 새로 만들었다. 화면 검토용 임시 HTML은 소스와 배포 결과물에 포함하지 않는다.
+- 브라우저: 메인, 제작실, 개발 안내와 등록 화면의 데스크톱 배치를 확인했다. 390px 메인 및 제작실, 320px 개발 안내 및 등록 화면에서 가로 넘침이 없었다. 한국어와 영어 전환, 영문 모바일 제목의 줄바꿈을 확인했다.
+- 실제 이동: 제작실의 ‘함께 만드는 방법 보기’ 링크를 클릭해 개발 안내로 이동했고, 이어서 ‘이미 만든 가상 공간 연결’로 등록 화면에 도착했다. 긴 제작실 사이드바의 고정 위치는 해제했다.
+
+Local checks and browser observations above are separate from deployment evidence. Verify the Pages workflow and the public page for the published commit before reporting a release as live.

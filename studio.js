@@ -28,16 +28,16 @@
     "Build a real place"
   ],
   "questTab": [
-    "이 장소에 이야기 보태기",
-    "Add a story to this place"
+    "이야기 보태기",
+    "Add a local story"
   ],
   "editorTab": [
     "게임 에디터로 고치기",
     "Suggest changes in the editor"
   ],
   "locationStep": [
-    "실제 세계의 어디인가요?",
-    "Where is this in the real world?"
+    "장소의 위치",
+    "The location"
   ],
   "locationHeading": [
     "위치부터 함께 확인해요.",
@@ -60,11 +60,11 @@
     "Choose a real-place category"
   ],
   "placeStep": [
-    "어디까지 재현할까요?",
-    "What area should we recreate?"
+    "만들고 싶은 범위",
+    "The area to build"
   ],
   "placeHeading": [
-    "건물과 길에 이름을 붙여 주세요.",
+    "담고 싶은 건물과 길을 알려 주세요.",
     "Tell us the buildings and streets."
   ],
   "worldName": [
@@ -84,8 +84,8 @@
     "What would you like to do there?"
   ],
   "questStep": [
-    "실제 장소 위에 더할 이야기",
-    "A story for the real place"
+    "이곳에서 만날 이야기",
+    "A story from this place"
   ],
   "questHeading": [
     "이곳에서 어떤 일이 있었나요?",
@@ -108,20 +108,20 @@
     "An experience to take away"
   ],
   "memoryStep": [
-    "이 장소를 아는 사람의 이야기",
-    "From someone who knows this place"
+    "그곳을 아는 사람의 시선",
+    "A local perspective"
   ],
   "memory": [
-    "장소의 특징, 기억과 이야기",
-    "Place details, memories and stories"
+    "장소의 특징과 기억",
+    "Place details and memories"
   ],
   "wish": [
-    "구현할 때 부탁하고 싶은 것 (선택)",
-    "Implementation requests (optional)"
+    "만들 때 부탁할 점 (선택)",
+    "Requests for the builders (optional)"
   ],
   "photoStep": [
-    "실제 모습을 확인할 자료",
-    "References for the real place"
+    "장소의 모습",
+    "The place in photographs"
   ],
   "photoHeading": [
     "사진 20장부터 시작해요.",
@@ -192,20 +192,20 @@
     "Clear draft"
   ],
   "helpTitle": [
-    "작게, 정확한 범위부터 시작해요.",
-    "Start with a small, accurate area."
+    "한 거리, 한 구역부터 시작해요.",
+    "Start with a street or a small area."
   ],
   "helpBody": [
     "마을의 한 거리나 캠퍼스의 한 구역처럼 확인할 수 있는 범위를 정해 주세요. 같은 실제 장소의 지형과 건물, 이야기 기여를 한 저장소에 모읍니다.",
     "Choose a verifiable area, such as a neighborhood street or one part of a campus. Contributions to the terrain, buildings and stories of that real place belong in its repository."
   ],
   "tutorial": [
-    "장소 저장소에서 함께 만들기",
-    "Build together in a place repository"
+    "함께 만드는 방법 보기",
+    "See how to build together"
   ],
   "track": [
-    "제출한 제안의 진행 보기",
-    "Track submitted proposals"
+    "내 제안의 진행 보기",
+    "Track your proposal"
   ],
   "reviewTitle": [
     "위치와 자료를 확인하고 제안해요.",
@@ -450,6 +450,18 @@
   "phCredit": [
     "닉네임",
     "Nickname"
+  ],
+  "memoryHeading": [
+    "기억과 이야기를 들려주세요.",
+    "Share what makes this place yours."
+  ],
+  "proposalStep": [
+    "제안 준비",
+    "Your proposal"
+  ],
+  "reviewStep": [
+    "마지막으로 확인해 주세요",
+    "Ready for your review"
   ]
 };
   let lang="ko",draft=C.normalizeDraft({}),photos=[],reading=false,prepared="",storageOK=true,formMessage="",photoMessage="";

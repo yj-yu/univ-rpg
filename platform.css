@@ -39,3 +39,51 @@ body{font-size:16px} [hidden]{display:none!important}
 /* The feature image is a capture from the real-campus virtual-world project. */
 .hero-campus{aspect-ratio:1.5}.hero-place-invite{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 4px 2px;text-decoration:none;font-size:14px;color:#e2e9d7}.hero-place-invite:hover{text-decoration:underline}.hero h1{font-size:clamp(34px,3.2vw,48px)}
 @media(max-width:760px){.hero-worlds .hero-campus{display:block;aspect-ratio:2.35}.hero-place-invite{display:none}.hero h1{font-size:clamp(31px,7.5vw,45px)}.hero{gap:22px}.hero .lead{margin-top:18px;font-size:15px;line-height:1.8}.hero .credit-note{font-size:13px}.hero-world-caption b{font-size:16px}.hero-world-caption small{font-size:11px}}
+
+/* A quieter image-led home, with one consistent editorial rhythm. */
+.hero {
+  border: 1px solid #244c40;
+  border-radius: 28px;
+  background: linear-gradient(115deg, #1d463c, #102f29 78%);
+  box-shadow: 0 14px 34px -28px #183b3370;
+}
+.hero::before { display: none; }
+.hero :is(a, button):focus-visible { outline-color: #e5efda; }
+.hero h1 { font-family: "Noto Sans KR", system-ui, sans-serif; font-weight: 700; }
+html[lang=en] .hero h1 { font-size: clamp(38px, 4.25vw, 58px); line-height: 1.18; letter-spacing: -.045em; }
+.hero .lead { max-width: 39ch; color: #d6e2d4; }
+.hero .credit-note { color: #adbfad; }
+.hero-worlds { padding: 0; border: 0; background: none; box-shadow: none; }
+.world-window-head { display: none; }
+.hero-campus { aspect-ratio: 1.6; border-radius: 17px; }
+.hero-campus::after { background: linear-gradient(transparent 50%, #102920dc); }
+.hero-world-caption { inset: auto 22px 20px; }
+.hero-world-caption b { font-size: 21px; line-height: 1.45; }
+.hero-place-invite { padding: 20px 2px 0; font-size: 14px; color: #d6e2d1; }
+.world-card { border-radius: 18px; box-shadow: 0 2px 5px #183b3306; }
+.world-card-description { line-height: 1.85; }
+.world-card-modes:empty { display: none; }
+.world-card-actions { padding-top: 5px; }
+.world-card-source { margin-top: 17px; padding-top: 13px; }
+.platform-create { background: var(--card); box-shadow: none; border: 1px solid var(--line); border-radius: 24px; }
+.platform-create-copy > p { max-width: 40ch; }
+.platform-create .platform-paths > a { padding-right: 35px; }
+.platform-paths > a::after { right: 4px; }
+.platform-paths > a:hover { box-shadow: none; }
+.campus-collection, .community-collection { box-shadow: none; }
+.foot { border-top: 1px solid var(--line); padding-top: 26px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .world-card { transition: border-color .18s, box-shadow .18s, transform .18s; }
+  .world-card:hover { border-color: #aec7b4; box-shadow: 0 14px 30px -23px #173d3260; transform: translateY(-2px); }
+}
+@media (max-width: 760px) {
+  .hero { padding: 27px 22px; border-radius: 23px; }
+  html[lang=en] .hero h1 { font-size: clamp(30px, 8.5vw, 38px); line-height: 1.23; }
+  .hero .lead { max-width: none; }
+  .hero-worlds .hero-campus { aspect-ratio: 2.15; border-radius: 12px; }
+  .hero-world-caption { inset: auto 13px 12px; }
+  .hero-world-caption b { font-size: 16px; }
+  .hero-worlds .world-window-head { display: none; }
+  .platform-create { border-radius: 20px; }
+  .platform-create-copy > p { max-width: none; }
+}

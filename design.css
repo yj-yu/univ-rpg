@@ -1,0 +1,60 @@
+/* Shared visual foundation. Page layouts and interaction contracts stay local. */
+:root {
+  --ev-paper: #f8f8f4;
+  --ev-panel: #fffefa;
+  --ev-ink: #183b33;
+  --ev-muted: #60756b;
+  --ev-line: #dce4da;
+  --ev-accent: #17614f;
+  --ev-radius: 18px;
+}
+
+.ev-page {
+  --paper: var(--ev-paper);
+  --paper2: #edf2ea;
+  --card: var(--ev-panel);
+  --ink: var(--ev-ink);
+  --ink2: #4f685e;
+  --ink3: #6d8077;
+  --line: var(--ev-line);
+  --stamp: var(--ev-accent);
+  --muted: var(--ev-muted);
+  --accent: var(--ev-accent);
+  background: var(--ev-paper);
+  color: var(--ev-ink);
+  font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.ev-page::before { display: none; }
+.ev-page :where(h1, h2, h3, p, li, label, summary) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ev-page :where(h1, h2, h3) { text-wrap: balance; }
+.ev-page :where(input, textarea, select, button) { font-family: inherit; }
+.ev-page :where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--ev-accent);
+  outline-offset: 4px;
+}
+.ev-page ::selection { background: #cce5d2; color: #153d30; }
+
+@media (prefers-color-scheme: dark) {
+  .ev-page.ev-adaptive {
+    --ev-paper: #14231f;
+    --ev-panel: #1b2d27;
+    --ev-ink: #e9efe5;
+    --ev-muted: #adc0b3;
+    --ev-line: #344a3e;
+    --ev-accent: #b3d8be;
+    --paper2: #21392c;
+    --ink2: #becbbf;
+    --ink3: #9daf9f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-page { scroll-behavior: auto; }
+  .ev-page :where(a, button) { transition: none; }
+}
