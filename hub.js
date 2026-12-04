@@ -638,11 +638,18 @@
     $("campusSearch").value = ""; searchQuery = ""; setCampusFilter("all");
     drawCards(); drawMap(); $("campusSearch").focus();
   }
-  function go(id) { var g = byId(id); if (g) Passport.travel(id, g.url + (lang === "en" ? "?lang=en" : "")); }
+  function go(id, href) {
+    var g = byId(id);
+    if (!g) return;
+    // 광장 입장 등 링크에 이미 지정된 방과 자동 접속 옵션을 유지한다.
+    var url = new URL(href || g.url, location.href);
+    if (lang === "en") url.searchParams.set("lang", "en");
+    Passport.travel(id, url.href);
+  }
   document.addEventListener("click", function (e) {
     var gal=e.target.closest("[data-gallery]");if(gal){openGallery(gal.dataset.gallery,gal);return;}
     var a = e.target.closest("[data-play]");
-    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); go(a.getAttribute("data-play")); return; }
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); go(a.getAttribute("data-play"), a.href); return; }
     if (a) { Passport.stamp(a.getAttribute("data-play")); return; }
     if (e.target.closest("[data-open=add]")) { openAdd(); return; }
     if (e.target.closest("[data-close]")) { e.target.closest("dialog").close(); return; }
