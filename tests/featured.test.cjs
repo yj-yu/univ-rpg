@@ -6,7 +6,7 @@ for(const item of items){
  if(item.image){assert(fs.existsSync(path.resolve(__dirname,"..",item.image)));assert(item.credit&&["capture","archive"].includes(item.kind));}
  else {assert(!["capture","archive"].includes(item.kind));assert(item.art&&fs.existsSync(path.resolve(__dirname,"..",item.art)));}
  if(item.kind==="concept")assert(!item.image&&item.href.startsWith("https://github.com/"));
- if(item.kind==="playableArt")assert(!item.image&&item.art&&item.href==="https://yj-yu.github.io/wild-rpg/");
+ if(item.kind==="playableArt")assert(!item.image&&item.art&&["https://yj-yu.github.io/wild-rpg/","https://yj-yu.github.io/army-rpg/"].includes(item.href));
  if(item.kind==="entryArt")assert(!item.image&&item.art&&item.href==="https://yj-yu.github.io/army-rpg/");
 }
 assert(items.some(x=>x.id==="city")&&items.some(x=>x.id==="campus"));
@@ -16,8 +16,12 @@ console.log("PASS featured collections and provenance");
 assert(!html.includes('id="armyDevelopment"'),"Obsolete development section");
 assert(items.find(x=>x.id==="wild").kind==="playableArt");
 
-assert.equal(items.find(x=>x.id==="army").kind,"entryArt");
+assert.equal(items.find(x=>x.id==="army").kind,"playableArt");
+assert.match(labels.playableArt[0],/배포 기록 확인/);
+assert.match(labels.playableArt[1],/DEPLOY RECORD VERIFIED/);
 assert.notDeepEqual(labels.entryArt,labels.playableArt);
 assert.match(labels.entryArt[0],/배포 미확인/);
 assert.match(labels.entryArt[1],/UNVERIFIED/);
 const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");assert(platform.includes('play=entry.entryUrl'));assert(platform.includes('entry.deployment.state==="success"?"published":entry.deployment.state==="failed"?"deployFailed":entry.deployment.state==="pending"?"deployPending":"deployUnknown"'));assert(platform.includes('entryUrl:"https://yj-yu.github.io/army-rpg/"'));
+
+assert.match(platform,/revision:"1ee3f403d05bf0fac147e46313893997a6b5a69a",source:\{\},deployment:\{state:"success",evidenceUrl:"https:\/\/github.com\/yj-yu\/army-rpg\/actions\/runs\/47383125312"\}/);

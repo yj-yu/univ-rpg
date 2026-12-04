@@ -197,3 +197,9 @@ Removed the separate development-world section; curated fictional worlds share t
 
 ## Uniform world entry buttons
 Per user request, ARMY and WILD now have the same Enter World action in directory and showcase. ARMY links to its intended Pages URL; staging run 47379028381 passed, but public Pages deployment has not been confirmed. Deployment evidence remains unverified in details, separate from entry-button presentation. WILD deployment remains verified.
+
+
+## 2026-12-05 배포 증거 갱신 및 자연 여행 후보 조사
+ARMY `1ee3f403d05bf0fac147e46313893997a6b5a69a` [실행 47383125312](https://github.com/yj-yu/army-rpg/actions/runs/47383125312)은 게임 스모크, JS 검사, 브라우저 QA, Pages 패키징 및 별도 deploy 작업이 성공했다. 카드와 쇼케이스의 배포 미확인 표기를 갱신하고 동일한 입장 링크와 콘셉트 일러스트를 보존한다. 공개 주소에서 직접 브라우저 플레이는 미확인이다. WILD의 최신 `7d4d6c93100e29486d8a0ce3450a145ba39bf2f0` 실행 47383383107은 지도/지형 다운로드의 Network is unreachable로 중단됐으므로 이전 성공 배포 증거를 그대로 보존한다. 최신 실패가 기존 배포 삭제를 증명하지 않는다. [자연 여행 후보 검토](docs/NATURE-WORLD-CANDIDATES.md)는 조사 전용이며 등록/착수하지 않았다.
+
+English: ARMY has a successful browser-tested Pages deployment record; it is not a new gameplay capture or an independent live-play verification. WILD retains its previous successful deployment evidence, because its newer map-acquisition run failed before build. No game repository was modified. Candidate research is separate from public listings.
