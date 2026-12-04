@@ -1,5 +1,5 @@
-name: "내 게임과 코드 등록 / Register a game"
-description: "직접 만든 게임 또는 AI와 개발한 저장소를 사본이나 배포 주소로 연결합니다. / Submit your repository or deployed game."
+name: "실제 가상 장소 연결 / Connect a real virtual place"
+description: "실제 캠퍼스, 마을과 도시의 가상 공간 저장소와 배포 주소를 연결합니다. / Submit a repository and deployed virtual recreation of a real place."
 title: "[Game registration] "
 body:
   - type: markdown
@@ -19,7 +19,7 @@ body:
     id: suggestion
     attributes:
       label: "등록 요청과 코드 / Registration and source"
-      description: "저장소, 원본과 사본, 검토할 커밋, 실행 주소, 라이선스, 제작자, 확인한 플레이와 안전 사항을 적어 주세요. / Include repository, parent or fork, pinned commit, entry URL, license, authors, play checks and safety notes."
+      description: "실제 장소 이름, 공개 위치와 위경도, 지도 근거, 가상 재현 범위, 독립 저장소, 검토할 커밋, 배포 주소, 라이선스와 확인한 플레이를 적어 주세요. / Include the real place, public coordinates and map evidence, virtual reconstruction scope, independent repository, pinned commit, deployed entry, license and actual play checks."
     validations:
       required: true
   - type: input

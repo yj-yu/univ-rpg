@@ -69,7 +69,7 @@ body:
       label: 하고 싶은 일 (What you'd like to do)
       options:
         - label: "코드, 게임 기능 (Code, gameplay)"
-        - label: "건물 모델, 그래픽 (3D models, graphics)"
+        - label: "건물 모델, 그래픽 (Spatial models, graphics)"
         - label: "지도, 캠퍼스 고증 (Map, campus accuracy)"
         - label: "퀘스트, 대사, 글 (Quests, dialogue, writing)"
         - label: "영어 번역 (English translation)"

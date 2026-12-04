@@ -1,52 +1,199 @@
 {
   "schemaVersion": "1.0.0",
-  "visionVersion": "1.0.0",
+  "visionVersion": "1.1.0",
   "updatedAt": "2026-12-04",
   "project": "ETAVERSE",
   "canonicalUrl": "https://yj-yu.github.io/univ-rpg/manifesto.html",
   "canonicalDocument": "PROJECT_VISION.md",
   "aiGuidelines": "AI_GUIDELINES.md",
   "mission": {
-    "ko": "모두가 AI와 함께 자기 세계와 이야기를 만들고, 서로의 세계를 여행하며 그곳 사람들의 게임을 즐기는 열린 RPG 플랫폼",
-    "en": "An open RPG platform where everyone builds their worlds and stories with AI, travels between those worlds and plays the games of the people who live there."
+    "ko": "모두가 AI와 함께 실제 장소를 가상 세계로 재현하고, 서로의 세계를 여행하며 그곳 사람들의 이야기와 놀이를 만나는 오픈소스 플랫폼",
+    "en": "An open-source platform where everyone recreates real places as virtual worlds with AI, explores each other’s worlds, and discovers local stories and activities."
   },
   "destination": {
     "ko": "어디로 떠나든 그곳 사람들의 이야기와 놀이를 만날 수 있는 세계",
     "en": "A world where every destination offers the stories and games of its people."
   },
-  "worldKinds": ["campus", "village", "city", "school", "company", "military", "memory", "fictional", "other"],
-  "gameModes": ["exploration", "story", "tycoon", "mystery", "cooperative", "minigames", "roleplay", "other"],
+  "worldKinds": [
+    "campus",
+    "village",
+    "city",
+    "nature",
+    "school",
+    "company",
+    "military",
+    "memory",
+    "other"
+  ],
+  "gameModes": [
+    "exploration",
+    "story",
+    "tycoon",
+    "mystery",
+    "cooperative",
+    "roleplay",
+    "other"
+  ],
   "principles": [
-    {"id": "everyone-can-begin", "ko": "사진과 자연어로 시작하며 AI와 코딩에 익숙하지 않은 참여자도 돕는다.", "en": "Start with photographs and natural language, welcoming people unfamiliar with AI and coding."},
-    {"id": "local-authorship", "ko": "지역을 아는 사람의 문화, 기억과 이야기로 세계의 개성을 만든다.", "en": "Let local knowledge, culture, memories and stories give each world its character."},
-    {"id": "memories-and-play", "ko": "낭만과 추억, 작은 생활과 놀이를 소중한 게임 경험으로 다룬다.", "en": "Treat romance, memories, everyday life and small activities as valuable game experiences."},
-    {"id": "welcoming-world", "ko": "비방과 괴롭힘, 개인정보 노출과 악성 요청을 반영하지 않고 이유와 대안을 설명한다.", "en": "Decline harassment, humiliation, privacy exposure and malicious requests, with reasons and alternatives."},
-    {"id": "honest-evidence", "ko": "사실과 창작, 초안과 접수, 구현과 배포를 구분하고 검증하지 않은 결과를 주장하지 않는다.", "en": "Distinguish fact from fiction, drafts from submissions, and implementation from deployment; do not claim unverified outcomes."},
-    {"id": "credit-with-consent", "ko": "출처와 사용 조건을 기록하고, 확인된 기여에 동의한 이름으로 크레딧과 인증서를 제공한다.", "en": "Record sources and usage terms, crediting verified contributions under consented names."},
-    {"id": "connected-modules", "ko": "세계의 개성은 유지하면서 게임 모드, 이동, 여권과 저장의 호환성을 공통 약속으로 연결한다.", "en": "Connect modular games, travel, passports and save compatibility while preserving each world's identity."},
-    {"id": "playability-first", "ko": "접근성, 한글 입력, 모바일 조작과 저장 복구를 검증하고 작은 재미를 완성한다.", "en": "Validate accessibility, Korean input, mobile controls and save recovery, finishing a small enjoyable play loop."}
+    {
+      "id": "everyone-can-begin",
+      "ko": "이야기와 자연어로 시작하고, 실제 장소의 자료와 코드 등 다양한 기여를 받아 AI와 코딩에 익숙하지 않은 참여자도 돕는다.",
+      "en": "Start with stories and natural language, welcoming place references, code and other contributions from people unfamiliar with AI and coding."
+    },
+    {
+      "id": "local-authorship",
+      "ko": "지역을 아는 사람의 문화, 기억과 이야기로 세계의 개성을 만든다.",
+      "en": "Let local knowledge, culture, memories and stories give each world its character."
+    },
+    {
+      "id": "memories-and-play",
+      "ko": "낭만과 추억, 작은 생활과 놀이를 소중한 게임 경험으로 다룬다.",
+      "en": "Treat romance, memories, everyday life and small activities as valuable game experiences."
+    },
+    {
+      "id": "welcoming-world",
+      "ko": "비방과 괴롭힘, 개인정보 노출과 악성 요청을 반영하지 않고 이유와 대안을 설명한다.",
+      "en": "Decline harassment, humiliation, privacy exposure and malicious requests, with reasons and alternatives."
+    },
+    {
+      "id": "honest-evidence",
+      "ko": "사실과 창작, 초안과 접수, 구현과 배포를 구분하고 검증하지 않은 결과를 주장하지 않는다.",
+      "en": "Distinguish fact from fiction, drafts from submissions, and implementation from deployment; do not claim unverified outcomes."
+    },
+    {
+      "id": "credit-with-consent",
+      "ko": "출처와 사용 조건을 기록하고, 확인된 기여에 동의한 이름으로 크레딧과 인증서를 제공한다.",
+      "en": "Record sources and usage terms, crediting verified contributions under consented names."
+    },
+    {
+      "id": "playability-first",
+      "ko": "접근성, 한글 입력, 모바일 조작과 저장 복구를 검증하고 작은 재미를 완성한다.",
+      "en": "Validate accessibility, Korean input, mobile controls and save recovery, finishing a small enjoyable play loop."
+    },
+    {
+      "id": "real-place-evidence",
+      "ko": "실제 위치와 지도, 지형, 건물과 사진 근거로 가상 세계를 만들고 확인한 범위와 자료 시점을 기록한다.",
+      "en": "Recreate real places using location, map, terrain, building and photographic evidence, recording the supported scope and reference dates."
+    },
+    {
+      "id": "place-repositories",
+      "ko": "각 실제 장소의 독립 저장소와 배포를 검토해 허브에 연결하고 같은 장소의 기존 저장소는 이어서 개선한다.",
+      "en": "Connect independently deployed place repositories to the hub after review and continue existing repositories for the same place."
+    },
+    {
+      "id": "reusable-systems",
+      "ko": "원본과 이용 조건을 지키며 공통 기능을 재사용하고 대상 장소에서 저장, 여권과 이동 호환성을 검증한다.",
+      "en": "Reuse common systems with attribution and terms intact, verifying saves, passports and travel compatibility in each place."
+    }
   ],
   "referenceRequest": {
     "recommendedMinimumPhotos": 20,
     "appliesTo": "new real-world reconstruction requests",
-    "requires": ["shareable material", "usage permission", "location context", "distinctive places", "desired stories and play"],
-    "countGuaranteesGeneration": false
+    "requires": [
+      "shareable material",
+      "usage permission",
+      "real location context",
+      "public map evidence when available",
+      "buildings and roads",
+      "desired local stories and activities"
+    ],
+    "countGuaranteesGeneration": false,
+    "photosOptionalFor": [
+      "stories for an existing real place",
+      "small fixes with evidence appropriate to the change"
+    ]
   },
-  "proposalDecisions": ["accept", "partial", "decline"],
-  "contributionTypes": ["photos", "stories", "quests", "game-modes", "code", "translation", "accessibility", "playtesting"],
+  "proposalDecisions": [
+    "accept",
+    "partial",
+    "decline"
+  ],
+  "contributionTypes": [
+    "place-research",
+    "maps",
+    "terrain-and-buildings",
+    "photos",
+    "stories",
+    "quests",
+    "local-activities",
+    "code",
+    "translation",
+    "accessibility",
+    "playtesting"
+  ],
   "integrationPolicy": {
     "reviewBeforeImport": true,
     "pinReviewedRevision": true,
     "preserveAttribution": true,
     "confirmUsageTerms": true,
-    "methods": ["fork", "selective-copy", "external-link"],
+    "methods": [
+      "fork",
+      "selective-copy",
+      "external-link"
+    ],
     "worldManifest": "world.schema.json",
-    "worldManifestStatus": "proposal"
+    "worldManifestStatus": "proposal",
+    "default": "independent-place-repository",
+    "automaticSubmittedCodeExecution": false,
+    "automaticPublicationFromValidation": false,
+    "contracts": {
+      "directory": "worlds.json and catalog.schema.json",
+      "existingCampusCatalog": "games.json",
+      "registrationIntake": "etaverse-registration.json",
+      "broaderInteroperabilityProposal": "world.schema.json"
+    }
   },
-  "futureGoals": ["automatic whole-world generation", "verified photo-to-3D reconstruction", "large account-free submissions", "live travel between all games", "reviewed AI implementation pipeline"],
+  "futureGoals": [
+    "more accurate evidence-based virtual reconstruction",
+    "accessible material submission and review",
+    "reusable systems across place repositories",
+    "verified travel between games",
+    "verified cross-engine save compatibility",
+    "reviewed AI implementation assistance"
+  ],
   "guarantees": {
     "allProposalsImplemented": false,
     "automaticWorldGenerationAvailable": false,
-    "documentationEnforcesAllAgents": false
-  }
+    "documentationEnforcesAllAgents": false,
+    "validFormatApprovesPublication": false,
+    "allWorldsShareSaveOrMultiplayer": false
+  },
+  "architecture": {
+    "defaultIntegration": "independent-place-repository",
+    "publicCatalog": "worlds.json",
+    "existingCampusCatalog": "games.json",
+    "newRepositoryPerDistinctPlace": true,
+    "continueExistingPlaceRepository": true,
+    "independentDeploymentPerPlace": true,
+    "hubRole": "exploration, contribution intake and reviewed links to actual place worlds",
+    "worldBasis": "real-place",
+    "worldRequirements": [
+      "geographic location and source evidence",
+      "independent source repository",
+      "full reviewed commit SHA",
+      "public HTTPS entry",
+      "rights, source, gameplay and deployment review"
+    ],
+    "reusableGameplay": "reviewed systems with original attribution and terms preserved across place repositories",
+    "sharedSaveCompatibility": "verify per integration",
+    "seamlessMultiplayer": "not claimed"
+  },
+  "changeHistory": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-04",
+      "reason": {
+        "ko": "원래의 참여형 철학을 유지하면서 실제 장소의 가상 세계, 장소별 독립 저장소와 배포, 검토한 허브 연결을 기준으로 명시한다. 캠퍼스를 한 카테고리로 정리하고 실제 위치 근거와 검증된 Git 기여 기록을 구체화한다.",
+        "en": "Preserve the participatory vision while clarifying virtual worlds based on real places, independent place repositories and deployments, and reviewed hub connections. Make campuses one category and specify location evidence and verified Git contribution records."
+      }
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "reason": {
+        "ko": "모두가 장소, 기억과 놀이를 기여하는 플랫폼 철학과 운영 기준을 수립한다.",
+        "en": "Establish the platform vision and operating commitments for places, memories and play contributed by everyone."
+      }
+    }
+  ]
 }

@@ -12,13 +12,13 @@ for(const file of fs.readdirSync(root)){
   if(file.endsWith(".html")){
     pages++;const html=fs.readFileSync(path.join(root,file),"utf8"),ids=new Set();
     for(const match of html.matchAll(/\bid="([^"]+)"/g)){if(ids.has(match[1]))throw Error(file+": duplicate id "+match[1]);ids.add(match[1]);}
-    for(const match of html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)){
+    for(const match of html.matchAll(/<(?:script|link|a|img)\b[^>]*\b(?:src|href)="([^"]+)"/g)){
       const url=match[1];if(/^(?:https?:|data:|#)/.test(url))continue;
       const asset=url.split(/[?#]/)[0];if(asset&&!fs.existsSync(path.resolve(root,asset)))throw Error(file+": missing local asset "+asset);
     }
   }
 }
-for(const test of ["studio.test.cjs","town.test.cjs","certificate.test.js","registration.test.cjs","contributions.test.mjs"]){
+for(const test of ["studio.test.cjs","certificate.test.js","registration.test.cjs","contributions.test.mjs","catalog.test.cjs"]){
   const target=path.join(root,"tests",test);if(!fs.existsSync(target))throw Error("Missing regression suite: "+test);
   execFileSync(process.execPath,[target],{cwd:root,stdio:"inherit"});
 }

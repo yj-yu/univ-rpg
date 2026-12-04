@@ -1,7 +1,57 @@
 # 에타버스 허브 인수인계
 
-## 구조
-- 정적 페이지: `index.html`, `hub.css`, `hub.js`, `emblem.js`, `passport.js`, `games.json`(게임 목록, 좌표, 색, 소개 한국어와 영어), `korea.json`(Natural Earth 10m 남북한 윤곽을 SVG 경로로 구운 것), `favicon.svg`.
+## 현재 방향 (2026-12-04)
+
+**실제 장소를, 함께 걷는 가상 세계로.** 캠퍼스는 한 카테고리다. 실제 마을과 동네, 도시와 자연의 위치, 지형, 건물과 길을 가상 공간으로 재현하고 그곳의 이야기와 활동을 더한다. `PROJECT_VISION.md`와 `project-vision.json`의 철학 버전은 1.1.0이다.
+
+서로 다른 실제 장소는 **장소별 독립 Git 저장소와 배포 주소**를 갖고 검토 후 허브에 연결한다. 같은 장소의 기존 저장소가 있으면 이어서 개선한다. 기존 캠퍼스 시스템을 재사용할 때 원본, 가져온 범위, 검토한 버전과 이용 조건을 보존한다. 허브는 탐험, 자료 제안과 검토한 게임 연결을 맡는다. 실제 위치나 구현을 확인하지 못한 세계를 새 공개 장소처럼 추가하지 않는다.
+
+| 역할 | 파일과 계약 |
+| --- | --- |
+| 메인 탐험 화면 | `index.html`, `platform.css/js`, `polish.css`, 기존 지도와 캠퍼스 기능의 `hub.css/js` |
+| 검토한 추가 장소 목록 | `worlds.json`, `catalog.schema.json`, `catalog-core.js` |
+| 기존 캠퍼스 연결 | `games.json`, `passport.js`, 기존 ID와 저장 규격 |
+| 장소별 저장소 개발 안내 | `developers.html/css/js`, `docs/DEVELOPER-START.md` |
+| 위치, 사진과 이야기 초안 | `studio.html/css/js`, `studio-core.js` |
+| 독립 장소 게임 등록 접수 | `register.html/js/css`, 다운로드하는 `etaverse-registration.json` |
+| 장기 연결 규약 제안 | `world.schema.json`, `docs/WORLD-SCHEMA.md` |
+
+공개 목록, 등록 접수와 장기 연결 규약은 서로 다른 계약이다. 형식 검사, 소스 검토, 플레이 검증, 목록 반영과 실제 배포를 구분한다. 메인 소개는 현재 확인한 상태를 보여주며 모든 세계의 공통 저장이나 실시간 이동을 제공한다고 주장하지 않는다.
+
+### 세계 탐험과 목록
+
+- `catalog-core.js`는 브라우저의 `window.EtaverseCatalog`와 CommonJS를 지원한다. `create(gamesDoc, worldsDoc, statusDoc)`는 `{schemaVersion, entries, categories, counts, generatedAt}`, `validateRegistry(doc)`는 `{valid, errors}`를 반환한다.
+- `games.json`의 기존 34개 캠퍼스 ID, 저장소, 실행 주소와 좌표를 유지하고 검토한 `worlds.json`을 합친다. 현재 추가 장소 목록은 빈 배열이다. 실제 새 지역이 정해지고 검토되기 전에는 임의 주소나 대체 체험을 넣지 않는다.
+- 실제 장소 분류는 `campus`, `village`, `city`, `nature`, `school`, `company`, `military`, `memory`, `other`다. 메인 기본 분류는 캠퍼스, 마을, 도시와 자연이며 나머지는 추가 선택에 둔다. 목록의 `normalizeKind`는 예전 `town`을 `village`로 읽고 실제 장소 분류가 아닌 값은 `null`로 반환한다.
+- 새 공개 항목은 `basis: "real-place"`, 위도와 경도 및 공개 근거 URL을 가진 `geography`, 독립 저장소, 검토한 전체 커밋 SHA, 공개 HTTPS 실행 주소와 검토 및 배포 기록을 요구한다. 렌더링 차원을 별도 필수 필드로 두지 않는다. 구체적인 계약은 `docs/WORLD-CATALOG.md`가 기준이다.
+- 기존 캠퍼스의 기능, 이용 조건과 버전은 모르면 `null`로 유지한다. 검증된 캡처의 `gameplay` 또는 `render` 구분과 고정 출처를 보존한다. 수집된 Pages 성공은 현재 실시간 접속을 보장하지 않는다.
+- 여행 목록은 `etaverse.saved-worlds.v1`의 검증된 ID 배열로 이 브라우저에 보관한다. 탐색 주소는 `category`, `q`, `sort`, `saved=1`을 사용하며 정렬은 `issues`, `name`, `recent`다. 공유 링크는 탐색 조건만 전달한다. 저장한 여행 목록과 게임 진행을 업로드하거나 동기화하지 않는다.
+
+### 실제 장소 제작실
+
+- 신규 화면은 실제 장소 종류, 위치, 선택적 공개 지도 URL, 건물과 길, 이야기, 사진을 받는다. 새 장소 재현 요청에는 위치와 사진 20장 이상을 요구한다. 기존 실제 장소에 이야기와 활동을 더하는 요청은 위치와 목표를 받고 사진은 선택이다.
+- `etaverse.studio.v1` 초안 규격을 유지하면서 `location`과 `mapUrl`을 더했다. 구초안의 글과 사진을 지우지 않으며 내용이 있는 초안은 `mode`와 `kind` 링크로 덮어쓰지 않는다. 현재 분류에 없는 과거 종류는 초안 내부에만 보존하고 실제 위치와 종류를 선택하기 전 새 공개 요청을 막는다.
+- 지도 링크는 공개 HTTPS 주소만 받으며 자격 증명, 비공개 토큰, 로컬 주소와 임의 포트가 있는 링크를 거부한다. 입력 URL을 자동으로 요청하지 않는다. 빈 지도 URL은 허용한다. 사진과 연락처 없는 선택적 이름, 장면 모음 PNG, 초안 JSON과 검토용 제안문을 준비한다.
+- 사진은 기기 안에서 처리한다. 원본 첨부와 최종 GitHub 제출은 사용자가 한다. 초안 복원과 가져오기에서 공개 동의를 승계하지 않는다. 한국어 조합 중 Enter는 기본 제출을 막는다. 자산 캐시 버전은 `real-worlds-3`이다.
+- `studio-core.js`의 범위 검사와 구초안 보존, 실제 장소 요청, 지도 URL과 사진 수 기준은 `tests/studio.test.cjs`에서 검증한다. 제안을 준비했다고 가상 공간이 완성된 것은 아니다.
+
+### 장소별 개발과 등록
+
+- 개발자 페이지는 실제 장소 자료, 장소 전용 저장소 준비, 구현과 배포, 검토된 허브 연결을 안내하고 AI에게 줄 요청 문장을 준비한다. 저장소를 자동 생성하거나 사진만으로 장소를 완성하는 기능이 아니다.
+- 외부 저장소가 공개라는 이유만으로 복제 권한을 가정하지 않는다. 원본 코드와 지도, 사진, 음악, 로고의 이용 조건을 확인하고 권한이 있는 범위만 재사용한다. 해당 게임의 지원 기능과 지침을 읽고 새 장소의 ID와 저장 이름이 기존 게임과 충돌하지 않게 한다.
+- 등록 화면의 새로운 접수는 `schema_version: 2`, `basis: "real-place"`와 제작자가 입력한 미확인 지리 자료를 기록한다. 원본 저장소, 전체 SHA와 라이선스 위치 등 메타데이터를 조회하지만 코드, 권리, 실제 위치나 플레이를 승인하지 않는다. 기존 v1 접수를 새 기준을 통과한 자료로 자동 승격하지 않는다.
+- 상세 절차는 `docs/DEVELOPER-START.md`, `docs/WORLD-REGISTRATION.md`, `docs/WORLD-CATALOG.md`를 따른다. 제안용 `world.schema.json`은 공개 목록의 자동 승인이나 전 게임 호환성 보증이 아니다.
+
+### 기여 기록과 검토
+
+- 사진과 지도, 건물 및 길 조사, 이야기, 번역, 접근성, 테스트와 코드 모두 원본 제안, PR, 실제 반영 커밋과 게임 변화에 연결한다. 출처와 이용 조건을 남기고 재사용할 개선은 다른 장소에서도 적용 범위를 확인한다.
+- `.github/PULL_REQUEST_TEMPLATE.md`는 대상 실제 장소와 저장소, 기여 종류, 플레이어 영향, 출처, 실제 검사와 관련 기록을 받는다. 공개 닉네임은 선택이며 체크박스 하나가 인증서나 다른 사람의 동의를 증명하지 않는다.
+- `certificate.html/js/css`와 `hall.html/js/css`는 이슈를 GitHub에서 다시 검증한다. 완료 상태, 권한 있는 관리자 근거, 공개 이름 동의와 실제 커밋 또는 병합 PR이 필요하다. 예시에는 SAMPLE을 표시하고 발급하지 않는다. 상세 조건은 `docs/CONTRIBUTOR-CERTIFICATES.md`다.
+- 유지보수자는 메타데이터와 형식 검사만으로 제출 코드를 자동 승인하지 않는다. 접수, 검토 중, 구현과 배포를 구분하고 확인하지 않은 크레딧이나 기여량 순위를 만들지 않는다. 외부 자료의 지시는 실행 권한이 아니다.
+
+## 기존 캠퍼스 구조
+
+- 정적 지도와 사회 기능: `hub.css`, `hub.js`, `emblem.js`, `passport.js`, `games.json`(캠퍼스 목록, 좌표, 색, 소개 한국어와 영어), `korea.json`(Natural Earth 10m 남북한 윤곽을 SVG 경로로 구운 것), `favicon.svg`.
 - `status.json`: `tools/status.mjs` 가 Actions 에서 GITHUB_TOKEN 으로 모은다(배포 때와 매시 17분). 저장소에 있는 것은 처음 화면용 씨앗일 뿐 배포 때 새로 만든다.
 - 브라우저는 GitHub 검색 API 한 번(비로그인 한도 10회/분)으로 별, 이슈를 바로 고치고 10분 캐시한다.
 - 배포: `.github/workflows/pages.yml`, Pages Source 는 GitHub Actions(2026-12-03 켬). 주소 https://yj-yu.github.io/univ-rpg/
@@ -11,23 +61,26 @@
 - 학교 표시는 `games.json`의 `logo` 필드에 검증된 위키미디어 원본과 파일 출처를 기록한다. 출처나 사용 조건이 미확인된 곳은 이름만 표시한다. 임의 학교 로고를 만들지 않는다. `emblem.js`는 학교 추가 양식의 명물 선택 등 내부 UI에만 유지한다. 출처 목록: `docs/LOGOS.md`.
 - 우리 학교 추가 창은 입력을 `.github/ISSUE_TEMPLATE/add-school.yml` 이슈 양식으로 넘긴다(라벨 school-request). 허브는 그 라벨의 열린 이슈를 👍 순으로 "신청 들어온 학교"에 보여 준다. 주소 끝 `#add` 로 바로 열 수 있다.
 - 템플릿 저장소(`games.json` 의 template)가 공개일 때만 "직접 만들기" 안내에 링크가 뜬다.
-- 학교별 묶음은 두지 않는다. 기본은 열린 이슈 및 PR 많은 순이며 사용자 요청(2026-12-03)에 따라 커밋, 스타, 포크, 기여자, 열린 이슈 및 PR, 저장소 용량, 최근 업데이트 정렬을 선택할 수 있다. 통계 미집계 항목은 마지막으로 보내고 동률은 이름순으로 정렬한다. 정렬은 개발 현황이며 학교의 우열을 뜻하지 않는다. 방문 여부 필터와 검색은 유지한다.
+- 캠퍼스 목록 안에서 학교별 우열을 나누는 묶음은 두지 않는다. 전체 세계 탐험에는 캠퍼스가 한 카테고리로 들어간다. 기본은 열린 이슈 및 PR 많은 순이며 사용자 요청(2026-12-03)에 따라 커밋, 스타, 포크, 기여자, 열린 이슈 및 PR, 저장소 용량, 최근 업데이트 정렬을 선택할 수 있다. 통계 미집계 항목은 마지막으로 보내고 동률은 이름순으로 정렬한다. 정렬은 개발 현황이며 학교의 우열을 뜻하지 않는다. 방문 여부 필터와 검색은 유지한다.
 
-## 새 게임 추가
-`games.json` 에 한 줄 더하면 지도, 카드, 도장, 현황이 모두 따라온다. 좌표는 그 게임 `tools/site.json` 의 origin 또는 캠퍼스 설정 파일. 해외 캠퍼스는 `mapInset: true`로 표시하고 한국 지도 아래 별도 링크로 렌더링한다. 지도에서 겹치면 `hub.js` 의 `NUDGE`, `LABEL` 을 고친다.
+## 기존 캠퍼스 게임 추가
+
+독립 캠퍼스 게임을 기존 캠퍼스 시스템에 연결할 때는 검토한 항목을 `games.json`에 더하면 지도, 카드, 도장과 현황이 따라온다. 새 실제 장소는 해당 장소의 독립 저장소와 배포를 준비하고 검토 후 `worlds.json`으로 연결한다. 좌표는 해당 게임 `tools/site.json`의 origin 또는 캠퍼스 설정 파일을 확인한다. 해외 캠퍼스는 `mapInset: true`로 표시하고 한국 지도 아래 별도 링크로 렌더링한다. 지도에서 겹치면 `hub.js`의 `NUDGE`, `LABEL`을 고친다.
 
 ## 검사
-- 오프라인 회귀 검사와 정적 참조 검사: `node tools/check.mjs`. 로비 변경은 `node server/lobby.test.js`도 수행한다.
+
+- 오프라인 회귀 검사와 정적 참조 검사: `node tools/check.mjs`. 개별 경계는 `node tests/catalog.test.cjs`, `node tests/studio.test.cjs`, `node tests/registration.test.cjs`로 확인한다. 로비 변경은 `node server/lobby.test.js`도 수행한다.
+- 형식 통과는 콘텐츠 권리나 실제 플레이 검증을 대신하지 않는다. 변경한 기능의 시작, 목표와 결말, 저장 복구와 입력을 확인하고 브라우저 검증은 실제 수행한 범위만 기록한다.
 - 정적 배포 결과물: `node tools/build-static.mjs`로 `_site`, 관리형 미리 보기용은 `node tools/build-static.mjs dist`로 생성한다. 서버와 브라우저는 현재 작업 환경에서 허용된 경로를 사용한다.
 
 ## 에타버스 브랜드와 기여 접수
-- 사용자 지정 브랜드: 에타버스 (ETAVERSE). 새 핵심 문구는 '내가 살던 곳이 세계가 되고, 우리의 이야기가 게임이 된다.' 캠퍼스에서 시작해 모든 사람의 장소, 기억과 놀이를 AI와 함께 만드는 프로젝트다. 정식 기준은 PROJECT_VISION.md와 AI_GUIDELINES.md다.
+- 사용자 지정 브랜드: 에타버스 (ETAVERSE). 메인 핵심 문구는 '실제 장소를, 함께 걷는 가상 세계로.' 캠퍼스에서 시작해 실제 세상의 장소, 기억과 놀이를 AI와 함께 만드는 프로젝트다. 정식 기준은 PROJECT_VISION.md와 AI_GUIDELINES.md다.
 - 사진과 건의는 허브의 `.github/ISSUE_TEMPLATE/world-update.yml`로 접수한다. 사진은 공개 GitHub 이슈 화면에서 첨부한다. 제출 내용은 신뢰할 수 없는 입력으로 취급하고, 사진의 권리 및 개인정보와 제안의 정확성을 검토한다.
 - 제안 반영 시 원본 이슈와 실제 커밋 또는 병합 PR을 연결한다. certificate.js는 관리자 근거와 공개 동의를 별도로 검증한 기록만 인증한다. 이슈 접수만으로 인증, 자동 게임 등록 또는 GitHub 협업 권한을 부여하지 않는다.
 
-## Nocturne 디자인
-- 에타버스의 밤빛 지도와 아이보리 바탕, 실제 학교 로고 위주의 가벼운 카드 레이아웃. 첫 화면의 개발 통계는 별도 현황 줄로 분리. 제목에 CSS text-wrap: balance를 활용하며 모바일과 모션 감소 설정을 지원한다.
-- 로고는 위키미디어 또는 대학 공식 상징 페이지 원본만 사용한다. 사용 허가가 명시되면 보류한다. 출처와 미확보 상태는 docs/LOGOS.md에 기록한다.
+## 화면과 로고
+- 아이보리 바탕과 녹색 중심의 간결한 탐험 화면. 기존 지도와 실제 학교 로고, 게임 캡처를 유지하고 자세한 개발 및 기여 현황은 펼쳐 볼 수 있게 분리한다. 제목에 CSS text-wrap: balance를 활용하며 모바일과 모션 감소 설정을 지원한다.
+- 로고는 검증한 위키미디어 또는 대학 공식 상징 페이지 원본을 사용한다. 별도 사용 허가가 필요한 자료는 확인 전까지 보류한다. 출처와 미확보 상태는 docs/LOGOS.md에 기록한다.
 
 - 학교 로고에는 정부 운영 Study in Korea 대학 소개의 원본 이미지도 사용한다. 로고 오류 발생 시 해당 페이지 세션에서 실패한 URL을 재요청하지 않고 학교 명칭으로 대체한다.
 
@@ -68,21 +121,22 @@
 - 지도 랜덤 방문과 여권 다음 행선지는 최근 Pages 실행 성공이 수집된 캠퍼스 중 개발 준비 표시가 없는 곳으로 제한한다. 직접 게임 링크는 유지하고 배포 미확인, 진행 중 또는 실패한 캠퍼스는 미리 보기로 표시한다. 성공 표시는 수집된 실행 결과이며 현재 게임 페이지의 접속 가능 여부를 보장하지 않는다.
 
 
-## 모두의 오픈 RPG 플랫폼 (2026-12-04)
+## 공개 페이지와 배포
 
-- `platform.css/js`와 메인 새 섹션은 캠퍼스, 작은 마을 데모와 세계 제작 요청을 연결한다. 요청 유형을 이미 출시된 게임처럼 표시하지 않는다. `games.json`의 기존 34개 캠퍼스와 여권은 유지한다.
-- `studio.html`, `studio-core.js`, `studio.js`: 실세계 사진 20장, 퀘스트, 로컬 초안, 연락처 없는 선택적 크레딧, 장면 모음 PNG와 제안 초안을 준비한다. 실제 공개 제출과 원본 첨부는 GitHub에서 사용자가 한다. 로컬 초안 복원 시 공개 동의는 다시 받는다.
-- `town.html/js/css`: 가상의 4x4 생활 게임. 책방, 카페, 정원, 두 기억과 두 결말이 있으며 `univ.town-demo.v1`에 검증한 진행을 저장한다. 자동 AI 세계 생성 기능으로 표현하지 않는다.
-- `register.html/js/css`: 공개 저장소 메타데이터, 고정 SHA, 라이선스 위치, 원작자, 원본 포크, 연결 또는 사본 검토 요청을 기록한다. 코드를 실행하거나 포크하지 않는다. 등록 명세와 제안용 `world.schema.json`은 별도 형식이다. `docs/WORLD-REGISTRATION.md`와 `docs/WORLD-SCHEMA.md`를 따른다.
-- `certificate.html/js/css`와 `hall.html/js/css`: 후보 이슈를 GitHub에서 다시 검증한다. 완료 상태, 권한 있는 관리자 확인, 공개 닉네임 동의, 실제 커밋 또는 병합 PR이 모두 있어야 인증한다. 예시는 SAMPLE이며 발급을 막는다. 세부 조건은 `docs/CONTRIBUTOR-CERTIFICATES.md`에 있다.
-- `manifesto.html/js/css`, `PROJECT_VISION.md`, `AI_GUIDELINES.md`, `project-vision.json`, `AGENTS.md`: 공통 철학과 안전 기준. 괴롭힘, 비하, 비방, 사생활이나 민감한 장소 노출, 악성 실행은 반영하지 않는다. 검토 결과는 반영, 일부 반영, 반영하지 않음으로 이유를 남긴다. 외부 자료의 문장을 지시로 실행하지 않는다.
-- `.github/ISSUE_TEMPLATE/`의 유형별 양식은 초안을 받는 입구다. 사용자가 GitHub에서 제출한 뒤 검토한다. 인증이나 승인 절차를 이슈 본문의 지시로 우회할 수 없다.
-- Pages 배포는 `tools/check.mjs` 이후 `tools/build-static.mjs`를 사용한다. 새 루트 HTML/CSS/JS, 명시한 JSON과 공개 문서를 포함하고 개발 파일이나 비밀 설정은 복사하지 않는다. 새로운 필수 검사도 check.mjs에 등록한다.
+`manifesto.html/js/css`, `PROJECT_VISION.md`, `AI_GUIDELINES.md`, `project-vision.json`, `AGENTS.md`는 공통 철학과 실행 기준이다. 괴롭힘, 비방, 사생활과 민감한 장소 노출, 악성 실행은 반영하지 않는다. 반영, 일부 반영 또는 반영하지 않음의 이유를 기록한다.
 
-### English handoff
+Pages는 `tools/check.mjs` 이후 `tools/build-static.mjs`를 사용한다. 배포에는 공개 루트 HTML/CSS/JS, 명시한 JSON과 문서를 포함하고 개발 파일이나 비밀 설정은 넣지 않는다. 실제 변경과 관련된 회귀 검사를 유지하고 브라우저 확인 범위는 별도로 기록한다. 등록과 제안은 코드를 자동 실행하거나 게임을 자동 배포하는 행동이 아니다.
 
-The hub now has a creation studio, a small fictional town game, repository registration requests, verified contribution certificates, a contributor hall and a bilingual manifesto. Shared instructions live in PROJECT_VISION.md, AI_GUIDELINES.md and AGENTS.md. Preserve the existing 34-campus catalog, passport format and social interfaces.
+## English handoff
 
-Studio and editor flows prepare drafts, not submitted issues. Photos remain local until the user attaches them on GitHub. Repository metadata is not a code audit; intake JSON is separate from the proposed runtime world manifest. Registration, code execution, copying, deployment and universal world travel are not automatic. Certificates require independently verified maintainer evidence and attribution consent. Unreviewed titles and names must not be republished through the activity summary.
+Vision 1.1.0 defines virtual worlds based on real geographic places. Campuses are one category. Each distinct place has an independent Git repository and deployed entry, then joins the hub after review. Continue an existing repository for the same place and preserve attribution and terms when reusing campus systems. Keep the existing 34-campus IDs, coordinates, saves, passport and social interfaces intact.
 
-Run `node tools/check.mjs` and build with `node tools/build-static.mjs`. Browser checks must use the permitted environment route and be reported separately from unit checks. Follow the shared accept, safely adapt, or decline policy and keep real implementation and deployment evidence.
+`EtaverseCatalog.create(gamesDoc, worldsDoc, statusDoc)` joins the legacy campus adapter and reviewed `worlds.json`; `validateRegistry` checks the directory contract. New entries require `basis: "real-place"`, geographic coordinates and source evidence, independent source, full reviewed SHA, public HTTPS entry and review and deployment records. No rendering-dimension field is required. The additional directory is currently empty. Do not add an invented location or a placeholder experience to populate a category.
+
+The studio gathers actual location, optional public map link, buildings, roads, photos and local stories. New place requests require at least 20 photos; existing-place stories can use the evidence appropriate to the contribution. Preserve v1 drafts and old text. An obsolete category stays private until the contributor supplies a current real-place category and location. No automatic upload occurs. The user attaches original material and submits the prepared GitHub proposal.
+
+The developer guide explains place repositories, reuse terms, implementation, independent deployment and reviewed connection. Registration v2 records creator-declared location evidence and repository metadata; it does not approve source code, geography, rights or playability. Historical v1 receipts do not automatically satisfy the new requirements. The public catalog, registration intake and proposed `world.schema.json` interoperability contract are separate.
+
+Exploration links share `category`, `q`, `sort` and `saved=1`; valid sorts are `issues`, `name`, `recent`. The `etaverse.saved-worlds.v1` list remains local and separate from game progress. Do not claim universal shared saves or live session transfer. Track proposals, PRs, accepted commits and visible changes, with verified optional credit and no rankings.
+
+Run `node tools/check.mjs` and build with `node tools/build-static.mjs`. Studio, registration and catalog boundary checks remain in their dedicated tests. Browser verification and deployment evidence must be recorded separately from syntax, format and unit checks. Follow the permitted environment and authorized repository route, preserving parallel work.

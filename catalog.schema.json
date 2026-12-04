@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yj-yu.github.io/univ-rpg/catalog.schema.json",
+  "title": "ETAVERSE reviewed real-place virtual-world directory v1",
+  "description": "Reviewed virtual reconstructions of real places, each with its own source repository and deployment. Existing campuses remain in games.json. Fictional worlds, local demos, executable submissions and shared-player data packs are not admitted. catalog-core.js also checks URL policy and cross-field provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "worlds"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "worlds": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/world"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "enum": [
+        "campus",
+        "village",
+        "city",
+        "nature",
+        "school",
+        "company",
+        "military",
+        "memory",
+        "other"
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+    },
+    "https": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^https://"
+    },
+    "localizedTitle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ko",
+        "en"
+      ],
+      "properties": {
+        "ko": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "localizedSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ko",
+        "en"
+      ],
+      "properties": {
+        "ko": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "integration",
+        "license"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^https://github\\.com/[a-zA-Z0-9][a-zA-Z0-9-]{0,38}/[a-zA-Z0-9_.-]{1,100}$",
+          "not": {
+            "enum": [
+              "https://github.com/yj-yu/univ-rpg",
+              "https://github.com/yj-yu/univ-rpg.git"
+            ]
+          }
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "integration": {
+          "enum": [
+            "original",
+            "fork",
+            "selective-copy",
+            "external-link"
+          ]
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "identifier",
+                "termsUrl"
+              ],
+              "properties": {
+                "identifier": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "termsUrl": {
+                  "$ref": "#/$defs/https"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "integration": {
+                "enum": [
+                  "fork",
+                  "selective-copy"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "license": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "checkedAt",
+        "evidence"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "accept",
+            "partial"
+          ]
+        },
+        "checkedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/https"
+          }
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidenceUrl",
+        "checkedAt",
+        "revision"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "success",
+            "pending",
+            "failed",
+            "unverified"
+          ]
+        },
+        "evidenceUrl": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/https"
+            }
+          ]
+        },
+        "checkedAt": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/timestamp"
+            }
+          ]
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/revision"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unverified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidenceUrl": {
+                "type": "null"
+              },
+              "checkedAt": {
+                "type": "null"
+              },
+              "revision": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evidenceUrl": {
+                "$ref": "#/$defs/https"
+              },
+              "checkedAt": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "revision": {
+                "$ref": "#/$defs/revision"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "multiplayer",
+        "editor",
+        "passport",
+        "saveExport"
+      ],
+      "properties": {
+        "multiplayer": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "editor": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "passport": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "saveExport": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "save": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "version",
+        "migrationPolicy"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9][a-z0-9._-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "migrationPolicy": {
+          "const": "preserve-existing"
+        },
+        "sharedPassportVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "source",
+        "ko",
+        "en",
+        "kind"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^screenshots/[a-z0-9][a-z0-9_-]*\\.(?:webp|png|jpe?g)$"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^https://github\\.com/[^/]+/[^/]+/blob/(?:[a-f0-9]{40}|[a-f0-9]{64})/"
+        },
+        "ko": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "kind": {
+          "enum": [
+            "gameplay",
+            "render"
+          ]
+        }
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "basis",
+        "geography",
+        "title",
+        "summary",
+        "stage",
+        "gameModes",
+        "entry",
+        "source",
+        "review",
+        "deployment",
+        "capabilities",
+        "save"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "basis": {
+          "const": "real-place"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedTitle"
+        },
+        "short": {
+          "$ref": "#/$defs/localizedTitle"
+        },
+        "location": {
+          "$ref": "#/$defs/localizedTitle"
+        },
+        "summary": {
+          "$ref": "#/$defs/localizedSummary"
+        },
+        "stage": {
+          "enum": [
+            "preview",
+            "published",
+            "archived"
+          ]
+        },
+        "gameModes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "exploration",
+              "story",
+              "tycoon",
+              "mystery",
+              "cooperative",
+              "minigames",
+              "roleplay",
+              "other"
+            ]
+          }
+        },
+        "entry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/$defs/https"
+            }
+          }
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "deployment": {
+          "$ref": "#/$defs/deployment"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "save": {
+          "$ref": "#/$defs/save"
+        },
+        "screenshots": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/screenshot"
+          }
+        },
+        "geography": {
+          "$ref": "#/$defs/geography"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "published"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "deployment": {
+                "properties": {
+                  "state": {
+                    "const": "success"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capabilities": {
+                "properties": {
+                  "passport": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "save": {
+                "required": [
+                  "sharedPassportVersion"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "placeName",
+        "latitude",
+        "longitude",
+        "referenceUrls"
+      ],
+      "properties": {
+        "placeName": {
+          "$ref": "#/$defs/localizedTitle"
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "referenceUrls": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/https"
+          }
+        }
+      }
+    }
+  }
+}

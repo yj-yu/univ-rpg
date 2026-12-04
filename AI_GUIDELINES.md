@@ -5,6 +5,13 @@
 방향: [PROJECT_VISION.md](PROJECT_VISION.md)  
 기계용 기준: [project-vision.json](project-vision.json)
 
+## 실제 세상을 만드는 기준
+
+에타버스의 세계는 실제 존재하거나 출처로 확인할 수 있는 장소를 가상으로 재현한다. 캠퍼스, 마을, 도시를 같은 장소 유형의 확장으로 본다. 위치, 건물, 길과 자료의 시점을 확인하고, 재현 범위와 확인하지 못한 부분을 설명한다. 가상 마을이나 격자 미니게임을 실제 장소 제작의 대체물로 추가하지 않는다.
+
+각 장소는 독립된 Git 저장소와 배포 주소를 가지고 검토 후 허브에 연결한다. 공통 개선은 원본과 이용 조건을 지키며 여러 저장소에 적용한다. 새 장소마다 공유 플레이어의 데이터 팩을 끼워 넣는 구조를 기본으로 삼지 않는다. 실제 장소 위의 이야기나 등장인물은 사실과 창작을 구분하며, 실존 인물에 관한 근거 없는 주장을 하지 않는다.
+
+
 ## 시작할 때
 
 에타버스는 사람들이 자기 장소와 추억을 게임으로 만들고 나누는 플랫폼이다. 친절한 첫 경험, 작은 재미, 지역의 개성, 기여자의 존중과 안정적인 플레이를 함께 개선한다. 현재 작업 저장소의 AGENTS.md, CLAUDE.md와 HANDOFF.md를 먼저 확인하고 담당 범위, 기존 기능, 병행 작업과 저장 형식을 보존한다. 문서를 인용하는 것만으로 준수가 보장되지는 않으며 실제 변경과 검증으로 보여야 한다.
@@ -119,3 +126,7 @@ Implement small compatible changes. Preserve shared modules, saves, passports an
 Opening a GitHub form is not submitting an issue. A local draft is not an upload. Observation mode is not permission to edit a shared world. Unit tests are not browser verification. A proposed manifest is not an integration already deployed to every game.
 
 These rules are operating instructions, not a guarantee that every AI will comply or a completed moderation system. Build trust through review records, appropriate human decisions, tests, limited execution rights and deployment evidence.
+
+### Real-place foundation
+
+Every public world represents a real, geographically referenced place as virtual worlds. Extend the campus approach to actual villages and cities; do not substitute fictional tile mini-games for that work. Each place has an independent Git repository and deployed entry, connected only after review. Preserve documented location evidence, reconstruction dates, sources and reuse terms. Fictional characters or activities within a real place must remain distinguishable from facts about people and events.

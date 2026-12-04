@@ -21,8 +21,22 @@ for (const url of ["http://games.example.com", "https://localhost/game", "https:
   assert.equal(source.license.url, repo + "/blob/" + sha + "/LICENSE.md");
   assert.equal(calls.length, 3);
   for (const call of calls) { assert.ok(call.url.startsWith("https://api.github.com/repos/")); assert.equal(call.options.credentials, "omit"); assert.equal(Object.hasOwn(call.options.headers, "Authorization"), false); }
-  const form = {name: "우리 마을", kind: "town", summary: "이웃과 책을 나누는 게임", repository: repo, parent: "https://github.com/additional/tools", attribution: "Original authors retained; asset rights still need review.", route: "external", deployment: "https://games.example.com/town/", credit: "친구"};
+  const form = {name: "우리 마을", kind: "town", summary: "이웃과 책을 나누는 게임", repository: repo, parent: "https://github.com/additional/tools", attribution: "Original authors retained; asset rights still need review.", route: "external", deployment: "https://games.example.com/town/", credit: "친구", realPlace: true, placeName: "공개된 실제 장소", latitude: "37.4599", longitude: "126.9519", references: "https://www.openstreetmap.org/#map=17/37.4599/126.9519"};
   const draft = R.manifest(form, source, "2026-12-04T00:00:00.000Z");
+  assert.equal(draft.kind, "village");
+  assert.equal(draft.schema_version, 2); assert.equal(draft.basis, "real-place"); assert.equal(draft.dimension, undefined);
+  assert.equal(draft.geography.latitude, 37.4599); assert.equal(draft.geography.verification, "unverified"); assert.equal(draft.review.geography, "pending"); assert.equal(draft.review.dimension, undefined);
+  for (const kind of ["fictional", "fantasy", "imaginary"]) rejected(() => R.manifest({...form, kind}, source), "realplace");
+  rejected(() => R.manifest({...form, realPlace: false}, source), "realplace");
+  for (const patch of [{placeName: ""}, {latitude: ""}, {latitude: "91"}, {longitude: "181"}, {latitude: "Infinity"}, {references: ""}, {references: "http://maps.example.com"}, {references: "https://maps.example.com/#token=abc"}, {references: "https://www.openstreetmap.org/#map=23/37/127"}, {references: "https://www.openstreetmap.org/#map=17/91/127"}, {references: "https://localhost/map"}]) rejected(() => R.manifest({...form, ...patch}, source), "geography");
+  const zero = R.manifest({...form, latitude: 0, longitude: 0}, source); assert.equal(zero.geography.latitude, 0);
+  rejected(() => R.manifest({...form, repository: "https://github.com/yj-yu/univ-rpg"}, {...source, repository: "https://github.com/yj-yu/univ-rpg"}), "independent");
+  const legacy = {...draft, schema_version: 1}; delete legacy.geography; delete legacy.basis; delete legacy.dimension;
+  assert.ok(R.proposal(legacy).includes("legacy intake")); assert.equal(legacy.geography, undefined, "legacy receipts must not be silently upgraded");
+  for (const [input, expected] of [["town", "village"], ["city", "city"], ["nature", "nature"], ["memory", "memory"], ["__proto__", "other"]]) {
+    assert.equal(R.normalizeKind(input), expected);
+    assert.equal(R.manifest({...form, kind: input}, source).kind, expected);
+  }
   assert.equal(draft.source.commit, sha); assert.equal(draft.source.parent_repository, source.parentRepository); assert.equal(draft.source.additional_source, form.parent); assert.equal(draft.source.license.spdx, "MIT");
   assert.equal(draft.source.verification, "public-metadata-only"); assert.equal(draft.deployment.verification, "not-tested"); assert.equal(draft.review.publication, "not-approved"); assert.equal(draft.registration.status, "pending-review");
   assert.ok(R.proposal(draft).includes("Original authors retained")); assert.ok(R.proposal(draft).includes("code was not run or audited"));
@@ -48,5 +62,5 @@ for (const url of ["http://games.example.com", "https://localhost/game", "https:
   await assert.rejects(R.readRepository(repo, async () => ({ok: true, json: async () => ({private: true, default_branch: "main"})})), error => error.code === "source");
   const badCommit = async (url, options) => url.includes("/commits/") ? {ok: true, json: async () => ({sha: "not-a-commit"})} : fetcher(url, options);
   await assert.rejects(R.readRepository(repo, badCommit), error => error.code === "source");
-  console.log("PASS registration: public URL constraints, fixed GitHub API requests, pinned provenance, license unknown handling, pending review, stale source rejection and bounded issue links");
+  console.log("PASS registration: real-place declarations, actual geography references, safe legacy receipts, public URL constraints, fixed GitHub API requests, pinned provenance, license unknown handling, pending review, stale source rejection and bounded issue links");
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -25,6 +25,9 @@
       verified: L("현재 입력한 저장소를 먼저 확인해 주세요. 확인한 커밋이 제안에 함께 기록돼요.", "Check the current repository first. Its verified commit will be recorded in your proposal."),
       required: L("세계 이름과 게임 소개를 입력해 주세요.", "Enter a world name and a description of the game."),
       credit: L("공개 이름은 글자, 숫자, 밑줄과 붙임표로 1~32자까지 적어 주세요. 공백은 빼 주세요.", "Use 1–32 letters, numbers, underscores or hyphens for public credit, without spaces."),
+      realplace: L("실제 장소를 가상 세계로 재현하는 프로젝트만 등록할 수 있어요. 장소와 구현 범위를 확인해 주세요.", "Registration is for real-place virtual-world projects. Confirm the location and implementation scope."),
+      geography: L("실제 위치명, 유효한 위도와 경도, 공개 지도 주소를 확인해 주세요. 위치 근거는 HTTPS로 한 줄에 하나씩 적어요.", "Check the place name, valid latitude and longitude, and public HTTPS map references, one per line."),
+      independent: L("허브 자체가 아닌 해당 실제 장소의 독립 저장소를 입력해 주세요.", "Enter the real place’s own repository, rather than the hub repository."),
       source: L("저장소 응답 형식을 확인할 수 없어요. 잠시 뒤 다시 시도해 주세요.", "The repository response could not be validated. Please try again later.")
     }[error.code || error.message] || L("처리하지 못했어요. 입력 내용을 확인한 뒤 다시 시도해 주세요.", "This could not be completed. Check the fields and try again."));
     function invalidateDraft() { draft = null; $("registration-preview").hidden = true; $("reg-consent").checked = false; $("reg-open-issue").disabled = true; }
@@ -83,7 +86,7 @@
       event.preventDefault();
       if (composing) return;
       try {
-        const form = {name: $("reg-name").value, kind: $("reg-kind").value, summary: $("reg-summary").value, repository: $("reg-repository").value, parent: $("reg-parent").value, attribution: $("reg-attribution").value, route: route(), deployment: $("reg-deployment").value, credit: $("reg-credit").value};
+        const form = {name: $("reg-name").value, kind: $("reg-kind").value, summary: $("reg-summary").value, repository: $("reg-repository").value, parent: $("reg-parent").value, attribution: $("reg-attribution").value, route: route(), deployment: $("reg-deployment").value, credit: $("reg-credit").value, placeName: $("reg-place").value, latitude: $("reg-latitude").value, longitude: $("reg-longitude").value, references: $("reg-geography").value, realPlace: $("reg-real-place").checked};
         draft = R.manifest(form, source);
         $("reg-preview-text").textContent = R.proposal(draft, false, lang);
         $("reg-manifest").textContent = JSON.stringify(draft, null, 2);
@@ -91,7 +94,7 @@
         $("reg-preview-title").tabIndex = -1; $("reg-preview-title").focus();
         $("registration-preview").scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start"});
         status(L("초안을 만들었어요. 아직 어디에도 제출하지 않았어요.", "Your draft is ready. It has not been submitted anywhere."));
-      } catch (error) { status(errorText(error), true); const code = error.code || error.message; if (code === "verified") $("reg-check").focus(); if (code === "credit") $("reg-credit").focus(); }
+      } catch (error) { status(errorText(error), true); const code = error.code || error.message; if (code === "verified") $("reg-check").focus(); if (code === "credit") $("reg-credit").focus(); if (code === "geography") $("reg-place").focus(); if (code === "realplace") $("reg-real-place").focus(); }
     };
     $("reg-consent").onchange = () => { $("reg-open-issue").disabled = !draft || !$("reg-consent").checked; };
     $("reg-download").onclick = () => {
@@ -111,13 +114,14 @@
       status(invitation.shortened ? L("긴 제안은 요약해서 넘겨요. 전체 내용은 복사하거나 등록 명세를 내려받아 GitHub 화면에 첨부해 주세요. 최종 제출은 그 화면에서 해요.", "A shorter version is passed to GitHub. Copy the full proposal or attach the downloaded manifest there, then submit on GitHub.") : L("GitHub 화면에서 내용을 확인하고 제출해야 접수돼요.", "Review and submit on GitHub to finish sending your proposal."));
     };
     function translate() {
-      document.documentElement.lang = lang; document.title = L("내 RPG 등록하기 | 에타버스", "Register my RPG | ETAVERSE");
+      document.documentElement.lang = lang; document.title = L("실제 장소의 가상 세계 등록 | 에타버스", "Register a real-place virtual world | ETAVERSE");
       document.querySelectorAll("[data-ko][data-en]").forEach(node => { node.textContent = node.dataset[lang]; });
       $("registration-lang").textContent = lang === "ko" ? "EN" : "한국어";
       $("registration-lang").setAttribute("aria-label", L("영어로 바꾸기", "Switch to Korean"));
       $("registration-nav").setAttribute("aria-label", L("등록 메뉴", "Registration menu"));
-      $("reg-name").placeholder = L("느린빛 마을 RPG", "Little Lantern Town RPG");
-      $("reg-summary").placeholder = L("오래된 골목을 걸으며 이웃의 부탁을 들어주는 짧은 RPG예요.", "A short RPG about walking old lanes and helping neighbors.");
+      $("reg-name").placeholder = L("실제 장소의 가상 공간 프로젝트", "A virtual-world project of a real place");
+      $("reg-place").placeholder = L("예: 서울 관악구 서울대학교 관악캠퍼스", "For example: Seoul National University, Gwanak, Seoul");
+      $("reg-summary").placeholder = L("실제 지도와 사진을 바탕으로 우리 동네의 길과 건물을 돌아볼 수 있어요.", "Explore real neighborhood streets and buildings recreated from maps and photos.");
       $("reg-attribution").placeholder = L("원저작자, 별도 허락, 에셋과 음악의 출처를 알려 주세요.", "List original authors, additional permission, and asset or music sources.");
       document.querySelectorAll("[data-local-link]").forEach(a => { const url = new URL(a.href); url.searchParams.set("lang", lang); a.href = url.href; });
       showSource(); updateRoute();
@@ -125,12 +129,19 @@
       if (controller && $("reg-check").disabled) $("reg-check").textContent = L("확인 중…", "Checking…");
     }
     $("registration-lang").onclick = () => { lang = lang === "ko" ? "en" : "ko"; try { window.localStorage.setItem("univ.lang", lang); } catch (_) {} const url = new URL(window.location.href); url.searchParams.set("lang", lang); window.history.replaceState(null, "", url.href); translate(); status(L("한국어로 바꿨어요.", "Switched to English.")); };
+    if (query.has("kind")) $("reg-kind").value = R.normalizeKind(query.get("kind"));
     translate();
   }
 })(typeof window !== "undefined" ? window : null, function () {
   "use strict";
   const clean = (value, limit) => typeof value === "string" ? [...value.replace(/[\p{C}<>]/gu, "").trim()].slice(0, limit).join("") : "";
   const fail = code => { const error = new Error(code); error.code = code; throw error; };
+  const kinds = Object.freeze(["campus", "village", "city", "nature", "school", "company", "military", "memory", "other"]);
+  function normalizeKind(value) {
+    const aliases = {town: "village"};
+    const kind = Object.hasOwn(aliases, value) ? aliases[value] : value;
+    return kinds.includes(kind) ? kind : "other";
+  }
   function repositoryURL(value) {
     let url;
     try { url = new URL(String(value || "").trim()); } catch (_) { return fail("repository"); }
@@ -149,6 +160,25 @@
     if (!/^(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z][a-z\d-]{1,62}$/i.test(host) || /(?:^|\.)(?:localhost|local|internal|lan|home|corp|test|invalid|onion)$/.test(host)) return fail("deployment");
     for (const key of url.searchParams.keys()) if (/(?:token|auth|password|passwd|secret|credential|session|signature|api[_-]?key|access[_-]?key|^key$|^jwt$|^sig$|^code$)/i.test(key)) return fail("deployment");
     return url.href;
+  }
+  function publicReferenceURL(value) {
+    let url; try { url = new URL(String(value || "").trim()); } catch (_) { return fail("geography"); }
+    const fragment = url.hash; url.hash = "";
+    let base; try { base = publicGameURL(url.href); } catch (_) { return fail("geography"); }
+    if (fragment) {
+      const match = /^#map=(\d{1,2})\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(fragment);
+      if (!["openstreetmap.org", "www.openstreetmap.org"].includes(url.hostname) || !match || Number(match[1]) > 22 || Math.abs(Number(match[2])) > 90 || Math.abs(Number(match[3])) > 180) return fail("geography");
+    }
+    return base + fragment;
+  }
+  function geography(form) {
+    const placeName = clean(form.placeName, 180), decimal = value => typeof value === "number" ? value : /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(String(value || "").trim()) ? Number(value) : NaN;
+    const latitude = decimal(form.latitude), longitude = decimal(form.longitude);
+    const values = Array.isArray(form.references) ? form.references : typeof form.references === "string" ? form.references.split(/\r?\n/) : [];
+    const references = values.filter(value => typeof value === "string" && value.trim());
+    if (!placeName || !Number.isFinite(latitude) || Math.abs(latitude) > 90 || !Number.isFinite(longitude) || Math.abs(longitude) > 180 || references.length < 1 || references.length > 12) return fail("geography");
+    const referenceUrls = [...new Set(references.map(publicReferenceURL))];
+    return {placeName, latitude, longitude, referenceUrls, verification: "unverified"};
   }
   async function readRepository(repository, fetcher, signal) {
     const normalized = repositoryURL(repository), full = normalized.slice("https://github.com/".length);
@@ -183,19 +213,22 @@
     const name = clean(form.name, 80), summary = clean(form.summary, 400), credit = clean(form.credit, 32);
     if (!name || !summary) return fail("required");
     if (credit && !/^[\p{L}\p{N}_-]{1,32}$/u.test(credit)) return fail("credit");
+    if (form.realPlace !== true || ["fictional", "imaginary", "fantasy"].includes(form.kind)) return fail("realplace");
+    const location = geography(form);
     const repository = repositoryURL(form.repository);
+    if (repository.toLowerCase() === "https://github.com/yj-yu/univ-rpg") return fail("independent");
     if (!source || source.repository !== repository || !/^[a-f\d]{40}$/i.test(source.commit || "")) return fail("verified");
     const route = form.route === "external" ? "external" : form.route === "reviewed-fork" ? "reviewed-fork" : fail("required");
     const deployment = form.deployment?.trim() ? publicGameURL(form.deployment) : route === "external" ? fail("deployment") : null;
-    const kind = ["town", "campus", "school", "company", "military", "fantasy", "other"].includes(form.kind) ? form.kind : "other";
+    const kind = normalizeKind(form.kind);
     const additionalParent = form.parent?.trim() ? repositoryURL(form.parent) : null;
     return {
-      schema_version: 1, type: "etaverse-world-registration", created_at: now, title: name, kind, summary,
+      schema_version: 2, type: "etaverse-world-registration", created_at: now, title: name, kind, summary, basis: "real-place", geography: location,
       registration: {route, status: "pending-review"},
       source: {repository, commit: source.commit, default_branch: source.branch, repository_owner: source.owner, fork: source.fork, parent_repository: source.parentRepository, additional_source: additionalParent, license: {...source.license}, attribution_note: clean(form.attribution, 400), checked_at: source.checkedAt, verification: "public-metadata-only"},
       deployment: {url: deployment, verification: "not-tested"},
       credit: {name: credit || null, consent: !!credit},
-      review: {decision: "pending", source: "pending", rights: "pending", content: "pending", security: "pending", playability: "pending", publication: "not-approved"}
+      review: {decision: "pending", source: "pending", geography: "pending", rights: "pending", content: "pending", security: "pending", playability: "pending", publication: "not-approved"}
     };
   }
   function proposal(draft, compact = false, lang = "en") {
@@ -203,6 +236,10 @@
     return [
       L("세계: ", "World: ") + draft.title, L("종류: ", "Kind: ") + draft.kind, L("연결 요청: ", "Request: ") + draft.registration.route,
       L("게임 소개: ", "Summary: ") + shorten(draft.summary, 100), "",
+      L("실제 장소: ", "Real place: ") + (draft.geography?.placeName || L("이전 접수: 위치 근거 추가 필요", "Legacy intake: location evidence needed")),
+      L("위도, 경도: ", "Latitude, longitude: ") + (draft.geography ? draft.geography.latitude + ", " + draft.geography.longitude : L("미확인", "Unverified")),
+      L("위치 근거: ", "Location references: ") + (Array.isArray(draft.geography?.referenceUrls) ? draft.geography.referenceUrls.join("\n") : L("미확인", "Unverified")),
+      draft.schema_version === 2 ? L("실제 위치와 가상 공간 구현은 제작자의 설명이며 별도 검토 전입니다.", "Real-place location and virtual reconstruction are creator declarations, pending independent review.") : L("이전 형식의 접수 기록입니다. 실제 위치와 가상 공간 구현을 새 기준으로 확인해야 합니다.", "This is a legacy intake. Real location and virtual reconstruction need review under the new criteria."), "",
       L("코드 저장소: ", "Source repository: ") + source.repository, L("고정한 커밋: ", "Pinned commit: ") + source.commit,
       L("확인된 포크 원본: ", "Original fork parent: ") + (source.parent_repository || L("없음", "None detected")),
       L("추가 기반 저장소: ", "Additional source: ") + (source.additional_source || L("미작성", "Not provided")),
@@ -223,5 +260,5 @@
     if (url.length > 7600) url = build(["Source: " + draft.source.repository, "Commit: " + draft.source.commit, "Request: " + draft.registration.route, "Pending review. Please paste the full copied proposal or attach etaverse-registration.json before submitting. Metadata lookup does not verify code safety or gameplay."].join("\n"));
     return {url, shortened};
   }
-  return {repositoryURL, publicGameURL, readRepository, manifest, proposal, issueURL};
+  return {kinds, normalizeKind, repositoryURL, publicGameURL, publicReferenceURL, geography, readRepository, manifest, proposal, issueURL};
 });

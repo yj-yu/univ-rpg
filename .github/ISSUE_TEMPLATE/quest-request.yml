@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        사연의 주인공과 저작자의 동의를 확인해 주세요. 실명 대신 가상의 인물과 장소를 사용할 수 있습니다.
-        Check consent from the people and authors involved. Fictional characters and places are welcome.
+        사연의 주인공과 저작자의 동의를 확인해 주세요. 실제 장소를 바탕으로 한 이야기이며, 실명 대신 허구의 인물을 사용할 수 있습니다.
+        Check consent from the people and authors involved. Use a real place as the setting; fictional characters can protect people’s privacy.
         공개된 블로그라고 해서 재사용이 허용되는 것은 아닙니다. 원문 링크, 작성자, 인용 또는 각색 허용 범위를 적어 주세요.
         A public blog is not automatically reusable. Include its source, author and permission to quote or adapt.
   - type: input

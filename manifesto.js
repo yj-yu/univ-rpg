@@ -14,7 +14,7 @@
     for (const row of text) row.node.textContent = row[lang];
     for (const row of labels) row.node.setAttribute("aria-label", row[lang]);
     for (const row of links) { const url = new URL(row.href, location.href); url.searchParams.set("lang", lang); row.node.href = url.href; }
-    description.content = lang === "en" ? "Build your town, memories and games with AI. Travel between worlds and discover the stories and play of the people who live there." : koreanDescription;
+    description.content = lang === "en" ? "Build real campuses, neighborhoods and cities as virtual worlds. Connect their independent open-source repositories and explore the places people know." : koreanDescription;
     button.textContent = lang === "en" ? "한국어" : "EN";
     button.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
   }

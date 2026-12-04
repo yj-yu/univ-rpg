@@ -28,10 +28,6 @@
     worldsTitle: ["어디로 놀러 갈까요?", "Where shall we go next?"],
     worldsIntro: ["지금 즐길 수 있는 세계에서 시작해, 다음 세계의 주인공이 되어 보세요.", "Start with a world you can play today. Then help create the next one."],
     readVision: ["프로젝트 철학 읽기", "Read our vision"],
-    playableDemo: ["지금 플레이 / 작은 마을 체험", "PLAY NOW / A SMALL TOWN DEMO"],
-    townTitle: ["기억이 자라는 마을", "A town of memories"],
-    townDesc: ["작은 책방과 정원을 놓고, 이웃의 이야기를 만나 보세요. 직접 이름 지은 마을에서 시작하는 편안한 타이쿤.", "Build a bookshop or a garden and meet your neighbors. A gentle tycoon in a town you name yourself."],
-    playTown: ["내 마을에서 놀기", "Play in your town"],
     campusWorlds: ["지금 탐험 / 캠퍼스 RPG", "EXPLORE NOW / CAMPUS RPGS"],
     campusCollection: ["익숙한 캠퍼스, 새로운 모험", "Familiar campuses, new adventures"],
     campusCollectionDesc: ["학교마다 다른 장소와 문화, 친구와 함께하는 놀이. 지도를 열고 다음 여행을 골라 보세요.", "Distinct places, campus cultures and games with friends. Open the map and choose your next visit."],
@@ -43,8 +39,6 @@
     typeCompanyDesc: ["함께 일하고 성장하는 세계", "Work and grow together"],
     typeMilitary: ["군 생활의 추억", "Service memories"],
     typeMilitaryDesc: ["우정과 공개 가능한 이야기", "Friendship and shareable stories"],
-    typeImaginary: ["상상 속 세계", "Imaginary worlds"],
-    typeImaginaryDesc: ["우주, 판타지와 새로운 놀이", "Space, fantasy and new kinds of play"],
     typesNote: ["위 장소들은 제작 요청의 출발점입니다. 아직 만들어지지 않은 세계는 자료와 제안을 받아 함께 개발해요.", "These categories are starting points for requests. New worlds are built together after their references and proposals are reviewed."],
     createTitle: ["소중한 기억 하나면\n시작할 수 있어요.", "One cherished memory\nis a place to begin."],
     createIntro: ["사진, 사연과 블로그, 게임 아이디어, AI로 만든 코드. 당신이 건넨 재료를 함께 살펴보고 작은 플레이 가능한 경험으로 키웁니다.", "Photographs, memories, blogs, game ideas and AI-assisted code. Together we turn your contribution into a small playable experience."],
@@ -56,7 +50,7 @@
     pathCode: ["내 코드와 게임 등록", "Register your code and game"],
     pathCodeDesc: ["저장소, 원작자와 검토할 버전을 확인해 사본이나 게임 주소를 연결해요.", "Submit a repository, original authors and a pinned version for a reviewed copy or game link."],
     pathEditor: ["찍고, 표시하고, 고치기 요청", "Capture, mark and request a change"],
-    pathEditorDesc: ["KAIST 게임 에디터에서 수정할 장면과 지점을 남겨요.", "Use the KAIST editor to show the scene and point you want changed."],
+    pathEditorDesc: ["지원 게임의 에디터에서 장면을 찍고 바꿀 점을 말로 남겨요.", "In a supported game editor, capture a scene and describe what to change."],
     safeTitle: ["재미있게, 누구에게나 다정하게.", "Fun worlds, kind to everyone."],
     safeDesc: ["사람을 비하하거나 해치는 제안은 반영하지 않아요. AI와 관리자가 안전한 부분을 살리고, 출처와 기여를 확인하며 함께 세계를 넓힙니다.", "We do not publish demeaning or harmful proposals. AI and maintainers develop the safe parts while preserving sources and credit."],
     safetyGuide: ["AI와 기여자의 약속", "Our AI and contributor guidelines"],
@@ -119,13 +113,13 @@
     logoSources: ["학교 로고 출처 및 이용 조건", "University logo sources and terms"],
     submitIdea: ["사진과 건의 보내기","Share a photo or idea"],
     worldGenre: ["OPEN RPG / COMMUNITY WORLD", "OPEN RPG / COMMUNITY WORLD"],
-    creditNote: ["사진 20장으로 장소를 제안하고, 사연으로 퀘스트를 만들고, AI로 고친 코드를 나눠 주세요. 누구나 자기 방식으로 기여할 수 있어요.", "Propose a place with 20 photos, turn a memory into a quest, or share code you made with AI. Everyone has a way to contribute."],
+    creditNote: ["사진, 지도, 이야기, 코드. 잘 아는 곳에서 시작하세요.", "Photos, maps, stories and code. Start with a place you know."],
     title: ["에타버스","ETAVERSE"],
     navCampus: ["캠퍼스", "Campuses"], navAdd: ["우리 학교 추가하기","Add your school"],
     passport: ["캠퍼스 여권", "Campus Passport"], passCover: ["CAMPUS PASSPORT", "CAMPUS PASSPORT"],
     eyebrow: ["EVERY PLACE HAS A STORY", "EVERY PLACE HAS A STORY"],
-    h1a: ["내가 살던 곳이 세계가 되고,", "The places we know become worlds."], h1b: ["우리의 이야기가 게임이 된다.", "Our stories become games."],
-    lead: ["모두가 AI와 함께 만드는 오픈 RPG. 캠퍼스에서 우리 마을과 도시까지, 세상을 여행하듯 서로의 장소를 방문하고 그곳 사람들의 기억과 게임을 플레이합니다.", "An open RPG we build together with AI. From campuses to hometowns and cities, travel through each other’s places and play the stories and games of the people who live there."],
+    h1a: ["우리가 함께 만드는 세계", "Worlds we make together."], h1b: ["실제 장소를,\n함께 걷는 가상 세계로.", "Real places.\nA virtual world we build together."],
+    lead: ["내가 다니는 캠퍼스, 살던 마을, 익숙한 거리. 실제 위치와 모습을 바탕으로 가상 공간을 만들고, 서로의 장소를 여행합니다.", "Your campus, your hometown, a familiar street. Build virtual places from real locations and details, then explore what others have made."],
     browse: ["세계 탐험하기", "Explore the worlds"], contribute: ["기여하기","Contribute"], github: ["오픈소스 살펴보기","Explore the source"],
     random: ["랜덤 캠퍼스","Random campus"],
     randomReady: ["배포 확인된 캠퍼스 중 무작위 방문","Visit a random campus with a confirmed deployment"],
@@ -176,7 +170,7 @@
     j1t: ["당신의 방식으로 기여하기", "Contribute in your own way"], j1: ["사진, 사연과 블로그, AI로 만든 코드, 번역과 버그 재현까지. 출처와 이용 허락을 함께 남겨 주세요.", "Share photos, stories, blogs, AI-assisted code, translations or reproducible bugs. Include sources and permission."],
     j2t: ["안전하게 검토하고 만들기", "Review and build with care"], j2: ["AI와 관리자가 전체 수용, 안전한 부분 수용 또는 거절로 검토하고, 실제 플레이와 기존 세계의 호환성을 확인합니다.", "AI and maintainers may accept, adapt safe parts, or decline. Accepted changes are checked for playability and compatibility."],
     j3t: ["반영 기록, 명예의 전당과 인증서", "Implementation, recognition and certificates"], j3: ["원본 제안, 관리자 확인, 반영 커밋과 공개 이름 동의가 연결되면 명예의 전당과 기여 인증서에서 확인할 수 있어요.", "A proposal, maintainer approval, implementation evidence and public credit consent form a record you can verify in the hall and certificate."],
-    foot1: ["에타버스는 모두가 AI와 함께 자기 장소, 이야기와 놀이를 만드는 비공식 오픈 RPG 프로젝트입니다. 각 기관을 대표하지 않으며 학교 로고는 식별 목적으로 사용합니다.", "ETAVERSE is an unofficial open RPG project where everyone can build places, stories and games with AI. It represents no institution; school logos are used for identification."],
+    foot1: ["에타버스는 실제 장소를 함께 가상 세계로 만드는 비공식 오픈소스 프로젝트입니다. 각 기관을 대표하지 않으며 학교 로고는 식별 목적으로 사용합니다.", "ETAVERSE is an unofficial open-source project for building virtual worlds from real places. It represents no institution; school logos are used for identification."],
     foot2: ["캠퍼스 지도 © OpenStreetMap contributors (ODbL). 전국 지도 Natural Earth. 현황은 GitHub에서 한 시간마다 모읍니다.", "Campus maps © OpenStreetMap contributors (ODbL). Country map from Natural Earth. Status is collected from GitHub every hour."],
     pName: ["이름 (12자)", "Name (12 chars)"], pColor: ["색", "Color"], stamps: ["방문 도장", "Stamps"], done: ["닫기", "Close"],
     stampVisited: ["방문함", "Visited"], stampUnvisited: ["미방문", "Not visited"], customColor: ["직접 색 선택", "Custom color"],
@@ -793,7 +787,7 @@
   window.addEventListener("pageshow", function () { if (games.length) redrawLive(); });
 
   /* ---------- 데이터 ---------- */
-  function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
+  function getJSON(u) { var controller = new AbortController(), timer = setTimeout(function () { controller.abort(); }, 12000); return fetch(u, { cache: "no-cache", signal: controller.signal }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }).finally(function () { clearTimeout(timer); }); }
   function cached(key, ms, url) {
     var c = null; try { c = JSON.parse(store.get(key) || "null"); } catch (e) {}
     if (c && Date.now() - c.t < ms) return Promise.resolve(c.d);
@@ -959,7 +953,9 @@
     drawFriends(); open();
   }
 
-  Promise.all([getJSON("games.json"), getJSON("korea.json").catch(function () { return null; }), getJSON("status.json").catch(function () { return null; })]).then(function (r) {
+  var hubData = Promise.all([getJSON("games.json"), getJSON("korea.json").catch(function () { return null; }), getJSON("status.json").catch(function () { return null; })]);
+  window.EtaverseHubData = hubData;
+  hubData.then(function (r) {
     games = r[0].games; owner = r[0].owner || owner; hubRepo = r[0].hub || hubRepo; geo = r[1];
     curatedNews=Array.isArray(r[0].news)?r[0].news:[];
     if (r[2]) { status = r[2].repos || {}; workshop = r[2].workshop || null; window.__generated = /^\d{4}-/.test(r[2].generated) ? r[2].generated : null; }
