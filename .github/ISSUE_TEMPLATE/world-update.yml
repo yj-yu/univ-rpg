@@ -1,5 +1,5 @@
 name: "에타버스 사진 및 건의 / World update"
-description: "캠퍼스 사진, 지도 수정, 건물과 게임 콘텐츠를 제안합니다."
+description: "장소 사진, 지도 수정, 추억과 게임 콘텐츠를 제안합니다. / Suggest changes to places, stories and gameplay."
 title: "[World update] "
 body:
   - type: markdown
@@ -7,12 +7,13 @@ body:
       value: |
         에타버스에 기여해 주셔서 감사합니다. 이 이슈는 공개됩니다.
         직접 촬영하거나 공유할 권한이 있는 사진만 첨부해 주세요. 얼굴, 차량번호, 개인정보, 비공개 공간이 노출된 자료는 제외해 주세요.
-        AI 관리자는 자료를 검토하며 모든 제안의 반영을 보장하지 않습니다.
+        AI와 관리자는 전체 수용, 안전한 부분 수용 또는 거절로 검토하며 모든 제안의 반영을 보장하지 않습니다.
+        This issue is public. Share only permitted material without private or sensitive details. AI and maintainers may accept, adapt safe parts or decline.
   - type: input
     id: campus
     attributes:
-      label: "학교 및 캠퍼스 / Campus"
-      placeholder: "예: 서울대학교 관악캠퍼스"
+      label: "세계 및 장소 / World and place"
+      placeholder: "예: KAIST RPG, 우리 마을 / KAIST RPG, our town"
     validations:
       required: true
   - type: textarea
@@ -27,7 +28,7 @@ body:
     id: credit_name
     attributes:
       label: "공개 기여자 이름 (선택) / Credit name (optional)"
-      description: "실제 반영된 경우 이 이름으로 크레딧에 표기하는 데 동의하면 작성해 주세요. 비워 두면 별도의 이름을 표시하지 않습니다."
+      description: "반영된 기여의 크레딧, 명예의 전당, 인증서에 이 이름을 공개하는 데 동의하면 작성해 주세요. / Fill only if you consent to public credit in the hall and certificate."
       placeholder: "닉네임 또는 GitHub 사용자명"
     validations:
       required: false

@@ -1,0 +1,43 @@
+name: "다양한 기여와 인증 / Contribution and credit"
+description: "AI로 고친 코드, 사연, 블로그, 번역, 사진, 테스트와 놀이 방식을 기여합니다. / Contribute code, stories, references, translations or testing."
+title: "[Contribution] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "기여 종류 / Contribution type"
+      options:
+        - "코드와 AI 개발 / Code and AI-assisted development"
+        - "사연과 블로그 / Stories and blogs"
+        - "사진과 장소 조사 / Photos and place research"
+        - "퀘스트와 게임 방식 / Quests and game mechanics"
+        - "번역과 접근성 / Translation and accessibility"
+        - "버그 재현과 플레이 테스트 / Bug reports and playtesting"
+    validations:
+      required: true
+  - type: input
+    id: world_name
+    attributes:
+      label: "세계 및 장소 / World and place"
+      placeholder: "예: 에타버스 허브, KAIST RPG, 새 마을 / Hub, KAIST RPG, a new town"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "기여 내용과 근거 / Contribution and evidence"
+      description: "무엇이 좋아지는지, PR/커밋/원문 링크, 검증 방법, 자료 이용 권한과 AI 사용 범위를 적어 주세요. / Describe the benefit, PR or source links, verification, permissions and AI assistance."
+    validations:
+      required: true
+  - type: input
+    id: credit_name
+    attributes:
+      label: "공개 기여자 이름 (선택) / Credit name (optional)"
+      description: "반영된 기여의 크레딧, 명예의 전당, 인증서에 이 이름을 공개하는 데 동의하면 작성해 주세요. / Fill only if you consent to public credit in the hall and certificate."
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: "공개 기여 확인 / Public contribution"
+      options:
+        - label: "원작자와 출처를 밝히고 이용 허락을 확인했으며, 악성 코드, 개인정보, 비하나 악의적 내용을 포함하지 않았습니다. / I credited original authors, checked permissions, and excluded malicious code, private information, hate and harmful content."
+          required: true

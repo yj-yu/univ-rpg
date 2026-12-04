@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {contributionRecord} from "../tools/contributions.mjs";
+const issue={number:12,title:"[Contribution] unreviewed user title",body:"private narrative",state:"open",labels:[]};
+assert.equal(contributionRecord(issue).type,"contribution");
+assert.equal(contributionRecord({...issue,title:"[Game registration] example"}).type,"game");
+assert.equal(contributionRecord({...issue,pull_request:{}}),null);
+assert.equal(contributionRecord({...issue,title:"unrelated"}),null);
+const done=contributionRecord({...issue,state:"closed",labels:[{name:"world-implemented"}]});assert.equal(done.stage,"done");assert.equal(done.verificationCandidate,true);assert.equal(done.title,"");assert.equal(done.credit,"");
+for(const label of ["world-rejected","contribution-rejected","credit-revoked"])assert.equal(contributionRecord({...issue,state:"closed",labels:[{name:"world-implemented"},{name:label}]}).stage,"closed");
+assert.equal(contributionRecord({...issue,state:"closed",state_reason:"not_planned",labels:[{name:"world-implemented"}]}).stage,"closed");
+assert.equal(contributionRecord({...issue,title:"custom",labels:[{name:"quest-request"},{name:"world-review"}]}).stage,"review");
+console.log("PASS contribution activity: diverse request kinds, rejection, privacy and unverified credit boundaries");

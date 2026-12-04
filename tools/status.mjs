@@ -1,6 +1,7 @@
 // tools/status.mjs: 각 게임 저장소의 오픈소스 현황을 모아 status.json 으로 쓴다.
 // GitHub Actions 에서 GITHUB_TOKEN 으로 돈다(배포 때, 그리고 한 시간마다). 손으로: GITHUB_TOKEN=... node tools/status.mjs
 import fs from "node:fs";
+import {contributionRecord} from "./contributions.mjs";
 const cfg = JSON.parse(fs.readFileSync(new URL("../games.json", import.meta.url)));
 const H = { "accept": "application/vnd.github+json", "user-agent": "univ-rpg-status" };
 if (process.env.GITHUB_TOKEN) H.authorization = "Bearer " + process.env.GITHUB_TOKEN;
@@ -57,12 +58,8 @@ try {
   for (let page=1;page<=3;page++) {
     const res = await gh("repos/" + full + "/issues?state=all&sort=updated&direction=desc&per_page=100&page=" + page);
     for (const it of res.body) {
-      const labels = (it.labels || []).map(l => l.name);
-      if (it.pull_request || !(/^\[World update\]/i.test(it.title || "") || labels.includes("world-update"))) continue;
-      const done = it.state === "closed" && it.state_reason !== "not_planned" && labels.includes("world-implemented");
-      const stage = done ? "done" : it.state === "closed" ? "closed" : labels.includes("world-review") ? "review" : "received";
-      const credit = done ? issueField(it.body,"공개 기여자 이름") : "";
-      items.push({number:it.number,stage,title:String(it.title || "").replace(/^\[World update\]\s*/i,"").slice(0,120),campus:issueField(it.body,"학교 및 캠퍼스").slice(0,80),credit:/^[\p{L}\p{N}_-]{1,32}$/u.test(credit) ? credit : ""});
+      const record=contributionRecord(it);
+      if(record)items.push(record);
     }
     if (!res.link.includes('rel="next"')) break;
     if (page===3) partial=true;

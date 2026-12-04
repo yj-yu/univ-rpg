@@ -1,1 +1,4 @@
 .logo-cache/
+dist/
+_site/
+.openai/

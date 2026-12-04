@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기여 인증서 | 에타버스</title>
+<meta name="description" content="에타버스에 반영된 사진, 이야기, 퀘스트와 코드 기여를 확인하고 기여 인증서를 간직하세요.">
+<meta name="theme-color" content="#142938">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="certificate.css?v=1">
+<script src="certificate.js?v=1" defer></script>
+</head>
+<body>
+<main class="certificate-page">
+  <header class="certificate-nav"><a href="./" class="wordmark">ETAVERSE</a><button type="button" id="certificateLang" class="quiet">EN</button></header>
+  <div class="certificate-intro">
+    <p class="eyebrow">A WORLD WE MADE TOGETHER</p>
+    <h1 data-t="title">당신이 남긴 이야기가<br>이 세계의 일부가 되었습니다.</h1>
+    <p data-t="intro">사진 한 장, 기억 한 조각, 더 편한 플레이를 위한 수정까지. 실제로 반영된 기여를 확인하고, 함께 만든 기록을 간직하세요.</p>
+  </div>
+  <section class="certificate-controls" aria-labelledby="lookupHeading">
+    <h2 id="lookupHeading" data-t="lookup">내 기여 찾아보기</h2>
+    <label for="certificateRecent" data-t="recent">최근 반영된 공개 기여</label>
+    <select id="certificateRecent" disabled><option data-t="loading">기여 기록을 불러오는 중입니다.</option></select>
+    <form id="certificateLookup">
+      <label for="certificateIssue" data-t="number">또는 제안 이슈 번호</label>
+      <div class="lookup-row"><input id="certificateIssue" type="text" inputmode="numeric" pattern="[1-9][0-9]*" required maxlength="12" autocomplete="off" aria-describedby="lookupHelp" placeholder="123"><button type="submit" class="button" id="certificateVerify" data-t="verify">기여 확인하기</button></div>
+    </form>
+    <p id="lookupHelp" class="small" data-t="lookupHelp">이름은 공개 표기에 동의한 제안에서 가져옵니다. 관리자 확인, 반영 기록과 공개 동의를 확인한 뒤 저장할 수 있습니다.</p>
+    <p id="certificateStatus" class="status" role="status" aria-live="polite" data-t="sampleStatus">아래는 디자인 미리보기입니다. 아직 발급된 인증서가 아닙니다.</p>
+  </section>
+  <div class="certificate-frame" id="certificateFrame" aria-label="기여 인증서 미리보기"></div>
+  <div class="certificate-actions">
+    <button class="button" id="certificatePrint" type="button" disabled data-t="print">인쇄 또는 PDF 저장</button>
+    <button class="button secondary" id="certificateDownload" type="button" disabled data-t="download">SVG 이미지 저장</button>
+    <button class="quiet" id="certificateSample" type="button" data-t="sample">미리보기 보기</button>
+  </div>
+  <section id="certificateProof" class="certificate-proof" hidden aria-labelledby="proofHeading">
+    <h2 id="proofHeading" data-t="proof">원본으로 확인할 수 있는 기여</h2>
+    <div class="proof-links"><a id="certificateIssueLink" target="_blank" rel="noopener" data-t="issueSource">제안과 공개 이름 동의</a><a id="certificateApprovalLink" target="_blank" rel="noopener" data-t="approvalSource">관리자의 반영 확인</a><a id="certificateEvidenceLink" target="_blank" rel="noopener" data-t="evidenceSource">반영된 코드</a><a id="certificateCorrection" target="_blank" rel="noopener" data-t="correction">정보 수정 또는 공개 철회 요청</a></div>
+    <p class="small" id="certificateChecked"></p>
+  </section>
+  <section class="certificate-guide" aria-labelledby="guideHeading">
+    <h2 id="guideHeading" data-t="guide">어떤 기여든 첫걸음이 될 수 있어요</h2>
+    <div class="guide-grid"><article><h3 data-t="photosTitle">장소와 사진</h3><p data-t="photosBody">내 동네의 산책길, 오래된 가게와 계절의 모습. 기억할 장소를 소개해 주세요.</p></article><article><h3 data-t="storyTitle">추억과 퀘스트</h3><p data-t="storyBody">잊지 못할 하루를 작은 모험으로 바꿔 보세요. 대사, 이야기와 번역도 기여입니다.</p></article><article><h3 data-t="playTitle">플레이와 코드</h3><p data-t="playBody">불편한 점을 알려 주거나 AI와 함께 고쳐 주세요. 재현 가능한 버그 제보도 출발점이 됩니다.</p></article></div>
+    <a href="./#contribute" class="button secondary" id="certificateContribute" data-t="contribute">함께 만들기</a>
+    <p class="small" data-t="scope">이 인증서는 에타버스 커뮤니티의 기여 기록입니다. 학위나 공인 자격이 아니며, 저장한 이미지의 진위와 현재 상태는 연결된 원본 제안에서 확인할 수 있습니다.</p>
+  </section>
+  <noscript><p>인증서를 확인하려면 JavaScript가 필요합니다. JavaScript is required to verify a contribution. <a href="https://github.com/yj-yu/univ-rpg/issues">GitHub 제안 / Proposals</a></p></noscript>
+</main>
+</body>
+</html>

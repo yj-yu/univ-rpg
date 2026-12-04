@@ -1,0 +1,37 @@
+name: "추억을 퀘스트로 / Memory quest"
+description: "소중한 사연, 동네 이야기, 허락받은 블로그를 작은 모험으로 제안합니다. / Turn a memory into a quest."
+title: "[Quest request] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        사연의 주인공과 저작자의 동의를 확인해 주세요. 실명 대신 가상의 인물과 장소를 사용할 수 있습니다.
+        Check consent from the people and authors involved. Fictional characters and places are welcome.
+        공개된 블로그라고 해서 재사용이 허용되는 것은 아닙니다. 원문 링크, 작성자, 인용 또는 각색 허용 범위를 적어 주세요.
+        A public blog is not automatically reusable. Include its source, author and permission to quote or adapt.
+  - type: input
+    id: world_name
+    attributes:
+      label: "세계 및 장소 / World and place"
+      placeholder: "기존 게임 또는 새 세계 이름 / Existing game or a new world"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "이야기와 플레이 / Story and gameplay"
+      description: "사연, 가상의 등장인물, 플레이어 목표, 선택과 결말, 출처와 이용 허락을 적어 주세요. / Include the story, characters, player goal, choices, ending, sources and permission."
+    validations:
+      required: true
+  - type: input
+    id: credit_name
+    attributes:
+      label: "공개 기여자 이름 (선택) / Credit name (optional)"
+      description: "반영된 기여의 크레딧, 명예의 전당, 인증서에 이 이름을 공개하는 데 동의하면 작성해 주세요. / Fill only if you consent to public credit in the hall and certificate."
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: "자료 이용 확인 / Permission"
+      options:
+        - label: "직접 쓴 이야기이거나 각색 허락을 받았고, 실제 인물의 개인정보와 비방을 포함하지 않았습니다. / I wrote this or have adaptation permission, and excluded private information and defamation."
+          required: true

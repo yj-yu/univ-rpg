@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yj-yu.github.io/univ-rpg/world.schema.json",
+  "title": "ETAVERSE world manifest proposal v1",
+  "description": "Proposed interchange contract. A valid manifest is not proof of deployment, permission, safety or implementation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "summary", "kind", "basis", "stage", "gameModes", "capabilities"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "id": {"$ref": "#/$defs/id"},
+    "title": {"$ref": "#/$defs/localizedTitle"},
+    "summary": {"$ref": "#/$defs/localizedSummary"},
+    "kind": {"enum": ["campus", "village", "city", "school", "company", "military", "memory", "fictional", "other"]},
+    "basis": {"enum": ["real-place", "remembered-place", "fictional"]},
+    "stage": {"enum": ["proposed", "prototype", "preview", "published", "archived"]},
+    "gameModes": {"type": "array", "minItems": 1, "maxItems": 12, "uniqueItems": true, "items": {"enum": ["exploration", "story", "tycoon", "mystery", "cooperative", "minigames", "roleplay", "other"]}},
+    "entry": {
+      "type": "object", "additionalProperties": false, "required": ["url"],
+      "properties": {"url": {"$ref": "#/$defs/httpsUrl"}, "defaultEntryPoint": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9_-]+$"}}
+    },
+    "source": {"$ref": "#/$defs/source"},
+    "importedFrom": {"type": "array", "maxItems": 40, "items": {"$ref": "#/$defs/source"}},
+    "capabilities": {
+      "type": "object", "additionalProperties": false,
+      "required": ["multiplayer", "editor", "passport", "saveExport"],
+      "properties": {"multiplayer": {"type": "boolean"}, "editor": {"type": "boolean"}, "passport": {"type": "boolean"}, "saveExport": {"type": "boolean"}}
+    },
+    "save": {
+      "type": "object", "additionalProperties": false, "required": ["namespace", "version", "migrationPolicy"],
+      "properties": {
+        "namespace": {"type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "version": {"type": "integer", "minimum": 1},
+        "migrationPolicy": {"enum": ["preserve-existing", "explicit-migration"]},
+        "migrationNotes": {"$ref": "#/$defs/httpsUrl"},
+        "sharedPassportVersion": {"type": "string", "maxLength": 40}
+      },
+      "allOf": [{"if": {"properties": {"migrationPolicy": {"const": "explicit-migration"}}}, "then": {"required": ["migrationNotes"]}}]
+    },
+    "portals": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "targetWorld", "label", "mode"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"}, "targetWorld": {"$ref": "#/$defs/id"}, "label": {"$ref": "#/$defs/localizedTitle"},
+          "mode": {"enum": ["web-link", "compatible-session"]},
+          "targetEntryPoint": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9_-]+$"},
+          "compatibilityEvidence": {"$ref": "#/$defs/httpsUrl"}
+        },
+        "allOf": [{"if": {"properties": {"mode": {"const": "compatible-session"}}}, "then": {"required": ["compatibilityEvidence"]}}]
+      }
+    },
+    "references": {
+      "type": "array", "maxItems": 500,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "sourceUrl", "usageTerms"],
+        "properties": {"kind": {"enum": ["photo", "map", "story", "code", "other"]}, "sourceUrl": {"$ref": "#/$defs/httpsUrl"}, "usageTerms": {"type": "string", "minLength": 1, "maxLength": 400}, "note": {"type": "string", "maxLength": 400}, "credit": {"$ref": "#/$defs/credit"}}
+      }
+    },
+    "credits": {"type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/credit"}},
+    "review": {
+      "type": "object", "additionalProperties": false, "required": ["decision", "proposalUrl", "evidence"],
+      "properties": {
+        "decision": {"enum": ["pending", "accept", "partial", "decline"]},
+        "proposalUrl": {"$ref": "#/$defs/httpsUrl"},
+        "evidence": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"$ref": "#/$defs/httpsUrl"}},
+        "reason": {"$ref": "#/$defs/localizedSummary"},
+        "verifiedAt": {"type": "string", "format": "date-time"}
+      }
+    },
+    "extensions": {"type": "object", "maxProperties": 20}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"stage": {"const": "published"}}},
+      "then": {
+        "required": ["entry", "source", "review", "save"],
+        "properties": {"review": {"required": ["verifiedAt"], "properties": {"decision": {"enum": ["accept", "partial"]}, "evidence": {"minItems": 1}}}}
+      }
+    },
+    {
+      "if": {"properties": {"capabilities": {"properties": {"passport": {"const": true}}}}},
+      "then": {"required": ["save"], "properties": {"save": {"required": ["sharedPassportVersion"]}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "httpsUrl": {"type": "string", "format": "uri", "maxLength": 2048, "pattern": "^https://"},
+    "localizedTitle": {"type": "object", "additionalProperties": false, "required": ["ko", "en"], "properties": {"ko": {"type": "string", "minLength": 1, "maxLength": 120}, "en": {"type": "string", "minLength": 1, "maxLength": 120}}},
+    "localizedSummary": {"type": "object", "additionalProperties": false, "required": ["ko", "en"], "properties": {"ko": {"type": "string", "minLength": 1, "maxLength": 600}, "en": {"type": "string", "minLength": 1, "maxLength": 600}}},
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["repository", "revision", "integration", "license", "scope"],
+      "properties": {
+        "repository": {"$ref": "#/$defs/httpsUrl"},
+        "revision": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+        "integration": {"enum": ["original", "fork", "selective-copy", "external-link"]},
+        "license": {"type": "object", "additionalProperties": false, "required": ["identifier", "termsUrl"], "properties": {"identifier": {"type": "string", "minLength": 1, "maxLength": 100}, "termsUrl": {"$ref": "#/$defs/httpsUrl"}}},
+        "scope": {"$ref": "#/$defs/localizedSummary"}
+      }
+    },
+    "credit": {
+      "type": "object", "additionalProperties": false, "required": ["role", "evidenceUrl", "publicNameConsent"],
+      "properties": {
+        "role": {"enum": ["photos", "stories", "quests", "game-modes", "code", "translation", "accessibility", "playtesting", "review"]},
+        "displayName": {"type": "string", "minLength": 1, "maxLength": 80},
+        "evidenceUrl": {"$ref": "#/$defs/httpsUrl"},
+        "publicNameConsent": {"type": "boolean"}
+      },
+      "allOf": [{"if": {"properties": {"publicNameConsent": {"const": false}}}, "then": {"not": {"required": ["displayName"]}}}]
+    }
+  }
+}

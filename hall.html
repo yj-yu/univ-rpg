@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명예의 전당 | 에타버스</title>
+<meta name="description" content="사진, 이야기, 블로그, AI와 함께 만든 코드로 에타버스를 넓혀 온 사람들. 원본 기여를 확인하고 기여 인증서를 간직하세요.">
+<meta name="theme-color" content="#142938">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hall.css?v=1">
+<script src="certificate.js?v=1" defer></script>
+<script src="hall.js?v=1" defer></script>
+</head>
+<body>
+<main class="hall-page">
+  <header class="hall-nav"><a href="./" class="wordmark">ETAVERSE</a><div><a href="certificate.html" id="hallCertificateLink" data-t="certificate">기여 인증서</a><button type="button" id="hallLang">EN</button></div></header>
+  <section class="hall-intro">
+    <p class="eyebrow">HALL OF CONTRIBUTORS</p>
+    <h1 data-t="title">함께 세계를 만든 사람들</h1>
+    <p data-t="intro">누군가는 사진을, 누군가는 추억을, 누군가는 AI와 고친 코드를 나누었습니다. 반영된 기여와 그 뒤의 마음을 기억하는 에타버스 명예의 전당입니다.</p>
+    <div class="hall-paths" aria-label="기여 방법"><span data-t="photos">사진과 장소</span><span data-t="stories">이야기와 블로그</span><span data-t="code">AI와 코드</span><span data-t="testing">테스트와 번역</span></div>
+  </section>
+  <section class="hall-check" aria-labelledby="hallCheckHeading">
+    <div><h2 id="hallCheckHeading" data-t="checkTitle">기여의 원본부터 확인합니다</h2><p data-t="checkIntro">관리자의 반영 확인, 실제 커밋 또는 병합된 PR, 공개 이름 동의를 모두 확인한 기록만 보여 줍니다. 순위나 경쟁 없이 각자의 기여를 기념합니다.</p></div>
+    <p id="hallSummary" role="status" aria-live="polite" data-t="loading">최근 기여 목록을 불러오는 중입니다.</p>
+    <div class="hall-actions"><button id="hallVerify" class="button" type="button" disabled data-t="verify">최근 5건 확인</button><button id="hallRefresh" class="button secondary" type="button" hidden data-t="refresh">표시한 기여 다시 확인</button><button id="hallReload" class="quiet" type="button" hidden data-t="reload">목록 다시 불러오기</button></div>
+    <p id="hallCheckStatus" class="check-status" role="status" aria-live="polite" data-t="initial">아직 이름을 표시하지 않았습니다. 확인을 시작하면 원본과 연결된 기여가 나타납니다.</p>
+  </section>
+  <section class="hall-records" aria-labelledby="hallRecordsHeading">
+    <div class="records-heading"><h2 id="hallRecordsHeading" data-t="records">확인된 기여</h2><span id="hallCount" aria-live="polite" data-t="notChecked">확인 전</span></div>
+    <div id="hallGrid" class="hall-grid"></div>
+    <div id="hallEmpty" class="hall-empty"><span aria-hidden="true">✦</span><h3 data-t="emptyTitle">다음 이야기를 함께 써 주세요</h3><p data-t="emptyBody">사진, 경험과 코드가 실제 세계에 반영되면 이곳에서 기여를 확인할 수 있습니다. 아직 확인되지 않은 이름이나 예시 기여자는 전시하지 않습니다.</p></div>
+  </section>
+  <section class="hall-join" aria-labelledby="hallJoinHeading"><div><p class="eyebrow">YOUR PLACE IN THIS WORLD</p><h2 id="hallJoinHeading" data-t="joinTitle">코드를 몰라도, 나눌 이야기는 있으니까.</h2><p data-t="joinIntro">AI로 고친 기능, 누군가에게 도움이 된 글, 새 퀘스트가 된 추억. 당신에게 맞는 방식으로 참여하세요. 반영된 기여는 공개를 선택한 이름으로 기록합니다.</p></div><div class="hall-actions"><a class="button" href="./#contribute" id="hallContribute" data-t="join">기여 시작하기</a><a class="button secondary" href="certificate.html" id="hallCertificate" data-t="certificate">기여 인증서</a></div></section>
+  <footer><p data-t="limits">이곳의 확인은 GitHub에 공개된 반영 기록을 확인하는 절차입니다. 실제 신원 확인이나 공인 자격 인증이 아닙니다. 동의를 철회하거나 승인이 바뀌면 다음 원본 확인에서 전시와 발급 대상에서 제외됩니다.</p><p><a href="https://github.com/yj-yu/univ-rpg/blob/main/docs/CONTRIBUTOR-CERTIFICATES.md" target="_blank" rel="noopener" data-t="rules">기여 확인 기준</a></p><a id="hallCorrection" href="https://github.com/yj-yu/univ-rpg/issues/new" target="_blank" rel="noopener" data-t="correction">정보 수정 또는 공개 철회 요청</a></footer>
+  <noscript><p>기여 확인에는 JavaScript가 필요합니다. JavaScript is required to verify contributions. <a href="https://github.com/yj-yu/univ-rpg/issues">공개 제안 / Public proposals</a></p></noscript>
+</main>
+</body>
+</html>

@@ -19,6 +19,49 @@
   if (lang !== "en") lang = "ko";
 
   var T = {
+    workTypeUpdate:["화면과 플레이 수정","Scene and gameplay improvement"], workTypeWorld:["새 세계 제작 요청","New world request"], workTypeQuest:["추억 퀘스트","Memory quest"], workTypeContribution:["코드와 이야기 기여","Code and story contribution"], workTypeGame:["게임 등록 제안","Game registration"], workVerify:["기여 근거 확인","Verify contribution"], workHall:["이름 공개 동의와 실제 반영을 확인한 기여자는 명예의 전당에서 만날 수 있어요.","Meet contributors with verified implementation and public attribution consent in the hall."],
+    navWorlds: ["세계 탐험", "Explore"],
+    navHall: ["명예의 전당", "Hall of contributors"],
+    navCreate: ["내 세계 만들기", "Create a world"],
+    navVision: ["우리의 철학", "Our vision"],
+    registerGame: ["내 게임과 코드 등록", "Register a game"],
+    worldsTitle: ["어디로 놀러 갈까요?", "Where shall we go next?"],
+    worldsIntro: ["지금 즐길 수 있는 세계에서 시작해, 다음 세계의 주인공이 되어 보세요.", "Start with a world you can play today. Then help create the next one."],
+    readVision: ["프로젝트 철학 읽기", "Read our vision"],
+    playableDemo: ["지금 플레이 / 작은 마을 체험", "PLAY NOW / A SMALL TOWN DEMO"],
+    townTitle: ["기억이 자라는 마을", "A town of memories"],
+    townDesc: ["작은 책방과 정원을 놓고, 이웃의 이야기를 만나 보세요. 직접 이름 지은 마을에서 시작하는 편안한 타이쿤.", "Build a bookshop or a garden and meet your neighbors. A gentle tycoon in a town you name yourself."],
+    playTown: ["내 마을에서 놀기", "Play in your town"],
+    campusWorlds: ["지금 탐험 / 캠퍼스 RPG", "EXPLORE NOW / CAMPUS RPGS"],
+    campusCollection: ["익숙한 캠퍼스, 새로운 모험", "Familiar campuses, new adventures"],
+    campusCollectionDesc: ["학교마다 다른 장소와 문화, 친구와 함께하는 놀이. 지도를 열고 다음 여행을 골라 보세요.", "Distinct places, campus cultures and games with friends. Open the map and choose your next visit."],
+    typeTown: ["우리 마을", "Hometown"],
+    typeTownDesc: ["골목, 가게와 이웃의 기억", "Streets, shops and neighbors"],
+    typeSchool: ["초중고", "School days"],
+    typeSchoolDesc: ["운동장과 방과 후의 모험", "Playgrounds and after-school adventures"],
+    typeCompany: ["회사와 일터", "Workplaces"],
+    typeCompanyDesc: ["함께 일하고 성장하는 세계", "Work and grow together"],
+    typeMilitary: ["군 생활의 추억", "Service memories"],
+    typeMilitaryDesc: ["우정과 공개 가능한 이야기", "Friendship and shareable stories"],
+    typeImaginary: ["상상 속 세계", "Imaginary worlds"],
+    typeImaginaryDesc: ["우주, 판타지와 새로운 놀이", "Space, fantasy and new kinds of play"],
+    typesNote: ["위 장소들은 제작 요청의 출발점입니다. 아직 만들어지지 않은 세계는 자료와 제안을 받아 함께 개발해요.", "These categories are starting points for requests. New worlds are built together after their references and proposals are reviewed."],
+    createTitle: ["소중한 기억 하나면\n시작할 수 있어요.", "One cherished memory\nis a place to begin."],
+    createIntro: ["사진, 사연과 블로그, 게임 아이디어, AI로 만든 코드. 당신이 건넨 재료를 함께 살펴보고 작은 플레이 가능한 경험으로 키웁니다.", "Photographs, memories, blogs, game ideas and AI-assisted code. Together we turn your contribution into a small playable experience."],
+    openStudio: ["내 세계 제작실 열기", "Open the world studio"],
+    pathPhotos: ["사진 20장으로 세계 제안", "Propose a world with 20 photos"],
+    pathPhotosDesc: ["장소와 분위기를 모으고 제작 요청서를 준비해요.", "Collect places and atmosphere into a development brief."],
+    pathMemory: ["내 이야기를 퀘스트로", "Make a quest from a memory"],
+    pathMemoryDesc: ["사연, 등장인물과 선택을 적고 이야기 미리 보기를 해요.", "Write a story, characters and choices, then try a preview."],
+    pathCode: ["내 코드와 게임 등록", "Register your code and game"],
+    pathCodeDesc: ["저장소, 원작자와 검토할 버전을 확인해 사본이나 게임 주소를 연결해요.", "Submit a repository, original authors and a pinned version for a reviewed copy or game link."],
+    pathEditor: ["찍고, 표시하고, 고치기 요청", "Capture, mark and request a change"],
+    pathEditorDesc: ["KAIST 게임 에디터에서 수정할 장면과 지점을 남겨요.", "Use the KAIST editor to show the scene and point you want changed."],
+    safeTitle: ["재미있게, 누구에게나 다정하게.", "Fun worlds, kind to everyone."],
+    safeDesc: ["사람을 비하하거나 해치는 제안은 반영하지 않아요. AI와 관리자가 안전한 부분을 살리고, 출처와 기여를 확인하며 함께 세계를 넓힙니다.", "We do not publish demeaning or harmful proposals. AI and maintainers develop the safe parts while preserving sources and credit."],
+    safetyGuide: ["AI와 기여자의 약속", "Our AI and contributor guidelines"],
+    certificateLink: ["나의 기여 인증서", "My contribution certificate"],
+
     headerMenu: ["메뉴","Menu"], headerNavLabel: ["주 메뉴","Main navigation"],
     skipCampus: ["캠퍼스 목록으로 바로 이동","Skip to campus directory"], filterLabel: ["캠퍼스 필터","Campus filters"], statsLabel: ["오픈소스 현황","Open-source status"],
     galleryNav: ["게임 갤러리","Gallery"],
@@ -50,15 +93,15 @@
     galleryNote: ["배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.","Taken from the live games in a browser with the camera lifted high above campus (Dec 3, 2026). The on-screen UI is hidden."],
     gallerySnu: ["관악 RPG 캠퍼스 플레이 화면","Gwanak RPG gameplay"],
     galleryKaist: ["KAIST RPG E19 건물 렌더링","KAIST RPG E19 in-game render"],
-    workshopTitle: ["사용자 기여 시스템","Community contributions"],
-    workshopIntro: ["공개 사진 및 건의가 접수되고 검토되는 과정을 확인하세요.","Track public photos and suggestions through review."],
+    workshopTitle: ["함께 만든 변화", "Changes we made together"],
+    workshopIntro: ["코드, 사진, 사연과 새로운 게임 제안이 검토되고 반영되는 과정을 확인하세요.", "Follow code, photos, stories and new games through review and implementation."],
     workshopFilter: ["진행 상태","Progress"],
     workReceived: ["접수","Received"],
     workReview: ["검토 중","In review"],
     workDone: ["반영 완료","Implemented"],
     workClosed: ["종료","Closed"],
-    workshopNote: ["반영 완료는 관리자 확인이 있는 건만 표시합니다. 동의한 닉네임만 크레딧에 표시하며, GitHub 협업 권한은 별도 신청입니다.","Implemented means a maintainer confirmed the change. Only opted-in nicknames receive credit. Collaborator access is a separate application."],
-    workshopAll: ["GitHub 전체 제안 보기","See all GitHub proposals"],
+    workshopNote: ["현황은 수집된 제안 기록입니다. 명예의 전당과 인증서는 원본 제안, 관리자 승인, 실제 반영과 이름 공개 동의를 다시 확인합니다.", "The activity list is a collected snapshot. The hall and certificates recheck the original proposal, maintainer approval, implementation and public credit consent."],
+    workshopAll: ["GitHub 전체 제안 보기", "All proposals on GitHub"],
     workshopUnknown: ["제안 현황을 아직 수집하지 못했습니다. GitHub에서 확인할 수 있습니다.","Proposal data is not available yet. Check GitHub."],
     workshopEmpty: ["해당하는 제안이 없습니다.","No matching proposals."],
     workshopCredit: ["기여자","Contributor"],
@@ -75,15 +118,15 @@
     overviewTitle: ["함께 커가는 세계", "A world growing together"], campusIntro: ["익숙한 곳으로 돌아가거나, 새로운 캠퍼스에서 모험을 시작하세요.", "Return to a familiar place or begin a new campus adventure."],
     logoSources: ["학교 로고 출처 및 이용 조건", "University logo sources and terms"],
     submitIdea: ["사진과 건의 보내기","Share a photo or idea"],
-    worldGenre: ["OPEN-WORLD CAMPUS RPG","OPEN-WORLD CAMPUS RPG"],
-    creditNote: ["제안은 GitHub 공개 이슈로 접수됩니다. 사진은 제출 화면에서 첨부할 수 있습니다. 자동 기여자 등록은 준비 중이며, 실제 반영 여부는 검토 후 결정됩니다.","Submissions are public GitHub issues; attach photos on the submission page. Automated contributor registration is in development; updates depend on review."],
+    worldGenre: ["OPEN RPG / COMMUNITY WORLD", "OPEN RPG / COMMUNITY WORLD"],
+    creditNote: ["사진 20장으로 장소를 제안하고, 사연으로 퀘스트를 만들고, AI로 고친 코드를 나눠 주세요. 누구나 자기 방식으로 기여할 수 있어요.", "Propose a place with 20 photos, turn a memory into a quest, or share code you made with AI. Everyone has a way to contribute."],
     title: ["에타버스","ETAVERSE"],
     navCampus: ["캠퍼스", "Campuses"], navAdd: ["우리 학교 추가하기","Add your school"],
     passport: ["캠퍼스 여권", "Campus Passport"], passCover: ["CAMPUS PASSPORT", "CAMPUS PASSPORT"],
-    eyebrow: ["AI-MANAGED / COMMUNITY-BUILT","AI-MANAGED / COMMUNITY-BUILT"],
-    h1a: ["AI 게임마스터가 관리하는,","Run by an AI game master."], h1b: ["우리가 만드는 오픈월드 RPG","Built by us."],
-    lead: ["학교의 사진 한 장, 새로운 장소, 작은 건의가 가상세계를 바꿉니다. AI 관리자가 제안을 검토하고, 반영된 기여를 기록하며 캠퍼스 RPG를 함께 발전시킵니다.","A campus photo, a new location or a small suggestion can change the virtual world. AI maintainers review submissions, credit accepted contributions and help evolve our open-world RPGs."],
-    browse: ["캠퍼스 둘러보기", "Explore campuses"], contribute: ["기여하기","Contribute"], github: ["오픈소스 살펴보기","Explore the source"],
+    eyebrow: ["EVERY PLACE HAS A STORY", "EVERY PLACE HAS A STORY"],
+    h1a: ["내가 살던 곳이 세계가 되고,", "The places we know become worlds."], h1b: ["우리의 이야기가 게임이 된다.", "Our stories become games."],
+    lead: ["모두가 AI와 함께 만드는 오픈 RPG. 캠퍼스에서 우리 마을과 도시까지, 세상을 여행하듯 서로의 장소를 방문하고 그곳 사람들의 기억과 게임을 플레이합니다.", "An open RPG we build together with AI. From campuses to hometowns and cities, travel through each other’s places and play the stories and games of the people who live there."],
+    browse: ["세계 탐험하기", "Explore the worlds"], contribute: ["기여하기","Contribute"], github: ["오픈소스 살펴보기","Explore the source"],
     random: ["랜덤 캠퍼스","Random campus"],
     randomReady: ["배포 확인된 캠퍼스 중 무작위 방문","Visit a random campus with a confirmed deployment"],
     randomUnavailable: ["배포가 확인된 캠퍼스를 기다리고 있어요.","Waiting for a confirmed campus deployment."],
@@ -130,10 +173,10 @@
     colEmpty: ["아직 신청이 없어요. 첫 번째 협업자가 되어 주세요.", "No applications yet. Be the first."],
     colNew: ["신청", "Applied"], colOk: ["확인함", "Approved"], colInv: ["초대함", "Invited"], colAny: ["어디든", "Anywhere"],
     joinTitle: ["당신의 제안으로 세계가 확장됩니다","Your ideas shape the world"],
-    j1t: ["사진과 건의 보내기","Share photos and ideas"], j1: ["직접 찍은 캠퍼스 사진이나 지도 수정, 건물, 퀘스트 아이디어를 제안해 주세요.","Share your own campus photos, map corrections, building references or quest ideas."],
-    j2t: ["AI 관리자의 검토","AI maintainer review"], j2: ["AI 관리자가 제안의 정확성과 활용 가능성을 검토하고 해당 캠퍼스의 개발 작업에 연결합니다.","AI maintainers review accuracy and suitability, then connect useful proposals to campus development."],
-    j3t: ["세계 업데이트와 기여 기록","World updates and credit"], j3: ["반영된 제안은 가상세계의 업데이트로 이어지고, 공개 기여에 동의한 참여자는 Contributor로 기록하는 것을 목표로 합니다.","Accepted proposals lead to world updates. Our goal is to credit contributors who opt in to public attribution."],
-    foot1: ["에타버스는 AI와 커뮤니티가 함께 만드는 비공식 오픈소스 프로젝트입니다. 학교 로고는 식별 목적으로 표시하며 각 대학의 상표입니다.","ETAVERSE is an unofficial open-source project built by AI and the community. University logos are used for identification and remain their respective owners' marks."],
+    j1t: ["당신의 방식으로 기여하기", "Contribute in your own way"], j1: ["사진, 사연과 블로그, AI로 만든 코드, 번역과 버그 재현까지. 출처와 이용 허락을 함께 남겨 주세요.", "Share photos, stories, blogs, AI-assisted code, translations or reproducible bugs. Include sources and permission."],
+    j2t: ["안전하게 검토하고 만들기", "Review and build with care"], j2: ["AI와 관리자가 전체 수용, 안전한 부분 수용 또는 거절로 검토하고, 실제 플레이와 기존 세계의 호환성을 확인합니다.", "AI and maintainers may accept, adapt safe parts, or decline. Accepted changes are checked for playability and compatibility."],
+    j3t: ["반영 기록, 명예의 전당과 인증서", "Implementation, recognition and certificates"], j3: ["원본 제안, 관리자 확인, 반영 커밋과 공개 이름 동의가 연결되면 명예의 전당과 기여 인증서에서 확인할 수 있어요.", "A proposal, maintainer approval, implementation evidence and public credit consent form a record you can verify in the hall and certificate."],
+    foot1: ["에타버스는 모두가 AI와 함께 자기 장소, 이야기와 놀이를 만드는 비공식 오픈 RPG 프로젝트입니다. 각 기관을 대표하지 않으며 학교 로고는 식별 목적으로 사용합니다.", "ETAVERSE is an unofficial open RPG project where everyone can build places, stories and games with AI. It represents no institution; school logos are used for identification."],
     foot2: ["캠퍼스 지도 © OpenStreetMap contributors (ODbL). 전국 지도 Natural Earth. 현황은 GitHub에서 한 시간마다 모읍니다.", "Campus maps © OpenStreetMap contributors (ODbL). Country map from Natural Earth. Status is collected from GitHub every hour."],
     pName: ["이름 (12자)", "Name (12 chars)"], pColor: ["색", "Color"], stamps: ["방문 도장", "Stamps"], done: ["닫기", "Close"],
     stampVisited: ["방문함", "Visited"], stampUnvisited: ["미방문", "Not visited"], customColor: ["직접 색 선택", "Custom color"],
@@ -427,7 +470,7 @@
     $("requests").hidden = false;
     $("reqList").innerHTML = requests.map(function (r) {
       return '<a class="req" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + '<span class="school-logo"><span class="school-name-fallback">' + esc(r.name) + '</span></span>' +
-        '<div><div class="nm">' + esc(r.name) + "</div><small>" + esc(r.campus || "") + "</small></div><span class=\"votes\">👍 " + r.votes + "</span></a>";
+        '<div><div class="nm">' + esc(r.name) + "</div><small>" + esc(t(workType[r.type] || "workTypeUpdate")) + "</small></div><span class=\"votes\">👍 " + r.votes + "</span></a>";
     }).join("");
   }
   function drawCollab() {
@@ -548,12 +591,12 @@
     counts.innerHTML = Object.keys(WORK_STATES).map(function (k) {
       return '<div><span>' + esc(t(WORK_STATES[k])) + '</span><strong>' + rows.filter(function (r) { return r.stage===k; }).length + '</strong></div>';
     }).join("") + '<p class="activity-note">' + esc(t(workshop.partial ? "workshopPartial" : "workshopRecent")) + '</p>';
-    var credits=rows.filter(function(r){return r.stage==="done"&&r.credit;});
-    $("workCredits").innerHTML=credits.length?credits.map(function(r){return '<a class="work-credit" target="_blank" rel="noopener" href="https://github.com/'+esc(owner)+'/'+esc(hubRepo)+'/issues/'+r.number+'"><b>'+esc(r.credit)+'</b><small>'+esc(r.campus||"")+' #'+r.number+' ↗</small></a>';}).join(""):'<p class="activity-note">'+esc(t("workCreditsEmpty"))+'</p>';
+    $("workCredits").innerHTML='<p class="activity-note">'+esc(t("workHall"))+'</p><a class="activity-source" href="hall.html?lang='+lang+'">'+esc(t("navHall"))+'</a>';
+    var workType={update:"workTypeUpdate",world:"workTypeWorld",quest:"workTypeQuest",contribution:"workTypeContribution",game:"workTypeGame"};
     var filtered = rows.filter(function (r) { return !choice || choice===r.stage; });
     list.innerHTML = filtered.length ? filtered.slice(0,20).map(function (r) {
       var url = "https://github.com/" + owner + "/" + hubRepo + "/issues/" + r.number;
-      return '<article class="feed-row"><span class="feed-mark" aria-hidden="true">#</span><div class="feed-main"><div class="feed-meta"><b>#' + r.number + ' ' + esc(r.campus || "") + '</b><span class="work-state">' + esc(t(WORK_STATES[r.stage])) + '</span></div><p>' + esc(r.title) + '</p>' + (r.stage==="done" && r.credit ? '<span class="feed-kind">' + esc(t("workshopCredit") + ": " + r.credit) + '</span>' : '') + '</div><a class="activity-source" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("workshopSource")) + ' ↗</a></article>';
+      return '<article class="feed-row"><span class="feed-mark" aria-hidden="true">#</span><div class="feed-main"><div class="feed-meta"><b>#' + r.number + ' ' + esc(t(workType[r.type] || "workTypeUpdate")) + '</b><span class="work-state">' + esc(t(WORK_STATES[r.stage])) + '</span></div><p>' + esc(t(workType[r.type] || "workTypeUpdate")) + '</p>' + (r.stage==="done" ? '<a class="feed-kind" href="certificate.html?issue=' + r.number + '&amp;lang=' + lang + '">' + esc(t("workVerify")) + '</a>' : '') + '</div><a class="activity-source" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("workshopSource")) + ' ↗</a></article>';
     }).join("") : '<p class="activity-note">' + esc(t("workshopEmpty")) + '</p>';
   }
   $("feedCampus").addEventListener("change",function(){feedLimit=8;drawFeed();});

@@ -1,0 +1,40 @@
+name: "새 세계 제작 요청 / Build a world"
+description: "사진 20장 이상과 이야기로 마을, 학교, 회사 또는 새로운 세계를 제안합니다. / Propose a world with photos and stories."
+title: "[World request] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        제작실 https://yj-yu.github.io/univ-rpg/studio.html 에서 요청서를 준비할 수 있습니다.
+        실제 장소는 공개 가능한 사진 원본 20장 이상을 제안 내용 칸에 첨부해 주세요. 상상 속 세계는 사진 없이 시작할 수 있습니다.
+        Prepare a brief in the studio. Attach 20 or more permitted photos for a real place; imaginary worlds can begin without photos.
+        AI와 관리자는 전체 수용, 안전한 부분 수용 또는 거절로 검토합니다. 이 양식 제출은 제작이나 배포를 보장하지 않습니다.
+        AI and maintainers may accept, adapt safe parts, or decline. Submitting does not guarantee development or publication.
+  - type: input
+    id: world_name
+    attributes:
+      label: "세계 및 장소 / World and place"
+      placeholder: "예: 내가 자란 바닷마을 / My seaside hometown"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "제작 요청과 자료 / Brief and references"
+      description: "장소, 추억, 원하는 놀이, 사진 설명과 출처를 적고 사진을 첨부해 주세요. / Describe the place, story, gameplay and sources. Attach photos here."
+    validations:
+      required: true
+  - type: input
+    id: credit_name
+    attributes:
+      label: "공개 기여자 이름 (선택) / Credit name (optional)"
+      description: "반영된 기여의 크레딧, 명예의 전당, 인증서에 이 이름을 공개하는 데 동의하면 작성해 주세요. 비워 두면 공개하지 않습니다. / Fill only if you consent to public credit in the hall and certificate."
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: "공개 제출과 안전 확인 / Public sharing and safety"
+      options:
+        - label: "자료를 공개하고 프로젝트에서 이용할 권한을 확인했고, 원문 출처와 허용 범위를 적었습니다. / I checked sharing rights and stated sources and permitted use."
+          required: true
+        - label: "개인정보, 비공개 시설이나 군사 정보, 비하와 괴롭힘을 포함하지 않았습니다. / I excluded private information, restricted facilities, operational military details, hate and harassment."
+          required: true
