@@ -12,6 +12,7 @@
     all: ["모든 캠퍼스", "All campuses"], more: ["더 보기", "Load more"], empty: ["아직 올라온 사진이 없어요. 게임에서 첫 사진을 올려 보세요!", "No photos yet. Share the first one from a game!"],
     loading: ["사진을 불러오는 중…", "Loading photos…"], retry: ["다시 시도", "Try again"], school: ["캠퍼스 선택", "Choose a campus"],
     fail: ["사진을 불러오지 못했어요.", "Couldn't load photos."], del: ["🗑 내 사진 지우기", "🗑 Delete my photo"], report: ["🚩 신고", "🚩 Report"],
+    actionSending: ["처리 중…", "Sending…"], actionFail: ["처리하지 못했어요. 다시 시도해 주세요.", "Action failed. Please try again."],
     reported: ["신고했어요. 여러 사람이 신고하면 숨겨져요.", "Reported. Photos reported by several people get hidden."], close: ["닫기", "Close"],
     play: ["이 캠퍼스 플레이", "Play this campus"], seeAll: ["사진 전체 보기 →", "See all photos →"], back: ["← 에타버스", "← ETAVERSE"],
     rules: ["얼굴이나 개인정보가 보이는 사진, 불쾌한 사진은 신고해 주세요.", "Please report photos that show faces, personal info, or anything offensive."]
@@ -33,17 +34,46 @@
   function open(p) {
     var d = $("ppView"); if (!d) { d = el("dialog", "pp-view"); d.id = "ppView"; document.body.append(d); d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); }
     d.replaceChildren();
-    var im = el("img"); im.src = SRV + "/photos/" + p.id + ".jpg"; im.alt = p.caption || "";
+    d.setAttribute("aria-label", t("title") + " / " + gname(p.school));
+    var im = el("img"); im.src = SRV + "/photos/" + p.id + ".jpg"; im.alt = p.caption || p.place || gname(p.school);
     d.append(im);
     if (p.caption) d.append(el("p", "pp-cap", p.caption));
     d.append(el("p", "pp-meta", [gname(p.school), p.place, p.name, when(p.at)].filter(Boolean).join(", ")));
-    var msg = el("p", "pp-msg"), row = el("div", "pp-row"), m = mine();
+    var msg = el("p", "pp-msg"), row = el("div", "pp-row"), m = mine(), pending = false;
+    msg.setAttribute("role", "status");
+    function current() { return row.isConnected && d.open; }
     function post(path, body) { return fetch(SRV + "/photos/" + p.id + "/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }); }
-    if (m[p.id]) row.append(btn(t("del"), function () { post("delete", { del: m[p.id] }).then(function (r) { if (r.ok || r.status === 404) { delete m[p.id]; try { localStorage.setItem("univ.myphotos", JSON.stringify(m)); } catch (e) {} items = items.filter(function (x) { return x.id !== p.id; }); d.close(); draw(); } }); }));
-    else row.append(btn(t("report"), function () { post("report").then(function (r) { msg.textContent = r.ok ? t("reported") : t("fail"); }); }, "ghost"));
+    function action(button, path, body, done) {
+      if (pending || button.getAttribute("aria-disabled") === "true") return;
+      pending = true; button.setAttribute("aria-disabled", "true"); msg.textContent = t("actionSending");
+      return Promise.resolve().then(function () { return post(path, body); }).then(function (r) {
+        if (!r.ok && !(path === "delete" && r.status === 404)) throw new Error("photo action " + r.status);
+        pending = false; done();
+      }).catch(function () {
+        pending = false; button.removeAttribute("aria-disabled");
+        if (current()) msg.textContent = t("actionFail");
+      });
+    }
+    if (m[p.id]) {
+      var del = btn(t("del"), function () { return action(del, "delete", { del: m[p.id] }, function () {
+        var saved = mine(); delete saved[p.id]; try { localStorage.setItem("univ.myphotos", JSON.stringify(saved)); } catch (e) {}
+        var index = items.findIndex(function (x) { return x.id === p.id; }), wasCurrent = current();
+        items = items.filter(function (x) { return x.id !== p.id; });
+        if (wasCurrent) d.close();
+        draw();
+        if (wasCurrent && document.activeElement === document.body) {
+          var cards = grid.querySelectorAll("[data-photo-id]"), target = cards[Math.max(0, Math.min(index, cards.length - 1))] || $("ppSchool") || document.querySelector('a[data-pp="seeAll"]');
+          if (target) target.focus();
+        }
+      }); });
+      row.append(del);
+    } else {
+      var report = btn(t("report"), function () { return action(report, "report", {}, function () { if (current()) msg.textContent = t("reported"); }); }, "ghost");
+      row.append(report);
+    }
     var g = games[p.school]; if (g) { var a = el("a", "btn", t("play")); a.href = g.url + (lang === "en" ? "?lang=en" : ""); row.append(a); }
-    row.append(btn(t("close"), function () { d.close(); }, "ghost"));
-    d.append(msg, row); d.showModal();
+    var close = btn(t("close"), function () { d.close(); }, "ghost"); close.autofocus = true; row.append(close);
+    d.append(msg, row); d.showModal(); close.focus();
   }
   function btn(text, fn, cls) { var b = el("button", "btn " + (cls || ""), text); b.type = "button"; b.onclick = fn; return b; }
 
