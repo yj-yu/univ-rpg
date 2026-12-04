@@ -7,6 +7,7 @@ for(const item of items){
  else {assert(!["capture","archive"].includes(item.kind));assert(item.art&&fs.existsSync(path.resolve(__dirname,"..",item.art)));}
  if(item.kind==="concept")assert(!item.image&&item.href.startsWith("https://github.com/"));
  if(item.kind==="playableArt")assert(!item.image&&item.art&&item.href==="https://yj-yu.github.io/wild-rpg/");
+ if(item.kind==="entryArt")assert(!item.image&&item.art&&item.href==="https://yj-yu.github.io/army-rpg/");
 }
 assert(items.some(x=>x.id==="city")&&items.some(x=>x.id==="campus"));
 const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
@@ -14,3 +15,7 @@ for(const id of ["featuredProject","featurePrev","featurePause","featureNext","f
 console.log("PASS featured collections and provenance");
 assert(!html.includes('id="armyDevelopment"'),"Obsolete development section");
 assert(items.find(x=>x.id==="wild").kind==="playableArt");
+
+assert.equal(items.find(x=>x.id==="army").kind,"entryArt");
+assert.deepEqual(labels.entryArt,labels.playableArt);
+const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");assert(platform.includes('play=entry.entryUrl'));assert(platform.includes('entryUrl:"https://yj-yu.github.io/army-rpg/"'));

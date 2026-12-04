@@ -194,3 +194,6 @@ Restyled the existing rotating hero with larger images, themed backgrounds, thum
 
 ## Fictional world entry cleanup
 Removed the separate development-world section; curated fictional worlds share the existing directory grid, search, categories, sorting and saved list without altering the real-place registry schema. WILD uses its verified Pages release (47376633511) as the direct entry in both directory and showcase. Army remains unavailable: 47376543840 failed before browser staging and no public release was established. Concept illustrations are not gameplay. No fictional place is promoted as a verified real location. New hub release pending.
+
+## Uniform world entry buttons
+Per user request, ARMY and WILD now have the same Enter World action in directory and showcase. ARMY links to its intended Pages URL; staging run 47379028381 passed, but public Pages deployment has not been confirmed. Deployment evidence remains unverified in details, separate from entry-button presentation. WILD deployment remains verified.
