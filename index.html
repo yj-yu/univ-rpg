@@ -79,6 +79,10 @@
   <p class="world-load-note" id="worldLoadNote" role="status" hidden></p>
   <div id="worldGrid" class="world-grid" aria-label="세계 목록"></div>
   <div class="world-directory-bottom"><button class="btn" id="worldMore" type="button" hidden data-p="showMore">세계 더 보기</button><button class="btn" id="worldRetry" type="button" hidden data-p="retry">다시 불러오기</button><p data-p="directoryNote">제작 중인 장소와 배포 상태를 함께 표시합니다. 여행 목록은 이 브라우저에 저장돼요.</p></div>
+  <section id="armyDevelopment" aria-labelledby="armyDevelopmentTitle" hidden>
+    <div class="sec-head"><div><p class="section-kicker" data-p="armyDevelopmentKicker">마을 / 창작 프로젝트</p><h2 id="armyDevelopmentTitle" data-p="armyDevelopmentTitle">개발 중인 가상 세계</h2><p data-p="armyDevelopmentNote">실제 장소 목록과 별도로 소개하는 창작 프로젝트입니다. 아직 플레이할 수 없습니다.</p></div></div>
+    <div class="world-grid"><article class="world-card"><div class="world-cover world-cover--abstract" aria-hidden="true"><svg viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 77 49 22 78 58 110 12 153 77" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 84q30-8 60 0t72 0M36 94q26-5 48 0t42 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M55 77V60l18-13 18 13v17M66 77V66h14v11" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="world-cover-label" data-p="armyConcept">창작 심벌 / 게임 화면 아님</span></div><div class="world-card-body"><div class="world-card-topline"><span data-p="armyCategory">마을 / 가상 병영</span><span class="world-stage prototype" data-p="armyStage">개발 중</span></div><h3>ARMY RPG <span data-p="armyName">군대 RPG</span></h3><p class="world-card-description" data-p="armySummary">가상의 산골 병영과 호수, 마을을 배경으로 한국 군대 생활문화와 코미디를 만나는 3D RPG 개발 프로젝트.</p><div class="world-card-actions"><a class="btn" href="https://github.com/yj-yu/army-rpg" target="_blank" rel="noopener" data-p="armySource">개발 저장소 보기</a></div></div></article></div>
+  </section>
   <noscript><p>목록 검색에는 JavaScript가 필요합니다. <a href="studio.html">실제 장소를 제안하거나</a>, <a href="developers.html">가상 공간 제작 안내를 읽을 수 있습니다.</a> You can propose a real place or read the virtual-place creation guide.</p></noscript>
 </section>
 <section class="development-section" id="updates" tabindex="-1" aria-labelledby="activityTitle">
@@ -275,6 +279,6 @@
 <script src="hub.js?v=activity-2"></script>
 <script src="player-photos.js?v=2"></script>
 <script src="catalog-core.js?v=real-worlds-4"></script>
-<script src="platform.js?v=activity-1"></script>
+<script src="platform.js?v=army-dev-1"></script>
 </body>
 </html>
