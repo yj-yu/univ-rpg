@@ -11,6 +11,7 @@
 | 메인 탐험 화면 | `index.html`, `platform.css/js`, `polish.css`, 기존 지도와 캠퍼스 기능의 `hub.css/js` |
 | 검토한 추가 장소 목록 | `worlds.json`, `catalog.schema.json`, `catalog-core.js` |
 | 기존 캠퍼스 연결 | `games.json`, `passport.js`, 기존 ID와 저장 규격 |
+| 메인 개발 기록과 공개 현황 | `activity-core.js`, `activity.css`, `hub.js`, `tools/status-core.mjs`, `docs/OPEN-SOURCE-ACTIVITY.md` |
 | 장소별 저장소 개발 안내 | `developers.html/css/js`, `docs/DEVELOPER-START.md` |
 | 위치, 사진과 이야기 초안 | `studio.html/css/js`, `studio-core.js` |
 | 독립 장소 게임 등록 접수 | `register.html/js/css`, 다운로드하는 `etaverse-registration.json` |
@@ -175,3 +176,12 @@ English: The hub includes Yongam-dong as its first independent city preview, pin
 첫 화면의 `새로운 동네, 청주 용암동` 링크는 기존 `data-category-link` 경로로 도시 목록을 연다. 한국어와 영어를 함께 제공하며 실행 주소에도 현재 언어를 전달한다. 출처 펼침에는 확인된 라이선스가 있을 때 고정 버전의 이용 조건 링크를 표시하고, 조건이 미확인인 기존 세계의 안내는 유지한다.
 
 로컬 브라우저에서 첫 화면 링크 → 도시 1개 목록 → 용암동 카드, 실제 캡처, 소스 SHA와 이용 조건, Pages 실행 링크 및 영어 전환을 확인했다. 이는 허브의 공개 배포 관찰과 구분한다. `platform.js`의 캐시 표식은 `yongam-1`이다.
+
+
+## 메인 개발 기록 복원 (2026-12-04)
+
+오픈소스 현황을 소개 아래로, 최신 커밋을 세계 목록 다음의 열린 `#updates` 영역으로 옮겼다. 등록된 캠퍼스와 독립 세계 및 허브를 함께 수집한다. 상세 계약과 검증 기록은 [docs/OPEN-SOURCE-ACTIVITY.md](docs/OPEN-SOURCE-ACTIVITY.md)에 있다.
+
+한국어와 영어, 데스크톱 및 390px와 320px 프레임에서 현황, 필터, 더 보기와 포커스, 초기 바로가기 위치를 확인했다. 좁은 화면의 숫자는 한 줄로 유지한다. 실제 공개 자료로 미리 보기를 확인했고, 의도적으로 잘못된 미리 보기 JSON에서 로딩 실패와 언어 전환을 확인했다. 공통 오프라인 검사와 정적 빌드를 통과했다. 배포 완료 여부는 최종 커밋의 Pages 결과와 공개 화면으로 따로 확인한다.
+
+English: Public activity now appears directly on the home page. The collector includes registered campuses, independent worlds and the hub. The new UI and data contract are documented in `docs/OPEN-SOURCE-ACTIVITY.md`. Local checks cover bilingual desktop and narrow-frame layouts, filters, keyboard expansion, deep-link alignment and explicit data-loading failure states. Public release evidence is verified separately.

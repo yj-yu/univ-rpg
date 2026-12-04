@@ -1,0 +1,104 @@
+/* Visible development history and collected open-source activity. */
+.opensource-overview,.development-section { --activity-muted:var(--muted); }
+.opensource-overview { max-width:1184px; width:calc(100% - 80px); margin:30px auto 44px; padding:24px 28px 19px; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.opensource-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:22px; }
+.opensource-heading h2 { font:700 17px/1.5 "Noto Sans KR",system-ui,sans-serif; letter-spacing:-.025em; margin:0; }
+.opensource-heading>a { color:var(--stamp); font-size:14px; text-underline-offset:5px; min-height:32px; display:flex; align-items:center; }
+.opensource-overview .stats { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:0; padding:0; border:0; border-radius:0; background:none; max-width:none; overflow:visible; gap:0; }
+.opensource-overview .stat { border:0; padding:0 17px; min-width:0; }
+.opensource-overview .stat:first-child { padding-left:0; }
+.opensource-overview .stat+.stat { border-left:1px solid var(--line); }
+.opensource-overview .stat b { font:500 clamp(23px,2.4vw,31px)/1.25 var(--mono); letter-spacing:-.055em; color:var(--ink); white-space:nowrap; }
+.opensource-overview .stat>span { display:block; font-size:14px; color:var(--ink2); line-height:1.65; margin-top:7px; }
+.opensource-overview .stat small { display:block; color:var(--activity-muted); font-size:12px; line-height:1.6; margin-top:2px; }
+.opensource-coverage { margin:20px 0 0; padding-top:13px; border-top:1px solid var(--line); color:var(--activity-muted); font-size:12px; line-height:1.7; }
+.development-section { max-width:1240px; margin:64px auto; padding:0 28px; scroll-margin-top:40px; }
+.development-section:focus { outline:none; }
+.development-heading { display:flex; align-items:end; justify-content:space-between; gap:28px; margin-bottom:27px; }
+.activity-eyebrow { font:500 12px/1.5 var(--mono); letter-spacing:.1em; color:var(--stamp); margin:0 0 10px; }
+.development-heading h2 { font:700 clamp(28px,3vw,34px)/1.4 "Noto Sans KR",system-ui,sans-serif; letter-spacing:-.055em; margin:0 0 12px; color:var(--ink); }
+.development-heading>div>p:last-child { font-size:16px; color:var(--ink2); line-height:1.85; margin:0; max-width:47em; }
+.development-guide { flex:none; display:flex; align-items:center; min-height:44px; font-size:14px; color:var(--stamp); text-underline-offset:5px; }
+.development-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:28px; align-items:start; }
+.development-feed { min-width:0; }
+.development-toolbar { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:14px; min-height:48px; }
+.development-toolbar .activity-filter { display:flex; align-items:center; flex-wrap:nowrap; gap:12px; margin:0; color:var(--ink2); font-size:14px; min-width:0; }
+.development-toolbar .activity-filter>span { flex:none; }
+.development-toolbar select { appearance:none; min-height:44px; width:245px; max-width:100%; min-width:0; font-family:inherit; font-size:14px; font-weight:500; line-height:1.5; color:var(--ink); background-color:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 36px 10px 13px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%236d8077' stroke-width='1.6'/%3E%3C/svg%3E"); background-position:right 12px center; background-repeat:no-repeat; cursor:pointer; }
+.activity-count { color:var(--activity-muted); font-size:12px; line-height:1.7; text-align:right; }
+.commit-list { border:1px solid var(--line); border-radius:17px; background:var(--card); overflow:hidden; }
+.commit-list>.activity-note { padding:28px 24px; margin:0; font-size:15px; line-height:1.8; }
+.activity-commit { position:relative; padding:21px 24px 21px 51px; }
+.activity-commit+.activity-commit { border-top:1px solid var(--line); }
+.commit-symbol { position:absolute; left:22px; top:26px; color:var(--stamp); width:16px; height:16px; }
+.commit-symbol svg { display:block; width:100%; height:100%; }
+.commit-meta { display:flex; align-items:center; flex-wrap:wrap; gap:4px 13px; }
+.commit-repo { padding:0; background:none; border:0; font:600 14px/1.6 "Noto Sans KR",system-ui,sans-serif; color:var(--stamp); cursor:pointer; text-align:left; max-width:100%; overflow-wrap:anywhere; min-height:30px; }
+.commit-repo:hover { text-decoration:underline; text-underline-offset:4px; }
+.commit-meta time { color:var(--activity-muted); font:12px/1.6 var(--mono); }
+.activity-commit h3 { margin:8px 0 9px; font:500 16px/1.8 "Noto Sans KR",system-ui,sans-serif; letter-spacing:-.02em; overflow-wrap:anywhere; }
+.activity-commit .activity-source { white-space:normal; color:var(--ink); font:inherit; text-decoration:none; display:block; }
+.activity-commit .activity-source:hover { text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line); }
+.commit-summary { font-size:14px; line-height:1.85; color:var(--ink2); margin:0 0 10px; }
+.commit-footer { display:flex; align-items:center; flex-wrap:wrap; gap:7px 12px; color:var(--activity-muted); font-size:12px; }
+.commit-footer code { font:12px/1.5 var(--mono); padding:2px 6px; border:1px solid var(--line); border-radius:4px; background:var(--paper); }
+.development-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; margin-top:18px; }
+.development-bottom .activity-more { margin:0; min-height:44px; padding:10px 17px; font-size:14px; background:transparent; border:1px solid var(--line); color:var(--ink); }
+.development-bottom .activity-note { margin:0; font-size:12px; color:var(--activity-muted); }
+.development-aside { --activity-muted:var(--ink2); background:var(--paper2); border:1px solid var(--line); padding:25px 24px 22px; border-radius:17px; margin-top:62px; }
+.development-aside .repo-eyebrow { font:500 12px/1.5 var(--mono); color:var(--stamp); letter-spacing:.08em; margin:0 0 14px; }
+.development-aside h3 { font:700 22px/1.55 "Noto Sans KR",system-ui,sans-serif; letter-spacing:-.04em; margin:0 0 13px; overflow-wrap:anywhere; }
+.development-aside .repo-intro { font-size:15px; color:var(--ink2); line-height:1.9; margin:0 0 20px; }
+.repo-full-name { font:12px/1.7 var(--mono); color:var(--activity-muted); overflow-wrap:anywhere; margin:0 0 18px; }
+.repo-links { display:flex; flex-wrap:wrap; align-items:center; gap:6px 17px; }
+.repo-links a { min-height:44px; display:inline-flex; align-items:center; font-size:14px; color:var(--stamp); text-underline-offset:4px; }
+.repo-links .btn { color:var(--paper); background:var(--ink); border:1px solid var(--ink); min-height:44px; padding:9px 15px; text-decoration:none; }
+.repo-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px 18px; padding:17px 0; margin:0 0 8px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.repo-metrics>div { min-width:0; }
+.repo-metrics dt { font-size:13px; line-height:1.6; color:var(--ink2); }
+.repo-metrics dd { font:500 22px/1.5 var(--mono); color:var(--ink); margin:3px 0 0; }
+.repo-deployment { font-size:13px; line-height:1.8; color:var(--ink2); margin:15px 0 8px; }
+.repo-deployment a { text-underline-offset:4px; }
+.development-disclosure { font-size:12px; line-height:1.9; color:var(--activity-muted); margin:24px 0 0; padding-top:18px; border-top:1px solid var(--line); }
+.development-section :is(a,button,select):focus-visible,.opensource-overview a:focus-visible { outline:3px solid var(--stamp); outline-offset:4px; }
+@media(min-width:1100px) { .development-aside { position:sticky; top:112px; } }
+@media(max-width:1050px) { .development-layout { grid-template-columns:minmax(0,1fr) 265px; gap:20px; } .development-aside { padding:22px 20px; } .opensource-overview .stat { padding-inline:12px; } }
+@media(max-width:760px) {
+  .opensource-overview { width:calc(100% - 32px); margin:24px auto 34px; padding:22px 20px 16px; }
+  .opensource-heading { gap:12px; margin-bottom:20px; }
+  .opensource-heading h2 { font-size:16px; }
+  .opensource-heading>a { font-size:13px; }
+  .opensource-overview .stats { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:21px; }
+  .opensource-overview .stat { padding:0 10px; }
+  .opensource-overview .stat:nth-child(3n+1) { padding-left:0; border-left:0; }
+  .opensource-overview .stat b { font-size:26px; }
+  .opensource-overview .stat>span { font-size:13px; }
+  .development-section { padding-inline:18px; margin-block:42px; }
+  .development-heading { align-items:start; flex-direction:column; gap:5px; margin-bottom:20px; }
+  .development-heading h2 { font-size:28px; }
+  .development-heading>div>p:last-child { font-size:16px; }
+  .development-layout { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .development-toolbar { align-items:start; flex-direction:column; gap:8px; }
+  .development-toolbar .activity-filter { width:100%; }
+  .development-toolbar select { flex:1; width:auto; }
+  .activity-count { text-align:left; }
+  .activity-commit { padding:18px 18px 18px 43px; }
+  .commit-symbol { left:17px; top:25px; width:15px; height:15px; }
+  .commit-repo { min-height:34px; }
+  .activity-commit h3 { font-size:16px; line-height:1.85; }
+  .development-bottom { align-items:start; flex-direction:column; gap:14px; }
+  .development-bottom .activity-more { width:100%; justify-content:center; }
+  .development-aside { margin:0; padding:24px; }
+}
+@media(max-width:360px) {
+  .opensource-overview { padding-inline:15px; }
+  .opensource-overview .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .opensource-overview .stat:nth-child(n) { padding:0 10px; border-left:1px solid var(--line); }
+  .opensource-overview .stat:nth-child(2n+1) { padding-left:0; border-left:0; }
+  .opensource-overview .stat b { font-size:24px; }
+  .opensource-heading { align-items:start; flex-direction:column; gap:0; }
+  .opensource-heading>a { min-height:36px; }
+  .opensource-overview .stat>span { font-size:12px; }
+  .activity-commit { padding-left:38px; padding-right:15px; }
+  .commit-symbol { left:14px; }
+}

@@ -70,19 +70,50 @@
     galleryEmpty: ["아직 공개할 실제 캡처가 없습니다.","No verified captures yet."],
     galleryGameplay: ["실제 플레이 화면","Gameplay capture"],
     galleryRender: ["게임 화면 원경","In-game aerial view"],
-    feedAiOnly: ["AI 요약만 보기","AI summaries only"],
     workCreditsTitle: ["함께 만든 사람들","Community contributors"],
     workCreditsEmpty: ["아직 공개 기여 기록이 없습니다. 반영 및 이름 표기에 동의한 경우 기록합니다.","No public credits yet. Names appear with confirmed implementation and consent."],
     navUpdates: ["업데이트","Updates"],
-    feedTitle: ["AI 업데이트 피드","AI update feed"],
-    feedIntro: ["캠퍼스의 실제 개발 기록을 최신순으로 확인하세요. 커밋과 게임 배포는 다를 수 있습니다.","See real campus development records, newest first. Commits may not yet be deployed."],
-    feedFilter: ["캠퍼스 선택","Choose campus"],
-    feedMore: ["더 보기","Show more"],
+    feedTitle: ["조금씩, 더 나은 세계로.","Better worlds, one change at a time."],
+    feedIntro: ["새로운 기능부터 작은 버그 수정까지. 각 저장소에 쌓이는 최신 변화를 만나보세요.","New features, small fixes and everything in between. Follow the latest changes across our repositories."],
+    feedFilter: ["저장소","Repository"],
+    feedMore: ["이전 기록 더 보기","More collected changes"],
     feedStamp: ["기록 수집: {s}","Collected: {s}"],
     feedEmpty: ["아직 수집된 업데이트가 없습니다.","No collected updates yet."],
     feedCommit: ["커밋 원문","Commit source"],
-    feedAi: ["AI 요약","AI summary"],
-    feedRaw: ["개발 기록","Development record"],
+    feedRaw: ["커밋 원문","Original commit"],
+    activityOverview: ["함께 커가는 오픈소스","Open source, growing together"],
+    activitySeeChanges: ["최신 변화 보기","See latest changes"],
+    activityLoading: ["개발 기록을 불러오고 있어요.","Loading development records…"],
+    activityLoadError: ["개발 기록을 불러오지 못했어요. 잠시 후 다시 방문하거나 GitHub에서 확인해 주세요.","Development records could not be loaded. Try again later or visit GitHub."],
+    activityAll: ["전체 저장소","All repositories"],
+    activityGuide: ["기여하는 방법","How to contribute"],
+    activityDisclosure: ["GitHub에 기록된 커밋입니다. 게임에 공개된 버전은 각 세계의 배포 기록에서 확인할 수 있어요.","These are commits recorded on GitHub. Check each world’s deployment history for its published version."],
+    activityRepos: ["연결된 저장소","Repositories"],
+    activityWeek: ["이번 주 커밋","Commits this week"],
+    activityCommits: ["누적 커밋","Total commits"],
+    activityIssues: ["열린 이슈와 PR","Open issues & PRs"],
+    activityStars: ["스타","Stars"],
+    activityForks: ["포크","Forks"],
+    activityPartial: ["{s}개 저장소 집계","{s} repositories counted"],
+    activityScope: ["등록된 세계와 허브의 공개 저장소 기준.","Public repositories of listed worlds and the hub."],
+    activityPartialNote: ["수집된 수치만 합산하며, 일부 항목은 아직 집계 전입니다.","Totals include collected values only; some figures are still unavailable."],
+    activityDirectoryPartial: ["일부 세계 목록을 불러오지 못해 확인된 저장소만 표시합니다.","Part of the world directory could not be loaded; only confirmed repositories are shown."],
+    activityDirectoryCount: ["일부 목록 기준","Partial directory"],
+    activityUnavailable: ["기록 확인 불가","Records unavailable"],
+    activityCount: ["수집된 기록 {#}개","{#} collected changes"],
+    activityRepoLabel: ["저장소 참여 안내","Repository and contribution details"],
+    activityJoinTitle: ["첫 기여를 시작해 보세요.","Make your first contribution."],
+    activityJoinIntro: ["오타를 고치거나, 익숙한 장소를 알려 주세요. 작은 제안과 코드도 GitHub에 기록으로 남습니다.","Fix a typo or share a place you know. Small suggestions and code changes become part of the project’s history."],
+    activityJoinGuide: ["기여 가이드","Contribution guide"],
+    activityCode: ["코드 보기","View code"],
+    activityRepoIssues: ["이슈","Issues"],
+    activityRepoPRs: ["PR","Pull requests"],
+    activityFilterRepo: ["이 저장소의 기록 보기","Show changes from this repository"],
+    activityPages: ["최근 Pages 기록","Latest Pages record"],
+    activityPagesUnknown: ["최근 배포 기록을 수집하지 못했어요.","No deployment record has been collected."],
+    activityPagesSuccess: ["성공","Succeeded"],
+    activityPagesPending: ["진행 중","In progress"],
+    activityPagesOther: ["상태 확인","View status"],
     galleryTitle: ["게임 속 캠퍼스","Inside the game"],
     galleryNote: ["배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.","Taken from the live games in a browser with the camera lifted high above campus (Dec 3, 2026). The on-screen UI is hidden."],
     gallerySnu: ["관악 RPG 캠퍼스 플레이 화면","Gwanak RPG gameplay"],
@@ -210,7 +241,7 @@
     return lang === "en" ? n + u[i][2] + " ago" : n + u[i][1] + " 전";
   }
 
-  var games = [], owner = "yj-yu", hubRepo = "univ-rpg", status = {}, live = {}, geo = null, filter = "all", searchQuery = "", sortBy = validSort(store.get("univ.sort3")), counts = {}, requests = null, collab = null, template = null;
+  var games = [], owner = "yj-yu", hubRepo = "univ-rpg", status = {}, live = {}, geo = null, filter = "all", searchQuery = "", sortBy = validSort(store.get("univ.sort3")), counts = {}, requests = null, collab = null, template = null, activityModel = null, activityStatusUnavailable = false, activityWorldsUnavailable = false, activityLoadFailed = false;
   var NUDGE = { snu: [-4, 4], uos: [4, -4], kaist: [9, -3], chungnam: [-9, 3] };
   var LABEL = { snu: [-12, 16, "end"], uos: [12, -6, "start"], chungnam: [-14, 5, "end"], jbnu: [-14, 5, "end"], chonnam: [-14, 5, "end"] };
   var ICON = {
@@ -248,6 +279,7 @@
     $("headerNav").setAttribute("aria-label", t("headerNavLabel"));
     $("campusFilters").setAttribute("aria-label", t("filterLabel"));
     $("stats").setAttribute("aria-label", t("statsLabel"));
+    $("activityAside").setAttribute("aria-label", t("activityRepoLabel"));
     $("addClose").setAttribute("aria-label", t("done"));
     $("pName").placeholder = t("namePh");
     $("campusSearch").placeholder = t("searchPh");
@@ -325,10 +357,20 @@
     return left.length || !allowRepeat ? left : ready;
   }
   function drawStats() {
-    var tot = { commits: 0, stars: 0, issues: 0, ok: 0 }, known = 0;
-    games.forEach(function (g) { var s = st(g); if (s.commits != null) known++; tot.commits += s.commits || 0; tot.stars += s.stars || 0; tot.issues += s.issues || 0; if (deploymentConfirmed(s)) tot.ok++; });
-    var cells = [[games.length, "stCampus"], [known ? tot.commits.toLocaleString() : "…", "stCommits"], [tot.stars, "stStars"], [tot.issues, "stIssues"], [(known ? tot.ok : "…") + "/" + games.length, "stDeploy", tot.ok === games.length ? "ok" : ""], [Passport.count() + "/" + games.length, "stMe"]];
-    $("stats").innerHTML = cells.map(function (c) { return '<div class="stat ' + (c[2] || "") + '"><b>' + esc(c[0]) + "</b><span>" + esc(t(c[1])) + "</span></div>"; }).join("");
+    if (activityLoadFailed) { $("stats").textContent = t("activityLoadError"); return; }
+    if (activityModel) {
+      var summary = activityModel.summary, total = summary.repositoryCount;
+      var cells = [["repositoryCount", "activityRepos"], ["week", "activityWeek"], ["commits", "activityCommits"], ["issues", "activityIssues"], ["stars", "activityStars"], ["forks", "activityForks"]];
+      $("stats").innerHTML = cells.map(function (cell) {
+        var metric = cell[0] === "repositoryCount" ? {value:total, known:total, total:total} : summary[cell[0]];
+        var unknown = metric.value === null, detail = unknown ? t("mUnknown") : metric.known < metric.total ? fmt("activityPartial", metric.known + " / " + metric.total) : "";
+        var amount = unknown ? "—" : metric.value.toLocaleString(lang === "en" ? "en-US" : "ko-KR");
+        if (cell[0] === "repositoryCount" && activityWorldsUnavailable) { amount += "+"; detail = t("activityDirectoryCount"); }
+        return '<div class="stat"><b' + (unknown ? ' aria-label="' + esc(t("mUnknown")) + '"' : '') + '>' + esc(amount) + '</b><span>' + esc(t(cell[1])) + '</span>' + (detail ? '<small>' + esc(detail) + '</small>' : '') + '</div>';
+      }).join("");
+      var partial = cells.slice(1).some(function (cell) { var metric = summary[cell[0]]; return metric.value === null || metric.known < metric.total; });
+      $("activityCoverage").textContent = t(activityWorldsUnavailable ? "activityDirectoryPartial" : "activityScope") + " " + (partial ? t("activityPartialNote") + " " : "") + (activityModel.generated ? fmt("feedStamp", activityDate(activityModel.generated)) : "");
+    }
     $("campusCount").textContent = games.length;
     var random = $("randomBtn"), ready = games.some(canRecommend);
     random.disabled = !ready;
@@ -357,7 +399,7 @@
   /* 학교 이름은 동일 지표의 보조 정렬이다. 기본은 열린 이슈 및 PR 많은 순이다. */
   function byName(a, b) { var x = g18(a), y = g18(b); return (x.sort || x.name).localeCompare(y.sort || y.name, lang === "en" ? "en" : "ko"); }
 
-  var galleryGame=null,galleryIndex=0,galleryFocus=null,curatedNews=[];
+  var galleryGame=null,galleryIndex=0,galleryFocus=null;
   function captures(g){return (Array.isArray(g.screenshots)?g.screenshots:[]).filter(function(s){return s&&/^screenshots\/[a-z0-9_-]+\.(png|webp|jpe?g)$/i.test(s.src||"")&&/^https:\/\/github\.com\/yj-yu\/[\w-]+\/blob\/[a-f0-9]{40}\//.test(s.source||"");});}
   function shotCaption(s){return (lang==="en"?s.en:s.ko)||s.ko||s.en||"";}
   function shotKind(s){return t(s.kind==="render"?"galleryRender":"galleryGameplay");}
@@ -534,43 +576,58 @@
   }
   function drawUpdated() { var gen = window.__generated; $("updated").textContent = gen ? t("upd") + ": " + ago(gen) : ""; }
 
-  /* 실제 커밋 및 공개 제안의 수집 결과. AI 요약은 확인한 SHA에만 적용한다. */
-  var feedLimit = 8, workshop = null;
-  var FEED_SUMMARIES = {
-    "gwanak-rpg:5a383d3": ["화면 중앙을 가리던 구간 타이머 HUD를 제거했습니다.","Removed the segment timer overlay that obscured the center of the screen."],
-    "kaist-rpg:cdaf06f": ["거위 안내 문구가 반복 갱신되는 문제를 줄였습니다.","Prevented repeated refreshes of the goose guidance text."],
-    "postech-rpg:7c142d3": ["실제 OSM 캠퍼스 지도에서도 탐험 퀘스트를 완료할 수 있도록 수정했습니다.","Adjusted exploration quests so they can be completed on the real OSM campus map."],
-    "uw-rpg:101fc9e": ["숲과 벚나무 통합에 맞춰 OSM 지면 재질을 조정했습니다.","Reconciled OSM ground materials with the woodland and cherry-tree integration."]
-  };
-  function feedRows() {
-    var seen = Object.create(null), rows = [];
-    curatedNews.forEach(function(n){var g=byId(n.id);if(!g||!(/^[a-f0-9]{40}$/i.test(n.sha||""))||!Number.isFinite(Date.parse(n.date))||typeof n.ko!=="string"||typeof n.en!=="string")return;var key=g.repo+":"+n.sha.slice(0,7);if(seen[key])return;seen[key]=true;rows.push({g:g,c:{sha:n.sha,date:n.date},summary:[n.ko,n.en]});});
-    games.forEach(function (g) {
-      var s = status[g.repo] || {}, recent = Array.isArray(s.recent) ? s.recent : (s.last ? [s.last] : []);
-      recent.forEach(function (c) {
-        if (!c || !/^[a-f0-9]{7,40}$/i.test(c.sha) || !Number.isFinite(Date.parse(c.date))) return;
-        var key = g.repo + ":" + c.sha.slice(0, 7);
-        if (seen[key]) return;
-        seen[key] = true;
-        rows.push({g:g,c:c,summary:FEED_SUMMARIES[key]});
-      });
-    });
-    return rows.sort(function (a,b) { return Date.parse(b.c.date)-Date.parse(a.c.date) || byName(a.g,b.g); });
-  }
+  /* Public GitHub snapshots. Collected commits and published versions remain distinct. */
+  var feedLimit = 6, workshop = null;
   function activityDate(iso) {
-    return new Date(iso).toLocaleString(lang === "en" ? "en-US" : "ko-KR", {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Seoul"}) + " KST";
+    var date = new Date(iso);
+    if (!Number.isFinite(date.getTime())) return "";
+    return date.toLocaleString(lang === "en" ? "en-US" : "ko-KR", {year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Seoul"}) + " KST";
+  }
+  function activityTitle(repository) { return repository.title[lang] || repository.title.ko || repository.fullName; }
+  function activityMetric(value) {
+    return Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString(lang === "en" ? "en-US" : "ko-KR") : "—";
+  }
+  function drawActivityRepository(repository) {
+    var guide = 'developers.html?lang=' + lang, root = 'https://github.com/' + owner + '/' + hubRepo;
+    if (!repository) {
+      $("activityRepoSummary").innerHTML = '<p class="repo-eyebrow">YOUR NEXT CONTRIBUTION</p><h3>' + esc(t("activityJoinTitle")) + '</h3><p class="repo-intro">' + esc(t("activityJoinIntro")) + '</p><div class="repo-links"><a class="btn" href="' + esc(guide) + '">' + esc(t("activityJoinGuide")) + '</a><a href="' + esc(root) + '" target="_blank" rel="noopener">' + esc(t("activityCode")) + ' ↗</a></div>';
+      return;
+    }
+    var observed = repository.status, source = repository.sourceUrl;
+    var metrics = [["week", "activityWeek"], ["commits", "activityCommits"], ["stars", "activityStars"], ["forks", "activityForks"], ["issues", "activityIssues"], ["contributors", "mContributors"]];
+    var deployment = observed.deploy, deploymentLink = "", deploymentText = t("activityPagesUnknown");
+    if (deployment && typeof deployment.url === "string") {
+      try {
+        var parsed = new URL(deployment.url), prefix = '/' + repository.id + '/actions/runs/';
+        if (parsed.origin === 'https://github.com' && !parsed.username && !parsed.password && !parsed.search && !parsed.hash && parsed.pathname.toLowerCase().startsWith(prefix) && /^\d+$/.test(parsed.pathname.slice(prefix.length))) deploymentLink = parsed.href;
+      } catch (_) {}
+    }
+    if (deploymentLink) {
+      var state = deployment.status === 'completed' && deployment.conclusion === 'success' ? "activityPagesSuccess" : ["queued","in_progress","waiting","pending","requested"].indexOf(deployment.status) >= 0 ? "activityPagesPending" : "activityPagesOther";
+      deploymentText = '<a href="' + esc(deploymentLink) + '" target="_blank" rel="noopener">' + esc(t("activityPages") + ': ' + t(state)) + ' ↗</a>' + (activityDate(deployment.date) ? '<br><time datetime="' + esc(deployment.date) + '">' + esc(activityDate(deployment.date)) + '</time>' : '');
+    } else deploymentText = esc(deploymentText);
+    $("activityRepoSummary").innerHTML = '<p class="repo-eyebrow">REPOSITORY</p><h3>' + esc(activityTitle(repository)) + '</h3><p class="repo-full-name">' + esc(repository.fullName) + '</p><dl class="repo-metrics">' + metrics.map(function (metric) {
+      var value = activityMetric(observed[metric[0]]);
+      return '<div><dt>' + esc(t(metric[1])) + '</dt><dd' + (value === "—" ? ' aria-label="' + esc(t("mUnknown")) + '"' : '') + '>' + esc(value) + '</dd></div>';
+    }).join("") + '</dl><div class="repo-links"><a href="' + esc(source) + '" target="_blank" rel="noopener">' + esc(t("activityCode")) + ' ↗</a><a href="' + esc(source + '/issues') + '" target="_blank" rel="noopener">' + esc(t("activityRepoIssues")) + '</a><a href="' + esc(source + '/pulls') + '" target="_blank" rel="noopener">' + esc(t("activityRepoPRs")) + '</a></div><p class="repo-deployment">' + deploymentText + '</p>';
   }
   function drawFeed() {
-    var sel = $("feedCampus"), choice = sel.value;
-    sel.innerHTML = '<option value="">' + esc(t("fAll")) + '</option>' + games.slice().sort(byName).map(function (g) { return '<option value="' + esc(g.id) + '">' + esc(g18(g).name) + '</option>'; }).join("");
-    sel.value = choice;
-    var rows = feedRows().filter(function (r) { return (!sel.value || r.g.id === sel.value) && (!$("feedAiOnly").checked || !!r.summary); });
-    $("feedStamp").textContent = window.__generated ? fmt("feedStamp",activityDate(window.__generated)) : "";
-    $("feedList").innerHTML = rows.length ? rows.slice(0,feedLimit).map(function (r) {
-      var g = r.g, c = r.c, url = "https://github.com/" + owner + "/" + g.repo + "/commit/" + c.sha;
-      return '<article class="feed-row"><span class="feed-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg></span><div class="feed-main"><div class="feed-meta"><b>' + esc(g18(g).name) + '</b><time datetime="' + esc(c.date) + '">' + esc(activityDate(c.date)) + '</time></div><p>' + esc(r.summary ? r.summary[lang==="en"?1:0] : c.msg) + '</p><span class="feed-kind">' + esc(t(r.summary ? "feedAi" : "feedRaw")) + '</span></div><a class="activity-source" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(t("feedCommit") + " " + g18(g).name + " " + c.sha.slice(0,7)) + '">' + esc(t("feedCommit")) + ' ↗</a></article>';
-    }).join("") : '<p class="activity-note">' + esc(t("feedEmpty")) + '</p>';
+    if (activityLoadFailed) { $("feedList").textContent = t("activityLoadError"); $("feedList").setAttribute("aria-busy", "false"); return; }
+    if (!activityModel) return;
+    var sel = $("feedCampus"), choice = sel.value, repositories = activityModel.repositories;
+    var sorted = repositories.slice().sort(function (a,b) { return activityTitle(a).localeCompare(activityTitle(b),lang); });
+    sel.innerHTML = '<option value="">' + esc(t("activityAll")) + '</option>' + sorted.map(function (repository) { return '<option value="' + esc(repository.id) + '">' + esc(activityTitle(repository)) + '</option>'; }).join("");
+    sel.value = repositories.some(function (repository) { return repository.id === choice; }) ? choice : "";
+    var rows = activityModel.commits.filter(function (commit) { return !sel.value || commit.repositoryId === sel.value; });
+    $("feedStamp").textContent = activityModel.generated ? fmt("feedStamp",activityDate(activityModel.generated)) : "";
+    $("feedCount").textContent = activityStatusUnavailable ? t("activityUnavailable") : fmt("activityCount",rows.length);
+    $("feedList").innerHTML = rows.length ? rows.slice(0,feedLimit).map(function (commit) {
+      var repository = repositories.find(function (item) { return item.id === commit.repositoryId; });
+      return '<article class="activity-commit"><span class="commit-symbol" aria-hidden="true">' + ICON.commit + '</span><div class="commit-meta"><button class="commit-repo" type="button" data-activity-repo="' + esc(repository.id) + '" title="' + esc(t("activityFilterRepo") + ': ' + repository.fullName) + '">' + esc(activityTitle(repository)) + '</button><time datetime="' + esc(commit.date) + '">' + esc(activityDate(commit.date)) + '</time></div><h3><a class="activity-source" href="' + esc(commit.url) + '" target="_blank" rel="noopener">' + esc(commit.message) + '</a></h3>' + (commit.summary ? '<p class="commit-summary">' + esc(commit.summary[lang] || commit.summary.ko) + '</p>' : '') + '<div class="commit-footer"><code>' + esc(commit.sha.slice(0,7)) + '</code><span>' + esc(t("feedRaw")) + ' ↗</span></div></article>';
+    }).join("") : '<p class="activity-note">' + esc(t(activityStatusUnavailable ? "activityLoadError" : "feedEmpty")) + '</p>';
+    $("feedList").setAttribute("aria-busy", "false");
     $("feedMore").hidden = rows.length <= feedLimit;
+    drawActivityRepository(repositories.find(function (repository) { return repository.id === sel.value; }));
   }
   var WORK_STATES = {received:"workReceived",review:"workReview",done:"workDone",closed:"workClosed"};
   function drawWorkshop() {
@@ -593,9 +650,9 @@
       return '<article class="feed-row"><span class="feed-mark" aria-hidden="true">#</span><div class="feed-main"><div class="feed-meta"><b>#' + r.number + ' ' + esc(t(workType[r.type] || "workTypeUpdate")) + '</b><span class="work-state">' + esc(t(WORK_STATES[r.stage])) + '</span></div><p>' + esc(t(workType[r.type] || "workTypeUpdate")) + '</p>' + (r.stage==="done" ? '<a class="feed-kind" href="certificate.html?issue=' + r.number + '&amp;lang=' + lang + '">' + esc(t("workVerify")) + '</a>' : '') + '</div><a class="activity-source" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("workshopSource")) + ' ↗</a></article>';
     }).join("") : '<p class="activity-note">' + esc(t("workshopEmpty")) + '</p>';
   }
-  $("feedCampus").addEventListener("change",function(){feedLimit=8;drawFeed();});
-  $("feedMore").addEventListener("click",function(){var firstNew=feedLimit;feedLimit+=8;drawFeed();var link=$("feedList").querySelectorAll(".feed-row .activity-source")[firstNew];if(link)link.focus();});
-  $("feedAiOnly").addEventListener("change",function(){feedLimit=8;drawFeed();});
+  $("feedCampus").addEventListener("change",function(){feedLimit=6;drawFeed();});
+  $("feedMore").addEventListener("click",function(){var firstNew=feedLimit;feedLimit+=6;drawFeed();var link=$("feedList").querySelectorAll(".activity-source")[firstNew];if(link)link.focus();});
+  $("feedList").addEventListener("click",function(event){var button=event.target.closest("[data-activity-repo]");if(!button)return;$("feedCampus").value=button.dataset.activityRepo;feedLimit=6;drawFeed();$("feedCampus").focus();});
   $("workshopFilter").addEventListener("change",drawWorkshop);
 
   var drawFriends = function () {};
@@ -953,11 +1010,22 @@
     drawFriends(); open();
   }
 
-  var hubData = Promise.all([getJSON("games.json"), getJSON("korea.json").catch(function () { return null; }), getJSON("status.json").catch(function () { return null; })]);
+  var hubData = Promise.all([
+    getJSON("games.json"),
+    getJSON("korea.json").catch(function () { return null; }),
+    getJSON("status.json").then(function (document) {
+      if (!document || typeof document !== "object" || ![document.repos, document.repositories].some(function (records) { return records && typeof records === "object" && !Array.isArray(records); })) throw new Error("Invalid activity snapshot");
+      return document;
+    }).catch(function () { activityStatusUnavailable = true; return null; }),
+    getJSON("worlds.json").then(function (document) {
+      if (!document || !Array.isArray(document.worlds)) throw new Error("Invalid world directory");
+      return document;
+    }).catch(function () { activityWorldsUnavailable = true; return null; })
+  ]);
   window.EtaverseHubData = hubData;
   hubData.then(function (r) {
     games = r[0].games; owner = r[0].owner || owner; hubRepo = r[0].hub || hubRepo; geo = r[1];
-    curatedNews=Array.isArray(r[0].news)?r[0].news:[];
+    activityModel = window.EtaverseActivity.create(r[0], r[3], r[2]);
     if (r[2]) { status = r[2].repos || {}; workshop = r[2].workshop || null; window.__generated = /^\d{4}-/.test(r[2].generated) ? r[2].generated : null; }
     drawAll();
     liveRefresh().then(function () { drawStats(); drawCards(); });
@@ -967,5 +1035,9 @@
     lobby(); presence(); friendsLive();
     if (location.hash === "#add") openAdd();
     window.UnivHub = { games: games, status: function (id) { var g = byId(id); return g ? st(g) : null; }, go: go, openAdd: openAdd };
-  }).catch(function (e) { console.error(e); });
+  }).catch(function (e) {
+    console.error(e);
+    activityLoadFailed = true;
+    drawStats(); drawFeed();
+  });
 })();

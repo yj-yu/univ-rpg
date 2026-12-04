@@ -213,8 +213,8 @@
     "The work we share"
   ],
   "communityDesc": [
-    "플레이어 사진, 업데이트와 기여 기록을 확인하세요.",
-    "Player photographs, updates and contributions, all in one place."
+    "플레이어 사진과 기여 기록을 확인하세요.",
+    "Player photographs and contributions, all in one place."
   ],
   "all": [
     "전체",
@@ -479,5 +479,9 @@
   $("worldGrid").addEventListener("error",event=>{if(event.target.tagName!=="IMG")return;const img=event.target,cover=img.parentElement,entry=catalog?.entries.find(e=>e.id===cover.closest("[data-world-id]")?.dataset.worldId);const src=img.getAttribute("src");if(src)failedCaptures.add(src);img.remove();cover.classList.add("world-cover--abstract");if(entry)cover.insertAdjacentHTML("afterbegin",illustration(entry));const label=cover.querySelector(".world-cover-label");if(label)label.textContent=t("captureUnavailable");},true);
   new MutationObserver(()=>{labels();if(catalog)render();else if(!$("worldRetry").hidden)$("worldResult").textContent=t("loadingFailed");syncURL(false);}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   window.addEventListener("popstate",()=>{readState();render();showHashTarget();});window.addEventListener("hashchange",showHashTarget);window.addEventListener("storage",event=>{if(event.key!=="etaverse.saved-worlds.v1")return;try{const value=JSON.parse(event.newValue||"[]");if(Array.isArray(value)){saved=new Set(value.filter(id=>typeof id==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)).slice(0,1000));render();}}catch(_){}});
-  readState();labels();showHashTarget();load(false);
+  readState();labels();showHashTarget();
+  load(false).then(()=>{
+    // The directory above the feed changes height after its data arrives.
+    if(location.hash==="#updates")requestAnimationFrame(()=>$('updates')?.scrollIntoView({block:"start"}));
+  });
 })();

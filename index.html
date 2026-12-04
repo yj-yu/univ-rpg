@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="polish.css?v=real-worlds-4">
 <link rel="stylesheet" href="platform.css?v=refine-1">
 <link rel="stylesheet" href="design.css?v=refine-1">
+<link rel="stylesheet" href="activity.css?v=activity-1">
 </head>
 <body class="ev-page ev-adaptive">
 <a class="skip-campus" href="#worlds" data-p="skip">세계 목록으로 바로 이동</a>
@@ -26,6 +27,7 @@
   </a>
   <nav class="tools" id="headerNav" aria-label="주 메뉴">
     <a class="navlink" href="#worlds" data-p="navExplore">둘러보기</a>
+    <a class="navlink" href="#updates" data-i="navUpdates">업데이트</a>
     <a class="navlink" href="#create" data-p="navCreate">함께 만들기</a>
     <a class="navlink" href="developers.html" data-p="navDevelopers">개발자</a>
     <a class="navlink" href="#communityDetails" data-p="navCommunity">커뮤니티</a>
@@ -62,6 +64,12 @@
   </div>
 </section>
 
+<section class="opensource-overview" aria-labelledby="opensourceTitle">
+  <div class="opensource-heading"><h2 id="opensourceTitle" data-i="activityOverview">함께 커가는 오픈소스</h2><a href="#updates" data-i="activitySeeChanges">최신 변화 보기</a></div>
+  <div class="stats" id="stats" aria-label="오픈소스 현황"><p class="activity-note" data-i="activityLoading">개발 기록을 불러오고 있어요.</p></div>
+  <p class="opensource-coverage" id="activityCoverage"></p>
+</section>
+
 <section class="platform-worlds" id="worlds" tabindex="-1" aria-labelledby="worldsTitle">
   <div class="sec-head"><div><h2 id="worldsTitle" data-p="worldsTitle">어디부터 걸어볼까요?</h2><p data-p="worldsIntro">실제 장소를 바탕으로 만든 가상 공간을 둘러보세요. 캠퍼스는 첫 번째 컬렉션입니다.</p></div><a class="platform-text-link" href="register.html" data-p="connectGame">내 세계 연결하기</a></div>
   <div class="world-toolbar">
@@ -79,6 +87,18 @@
   <div class="world-directory-bottom"><button class="btn" id="worldMore" type="button" hidden data-p="showMore">세계 더 보기</button><button class="btn" id="worldRetry" type="button" hidden data-p="retry">다시 불러오기</button><p data-p="directoryNote">제작 중인 장소와 배포 상태를 함께 표시합니다. 여행 목록은 이 브라우저에 저장돼요.</p></div>
   <noscript><p>목록 검색에는 JavaScript가 필요합니다. <a href="studio.html">실제 장소를 제안하거나</a>, <a href="developers.html">가상 공간 제작 안내를 읽을 수 있습니다.</a> You can propose a real place or read the virtual-place creation guide.</p></noscript>
 </section>
+<section class="development-section" id="updates" tabindex="-1" aria-labelledby="activityTitle">
+  <div class="development-heading"><div><p class="activity-eyebrow">BUILT TOGETHER</p><h2 id="activityTitle" data-i="feedTitle">조금씩, 더 나은 세계로.</h2><p data-i="feedIntro">새로운 기능부터 작은 버그 수정까지. 각 저장소에 쌓이는 최신 변화를 만나보세요.</p></div><a class="development-guide" href="developers.html" data-i="activityGuide">기여하는 방법</a></div>
+  <div class="development-layout">
+    <div class="development-feed">
+      <div class="development-toolbar"><label class="activity-filter" for="feedCampus"><span data-i="feedFilter">저장소</span><select id="feedCampus"><option value="" data-i="activityAll">전체 저장소</option></select></label><span id="feedCount" class="activity-count" role="status" aria-live="polite"></span></div>
+      <div id="feedList" class="commit-list" aria-busy="true"><p class="activity-note" data-i="activityLoading">개발 기록을 불러오고 있어요.</p></div>
+      <div class="development-bottom"><button id="feedMore" class="btn activity-more" type="button" data-i="feedMore" hidden>이전 기록 더 보기</button><p id="feedStamp" class="activity-note"></p></div>
+    </div>
+    <aside class="development-aside" id="activityAside" aria-label="저장소 참여 안내"><div id="activityRepoSummary"></div><p class="development-disclosure" data-i="activityDisclosure">GitHub에 기록된 커밋입니다. 게임에 공개된 버전은 각 세계의 배포 기록에서 확인할 수 있어요.</p></aside>
+  </div>
+</section>
+
 <section class="platform-create" id="create" aria-labelledby="createTitle">
   <div class="platform-create-copy"><h2 id="createTitle" data-p="createTitle">잘 아는 곳이 있나요?
 그곳부터 함께 만들어요.</h2><p data-p="createIntro">우리 동네의 위치, 자주 걷던 길, 건물의 모습을 알려 주세요. 사진을 모으고 이야기를 보태는 일부터 공간 모델과 코드까지, 누구나 자신이 아는 만큼 기여할 수 있어요.</p><a href="studio.html?mode=world" class="btn primary" data-p="firstWorld">내 장소로 시작하기</a><a href="developers.html" class="platform-text-link" data-p="tryExample">가상 세계 만드는 과정 보기</a></div>
@@ -101,7 +121,7 @@
       <div class="map-foot"><span id="mapHint" data-i="mapnote">지도에서 캠퍼스를 선택하세요</span><span class="legend"><i></i><span data-i="myTrip">내 여행길</span></span></div>
     </div>
   </div></div>
-<section class="overview"><div class="overview-heading"><span class="section-kicker">OPEN SOURCE</span><strong data-i="overviewTitle">함께 커가는 세계</strong></div><div class="stats" id="stats" aria-label="오픈소스 현황"></div></section>
+
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 <section class="campuses" id="campuses" tabindex="-1">
   <div class="sec-head">
@@ -129,15 +149,7 @@
   </div>
 </details>
 
-<details class="campus-collection community-collection" id="communityDetails"><summary><span><b data-p="communityTitle">함께 만들어 가는 기록</b><span data-p="communityDesc">플레이어 사진, 업데이트와 기여 기록을 확인하세요.</span></span><span class="collection-toggle" aria-hidden="true">+</span></summary><div class="community-body"><section class="world-activity player-photos" id="photos"><div class="sec-head activity-head"><div><p class="section-kicker">PLAYER PHOTOS</p><h2 data-pp="title">플레이어 사진</h2><p data-pp="sub">게임에서 P로 찍고 📤 올리기를 누르면 여기에 올라와요.</p></div><a class="btn" href="gallery.html" data-pp="seeAll">사진 전체 보기</a></div><div class="pp-grid" id="playerPhotos"></div></section><section class="world-activity world-gallery" id="gallery"><div class="sec-head activity-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h2 data-i="galleryTitle">게임 속 캠퍼스</h2><p data-i="galleryNote">배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.</p></div></div><div class="activity-gallery" id="galleryGrid"></div></section><section class="world-activity" id="updates">
-  <div class="sec-head activity-head"><div><p class="section-kicker">WORLD UPDATE LOG</p><h2 data-i="feedTitle">AI 업데이트 피드</h2><p data-i="feedIntro">캠퍼스의 실제 개발 기록을 최신순으로 확인하세요. 커밋과 게임 배포는 다를 수 있습니다.</p></div>
-    <label class="activity-filter"><span data-i="feedFilter">캠퍼스 선택</span><select id="feedCampus"><option value="" data-i="fAll">전체</option></select></label>
-  </div>
-  <label class="feed-ai-toggle"><input type="checkbox" id="feedAiOnly"><span data-i="feedAiOnly">AI 요약만 보기</span></label>
-  <p id="feedStamp" class="activity-note"></p>
-  <div id="feedList" class="feed-list" aria-live="polite"></div>
-  <button id="feedMore" class="btn activity-more" type="button" data-i="feedMore" hidden>더 보기</button>
-</section><section class="week" id="week">
+<details class="campus-collection community-collection" id="communityDetails"><summary><span><b data-p="communityTitle">함께 만들어 가는 기록</b><span data-p="communityDesc">플레이어 사진과 기여 기록을 확인하세요.</span></span><span class="collection-toggle" aria-hidden="true">+</span></summary><div class="community-body"><section class="world-activity player-photos" id="photos"><div class="sec-head activity-head"><div><p class="section-kicker">PLAYER PHOTOS</p><h2 data-pp="title">플레이어 사진</h2><p data-pp="sub">게임에서 P로 찍고 📤 올리기를 누르면 여기에 올라와요.</p></div><a class="btn" href="gallery.html" data-pp="seeAll">사진 전체 보기</a></div><div class="pp-grid" id="playerPhotos"></div></section><section class="world-activity world-gallery" id="gallery"><div class="sec-head activity-head"><div><p class="section-kicker">IN-GAME GALLERY</p><h2 data-i="galleryTitle">게임 속 캠퍼스</h2><p data-i="galleryNote">배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.</p></div></div><div class="activity-gallery" id="galleryGrid"></div></section><section class="week" id="week">
   <div class="sec-head"><div><p class="section-kicker">CAMPUS FESTIVAL WEEK</p><h2 data-i="wkTitle">이번 주 캠퍼스 축제</h2>
   <p data-i="wkSub">순위 대신 함께 채우는 목표예요. 도전은 매주 월요일에 바뀝니다.</p></div></div>
   <div class="week-grid">
@@ -262,9 +274,10 @@
 
 <script src="emblem.js"></script>
 <script src="passport.js"></script>
-<script src="hub.js?v=refine-1"></script>
+<script src="activity-core.js?v=activity-1"></script>
+<script src="hub.js?v=activity-1"></script>
 <script src="player-photos.js?v=2"></script>
 <script src="catalog-core.js?v=real-worlds-4"></script>
-<script src="platform.js?v=capture-fallback-1"></script>
+<script src="platform.js?v=activity-1"></script>
 </body>
 </html>
