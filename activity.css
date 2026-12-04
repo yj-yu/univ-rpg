@@ -102,3 +102,46 @@
   .activity-commit { padding-left:38px; padding-right:15px; }
   .commit-symbol { left:14px; }
 }
+
+/* A quiet development log, not a popularity dashboard. */
+.development-section { margin-block:36px 44px; }
+.development-heading { align-items:center; gap:12px; margin-bottom:10px; }
+.development-heading h2 { font-size:20px; letter-spacing:-.035em; margin:0; }
+.development-guide { font-size:12px; min-height:40px; }
+.development-section .opensource-overview { display:flex; flex-wrap:wrap; align-items:center; gap:5px 20px; max-width:none; width:100%; margin:0 0 15px; padding:10px 0 9px; background:transparent; border:0; border-block:1px solid var(--line); border-radius:0; }
+.development-section .opensource-heading { flex:none; margin:0; gap:0; }
+.development-section .opensource-heading h2 { font-size:12px; font-weight:600; color:var(--ink2); letter-spacing:0; }
+.development-section .opensource-overview .stats { display:flex; flex:1 1 auto; flex-wrap:wrap; align-items:center; gap:5px 19px; }
+.development-section .opensource-overview .stat:nth-child(n) { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 6px; padding:0; border:0; }
+.development-section .opensource-overview .stat b { display:inline; font:600 13px/1.6 var(--mono); letter-spacing:0; }
+.development-section .opensource-overview .stat>span { display:inline; font-size:12px; line-height:1.6; margin:0; color:var(--ink2); }
+.development-section .opensource-overview .stat small { font-size:11px; line-height:1.5; margin:0; }
+.development-section .opensource-coverage { flex-basis:100%; border:0; padding:0; margin:0; font-size:11px; line-height:1.5; }
+.development-section .opensource-overview .activity-note { font-size:12px; margin:0; }
+.development-layout { grid-template-columns:minmax(0,1fr) minmax(180px,240px); gap:18px; }
+.development-toolbar { margin-bottom:8px; min-height:36px; }
+.development-toolbar select { min-height:36px; padding-block:6px; font-size:13px; }
+.commit-list { border-radius:9px; }
+.activity-commit { padding:10px 15px 10px 36px; }
+.commit-symbol { top:17px; left:13px; width:13px; height:13px; }
+.commit-repo { font-size:12px; min-height:26px; }
+.activity-commit h3 { font-size:14px; line-height:1.6; margin:2px 0 4px; }
+.commit-summary { font-size:13px; line-height:1.65; margin:0 0 5px; }
+.commit-footer { font-size:11px; }
+.commit-footer code { font-size:11px; }
+.development-bottom { margin-top:9px; }
+.development-bottom .activity-more { min-height:36px; font-size:12px; padding:6px 12px; }
+.development-aside { padding:14px; margin-top:44px; border-radius:9px; background:transparent; position:static; }
+.development-aside .repo-eyebrow { display:none; }
+.development-aside h3 { font-size:15px; margin:0 0 6px; }
+.development-aside .repo-intro { font-size:12px; line-height:1.65; margin:0 0 6px; }
+.repo-full-name { margin:0 0 7px; }
+.repo-metrics { display:flex; flex-wrap:wrap; gap:5px 14px; padding:7px 0; margin:0; }
+.repo-metrics>div { display:flex; align-items:baseline; gap:5px; }
+.repo-metrics dt,.repo-metrics dd { font-size:12px; line-height:1.6; margin:0; }
+.repo-links { gap:4px 12px; }
+.repo-links a,.repo-links .btn { min-height:36px; font-size:12px; }
+.repo-links .btn { padding:6px 10px; }
+.repo-deployment { font-size:12px; margin:5px 0; }
+.development-disclosure { font-size:11px; line-height:1.6; margin:8px 0 0; padding-top:8px; }
+@media(max-width:760px) { .development-section { margin-block:30px; } .development-heading { flex-direction:row; align-items:center; } .development-heading h2 { font-size:19px; } .development-layout { grid-template-columns:minmax(0,1fr); gap:10px; } .development-section .opensource-overview { gap:5px 12px; } .development-section .opensource-overview .stats { flex-basis:100%; column-gap:14px; } .development-aside { margin:0; } .development-bottom { gap:6px; } }

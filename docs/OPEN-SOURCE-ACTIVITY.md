@@ -2,7 +2,7 @@
 
 ## 화면
 
-메인 소개 아래의 현황은 연결된 저장소 수, 이번 주 커밋, 누적 커밋, 열린 이슈와 PR, 스타와 포크를 보여 준다. 세계 목록 다음의 `#updates`는 접지 않은 개발 기록이다. 기본 여섯 건을 표시하고 이전 기록을 여섯 건씩 펼친다. 저장소 선택은 목록과 옆의 저장소 현황을 함께 바꾸며, 커밋 제목은 원문 코드 변경으로 연결한다.
+세계 목록 다음의 `#updates`는 작은 개발 현황과 접지 않은 최신 기록이다. 현황은 연결된 저장소 수, 이번 주 커밋, 누적 커밋, 열린 이슈와 PR만 간결하게 표시한다. 스타와 포크는 사용자 화면에서 제외하고 기존 수집 데이터의 호환성은 유지한다. 기본 세 건을 표시하고 이전 기록을 세 건씩 펼친다. 저장소 선택은 목록과 옆의 저장소 현황을 함께 바꾸며, 커밋 제목은 원문 코드 변경으로 연결한다.
 
 목록에는 수집한 각 저장소의 최근 세 커밋이 들어간다. 전체 Git 기록이나 모든 PR 목록을 내려받는 기능은 아니다. 저장소 이름 버튼으로 해당 기록만 고를 수 있고, 전체 저장소를 선택하면 날짜순 목록으로 돌아온다. 기여 가이드와 저장소의 코드, 이슈, PR로 연결한다. 한국어와 영어 전환 시 저장소 선택을 유지한다.
 
@@ -43,8 +43,8 @@ node tools/build-static.mjs
 
 ## English
 
-The home page exposes repository statistics below the introduction and a visible development feed after the world directory. It includes registered campus and independent-world repositories plus the hub, deduplicated by owner and repository. The existing Pages workflow collects the data on its current schedule.
+The home page exposes a compact development status strip and a visible development feed after the world directory. Stars and forks are not displayed; the collected data remains backward compatible. It includes registered campus and independent-world repositories plus the hub, deduplicated by owner and repository. The existing Pages workflow collects the data on its current schedule.
 
-The feed shows up to three collected commits per repository, six rows at a time. Repository selection also updates source, issue, pull-request and deployment links. Raw commit titles are preserved. Reviewed explanations require an exact full-SHA match. A commit is not deployment evidence and does not advance a reviewed catalog revision.
+The feed shows up to three collected commits per repository, three rows at a time. Repository selection also updates source, issue, pull-request and deployment links. Raw commit titles are preserved. Reviewed explanations require an exact full-SHA match. A commit is not deployment evidence and does not advance a reviewed catalog revision.
 
 Missing values stay unknown instead of becoming zero. Partial aggregates show their coverage. Loading failures are distinct from empty histories. The UI is bilingual, preserves the selected repository and supports narrow layouts and keyboard focus after expansion. New tests are part of the existing offline release check. Browser checks use real collected records; temporary fixtures are excluded from deployment.

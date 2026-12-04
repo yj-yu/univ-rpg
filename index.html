@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="polish.css?v=real-worlds-4">
 <link rel="stylesheet" href="platform.css?v=mobile-city-1">
 <link rel="stylesheet" href="design.css?v=refine-1">
-<link rel="stylesheet" href="activity.css?v=activity-1">
+<link rel="stylesheet" href="activity.css?v=activity-2">
 </head>
 <body class="ev-page ev-adaptive">
 <a class="skip-campus" href="#worlds" data-p="skip">세계 목록으로 바로 이동</a>
@@ -64,12 +64,6 @@
   </div>
 </section>
 
-<section class="opensource-overview" aria-labelledby="opensourceTitle">
-  <div class="opensource-heading"><h2 id="opensourceTitle" data-i="activityOverview">함께 커가는 오픈소스</h2><a href="#updates" data-i="activitySeeChanges">최신 변화 보기</a></div>
-  <div class="stats" id="stats" aria-label="오픈소스 현황"><p class="activity-note" data-i="activityLoading">개발 기록을 불러오고 있어요.</p></div>
-  <p class="opensource-coverage" id="activityCoverage"></p>
-</section>
-
 <section class="platform-worlds" id="worlds" tabindex="-1" aria-labelledby="worldsTitle">
   <div class="sec-head"><div><h2 id="worldsTitle" data-p="worldsTitle">어디부터 걸어볼까요?</h2><p data-p="worldsIntro">실제 장소를 바탕으로 만든 가상 공간을 둘러보세요. 캠퍼스는 첫 번째 컬렉션입니다.</p></div><a class="platform-text-link" href="register.html" data-p="connectGame">내 세계 연결하기</a></div>
   <div class="world-toolbar">
@@ -88,7 +82,12 @@
   <noscript><p>목록 검색에는 JavaScript가 필요합니다. <a href="studio.html">실제 장소를 제안하거나</a>, <a href="developers.html">가상 공간 제작 안내를 읽을 수 있습니다.</a> You can propose a real place or read the virtual-place creation guide.</p></noscript>
 </section>
 <section class="development-section" id="updates" tabindex="-1" aria-labelledby="activityTitle">
-  <div class="development-heading"><div><p class="activity-eyebrow">BUILT TOGETHER</p><h2 id="activityTitle" data-i="feedTitle">조금씩, 더 나은 세계로.</h2><p data-i="feedIntro">새로운 기능부터 작은 버그 수정까지. 각 저장소에 쌓이는 최신 변화를 만나보세요.</p></div><a class="development-guide" href="developers.html" data-i="activityGuide">기여하는 방법</a></div>
+  <div class="development-heading"><div><h2 id="activityTitle" data-i="feedTitle">최근 개발 기록</h2></div><a class="development-guide" href="developers.html" data-i="activityGuide">기여하는 방법</a></div>
+<section class="opensource-overview" aria-labelledby="opensourceTitle">
+  <div class="opensource-heading"><h2 id="opensourceTitle" data-i="activityOverview">개발 현황</h2></div>
+  <div class="stats" id="stats" aria-label="오픈소스 현황"><p class="activity-note" data-i="activityLoading">개발 기록을 불러오고 있어요.</p></div>
+  <p class="opensource-coverage" id="activityCoverage"></p>
+</section>
   <div class="development-layout">
     <div class="development-feed">
       <div class="development-toolbar"><label class="activity-filter" for="feedCampus"><span data-i="feedFilter">저장소</span><select id="feedCampus"><option value="" data-i="activityAll">전체 저장소</option></select></label><span id="feedCount" class="activity-count" role="status" aria-live="polite"></span></div>
@@ -135,8 +134,6 @@
           <option value="name" data-i="sName">가나다 순</option>
           <option value="recent" data-i="sRecent">최근 업데이트</option>
           <option value="commits" data-i="sCommits">커밋 많은 순</option>
-          <option value="stars" data-i="sStars">스타 많은 순</option>
-          <option value="forks" data-i="sForks">포크 많은 순</option>
           <option value="contributors" data-i="sContributors">기여자 많은 순</option>
           <option value="issues" data-i="sIssues" selected>열린 이슈 및 PR 많은 순</option>
           <option value="size" data-i="sSize">저장소 용량 큰 순</option>
@@ -275,7 +272,7 @@
 <script src="emblem.js"></script>
 <script src="passport.js"></script>
 <script src="activity-core.js?v=activity-1"></script>
-<script src="hub.js?v=activity-1"></script>
+<script src="hub.js?v=activity-2"></script>
 <script src="player-photos.js?v=2"></script>
 <script src="catalog-core.js?v=real-worlds-4"></script>
 <script src="platform.js?v=activity-1"></script>

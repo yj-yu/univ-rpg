@@ -73,7 +73,7 @@
     workCreditsTitle: ["함께 만든 사람들","Community contributors"],
     workCreditsEmpty: ["아직 공개 기여 기록이 없습니다. 반영 및 이름 표기에 동의한 경우 기록합니다.","No public credits yet. Names appear with confirmed implementation and consent."],
     navUpdates: ["업데이트","Updates"],
-    feedTitle: ["조금씩, 더 나은 세계로.","Better worlds, one change at a time."],
+    feedTitle: ["최근 개발 기록","Recent changes"],
     feedIntro: ["새로운 기능부터 작은 버그 수정까지. 각 저장소에 쌓이는 최신 변화를 만나보세요.","New features, small fixes and everything in between. Follow the latest changes across our repositories."],
     feedFilter: ["저장소","Repository"],
     feedMore: ["이전 기록 더 보기","More collected changes"],
@@ -81,7 +81,7 @@
     feedEmpty: ["아직 수집된 업데이트가 없습니다.","No collected updates yet."],
     feedCommit: ["커밋 원문","Commit source"],
     feedRaw: ["커밋 원문","Original commit"],
-    activityOverview: ["함께 커가는 오픈소스","Open source, growing together"],
+    activityOverview: ["개발 현황","Development status"],
     activitySeeChanges: ["최신 변화 보기","See latest changes"],
     activityLoading: ["개발 기록을 불러오고 있어요.","Loading development records…"],
     activityLoadError: ["개발 기록을 불러오지 못했어요. 잠시 후 다시 방문하거나 GitHub에서 확인해 주세요.","Development records could not be loaded. Try again later or visit GitHub."],
@@ -360,7 +360,7 @@
     if (activityLoadFailed) { $("stats").textContent = t("activityLoadError"); return; }
     if (activityModel) {
       var summary = activityModel.summary, total = summary.repositoryCount;
-      var cells = [["repositoryCount", "activityRepos"], ["week", "activityWeek"], ["commits", "activityCommits"], ["issues", "activityIssues"], ["stars", "activityStars"], ["forks", "activityForks"]];
+      var cells = [["repositoryCount", "activityRepos"], ["week", "activityWeek"], ["commits", "activityCommits"], ["issues", "activityIssues"]];
       $("stats").innerHTML = cells.map(function (cell) {
         var metric = cell[0] === "repositoryCount" ? {value:total, known:total, total:total} : summary[cell[0]];
         var unknown = metric.value === null, detail = unknown ? t("mUnknown") : metric.known < metric.total ? fmt("activityPartial", metric.known + " / " + metric.total) : "";
@@ -464,7 +464,6 @@
       '<div class="lower"><p class="blurb">' + esc(x.blurb || (g.wip ? t("wipBlurb") : "")) + "</p>" +
         (opt.preview ? '<div class="meta"><span class="badge unk">' + esc(t("pvSoon")) + "</span></div>" :
         '<div class="meta">' + badge(s) +
-          "<span title=\"stars\">" + ICON.star + (s.stars != null ? s.stars : "…") + "</span>" +
           "<span title=\"commits\">" + ICON.commit + (s.commits != null ? s.commits.toLocaleString() : "…") + "</span>" +
           "<span title=\"" + esc(t("mIssues")) + "\">" + ICON.issue + (s.issues != null ? s.issues : "…") + "</span>" +
           (s.pushed ? "<span>" + ICON.clock + esc(ago(s.pushed)) + "</span>" : "") + "</div>" +
@@ -474,7 +473,7 @@
           '<a href="https://github.com/' + owner + '/' + hubRepo + '/issues/new?template=world-update.yml&amp;campus=' + encodeURIComponent(x.name) + '&amp;title=' + encodeURIComponent("[World update] " + x.name + " — ") + '" target="_blank" rel="noopener">' + esc(t("idea")) + "</a></div>") +
       "</div></article>";
   }
-  function validSort(key) { return ["name","recent","commits","stars","forks","contributors","issues","size"].indexOf(key) >= 0 ? key : "issues"; }
+  function validSort(key) { return ["name","recent","commits","contributors","issues","size"].indexOf(key) >= 0 ? key : "issues"; }
   function compareMetric(a, b, key, getStatus, nameCompare) {
     if (key === "name") return nameCompare(a, b);
     var x = getStatus(a), y = getStatus(b);
@@ -486,7 +485,7 @@
   }
   function byMetric(a, b) { return compareMetric(a, b, sortBy, st, byName); }
   function metricLine(s) {
-    var key = sortBy, label = {forks:"mForks",contributors:"mContributors",size:"mSize"}[key];
+    var key = sortBy, label = {contributors:"mContributors",size:"mSize"}[key];
     if (!label) return "";
     var n = s[key], value = typeof n === "number" && Number.isFinite(n) ? (key === "size" ? (n / 1024).toLocaleString(undefined, {maximumFractionDigits:1}) + " MB" : n.toLocaleString()) : t("mUnknown");
     return '<div class="sort-metric"><span>' + esc(t(label)) + '</span><b>' + esc(value) + '</b></div>';
@@ -577,7 +576,7 @@
   function drawUpdated() { var gen = window.__generated; $("updated").textContent = gen ? t("upd") + ": " + ago(gen) : ""; }
 
   /* Public GitHub snapshots. Collected commits and published versions remain distinct. */
-  var feedLimit = 6, workshop = null;
+  var feedLimit = 3, workshop = null;
   function activityDate(iso) {
     var date = new Date(iso);
     if (!Number.isFinite(date.getTime())) return "";
@@ -594,7 +593,7 @@
       return;
     }
     var observed = repository.status, source = repository.sourceUrl;
-    var metrics = [["week", "activityWeek"], ["commits", "activityCommits"], ["stars", "activityStars"], ["forks", "activityForks"], ["issues", "activityIssues"], ["contributors", "mContributors"]];
+    var metrics = [["week", "activityWeek"], ["commits", "activityCommits"], ["issues", "activityIssues"], ["contributors", "mContributors"]];
     var deployment = observed.deploy, deploymentLink = "", deploymentText = t("activityPagesUnknown");
     if (deployment && typeof deployment.url === "string") {
       try {
@@ -650,9 +649,9 @@
       return '<article class="feed-row"><span class="feed-mark" aria-hidden="true">#</span><div class="feed-main"><div class="feed-meta"><b>#' + r.number + ' ' + esc(t(workType[r.type] || "workTypeUpdate")) + '</b><span class="work-state">' + esc(t(WORK_STATES[r.stage])) + '</span></div><p>' + esc(t(workType[r.type] || "workTypeUpdate")) + '</p>' + (r.stage==="done" ? '<a class="feed-kind" href="certificate.html?issue=' + r.number + '&amp;lang=' + lang + '">' + esc(t("workVerify")) + '</a>' : '') + '</div><a class="activity-source" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("workshopSource")) + ' ↗</a></article>';
     }).join("") : '<p class="activity-note">' + esc(t("workshopEmpty")) + '</p>';
   }
-  $("feedCampus").addEventListener("change",function(){feedLimit=6;drawFeed();});
-  $("feedMore").addEventListener("click",function(){var firstNew=feedLimit;feedLimit+=6;drawFeed();var link=$("feedList").querySelectorAll(".activity-source")[firstNew];if(link)link.focus();});
-  $("feedList").addEventListener("click",function(event){var button=event.target.closest("[data-activity-repo]");if(!button)return;$("feedCampus").value=button.dataset.activityRepo;feedLimit=6;drawFeed();$("feedCampus").focus();});
+  $("feedCampus").addEventListener("change",function(){feedLimit=3;drawFeed();});
+  $("feedMore").addEventListener("click",function(){var firstNew=feedLimit;feedLimit+=3;drawFeed();var link=$("feedList").querySelectorAll(".activity-source")[firstNew];if(link)link.focus();});
+  $("feedList").addEventListener("click",function(event){var button=event.target.closest("[data-activity-repo]");if(!button)return;$("feedCampus").value=button.dataset.activityRepo;feedLimit=3;drawFeed();$("feedCampus").focus();});
   $("workshopFilter").addEventListener("change",drawWorkshop);
 
   var drawFriends = function () {};
