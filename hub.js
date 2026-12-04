@@ -139,7 +139,7 @@
     sContributors: ["기여자 많은 순","Most contributors"],
     sIssues: ["열린 이슈 및 PR 많은 순","Most open issues and PRs"],
     sSize: ["저장소 용량 큰 순","Largest repositories"],
-    mForks: ["포크", "Forks"], mContributors: ["기여자", "Contributors"], mSize: ["저장소 용량", "Repository size"], mIssues: ["열린 이슈 및 PR", "Open issues and PRs"], mUnknown: ["집계 전", "Not collected"],
+    mForks: ["포크", "Forks"], mContributors: ["기여자", "Contributors"], mSize: ["저장소 용량", "Repository size"], mIssues: ["열린 이슈 및 PR", "Open issues and PRs"], outApplied: ["반영된 외부 기여", "Community contribution"], outOpen: ["검토 중인 외부 제안", "Community proposal in review"], outMore: ["외부 기여 {n}건, {p}명", "{n} community PRs from {p} people"], mUnknown: ["집계 전", "Not collected"],
     overviewTitle: ["함께 커가는 세계", "A world growing together"], campusIntro: ["익숙한 곳으로 돌아가거나, 새로운 캠퍼스에서 모험을 시작하세요.", "Return to a familiar place or begin a new campus adventure."],
     logoSources: ["학교 로고 출처 및 이용 조건", "University logo sources and terms"],
     submitIdea: ["사진과 건의 보내기","Share a photo or idea"],
@@ -467,11 +467,20 @@
           "<span title=\"commits\">" + ICON.commit + (s.commits != null ? s.commits.toLocaleString() : "…") + "</span>" +
           "<span title=\"" + esc(t("mIssues")) + "\">" + ICON.issue + (s.issues != null ? s.issues : "…") + "</span>" +
           (s.pushed ? "<span>" + ICON.clock + esc(ago(s.pushed)) + "</span>" : "") + "</div>" +
-        metricLine(s) + '<div class="last">' + (s.last ? "<code>" + esc(s.last.sha) + "</code> " + esc(ago(s.last.date)) + '<div class="msg">' + esc(s.last.msg) + "</div>" : "&nbsp;") + "</div>") +
+        metricLine(s) + '<div class="last">' + (s.last ? "<code>" + esc(s.last.sha) + "</code> " + esc(ago(s.last.date)) + '<div class="msg">' + esc(s.last.msg) + "</div>" : "&nbsp;") + "</div>" + outsideLine(s)) +
         (opt.preview ? "" : '<div class="acts"><a class="play" href="' + esc(g.url) + (lang === "en" ? "?lang=en" : "") + '" data-play="' + g.id + '">▶ ' + esc(t(playLabel(g))) + "</a>" +
           '<a href="' + repo + '" target="_blank" rel="noopener">' + esc(t("code")) + "</a>" +
           '<a href="https://github.com/' + owner + '/' + hubRepo + '/issues/new?template=world-update.yml&amp;campus=' + encodeURIComponent(x.name) + '&amp;title=' + encodeURIComponent("[World update] " + x.name + " — ") + '" target="_blank" rel="noopener">' + esc(t("idea")) + "</a></div>") +
       "</div></article>";
+  }
+  // One highlight per campus: the latest outside pull request that was applied, else one still in review.
+  function outsideLine(s) {
+    var o = s.outside, top = o && o.top;
+    if (!top || typeof top.url !== "string" || top.url.indexOf("https://github.com/" + owner.toLowerCase() + "/") !== 0) return "";
+    var total = (o.applied || 0) + (o.open || 0);
+    return '<a class="outside" href="' + esc(top.url) + '" target="_blank" rel="noopener" title="' + esc(t("outMore").replace("{n}", total).replace("{p}", o.people || 1)) + '">' +
+      '<span class="outside-k">' + esc(t(top.state === "applied" ? "outApplied" : "outOpen")) + '</span>' +
+      '<span class="outside-t">#' + esc(top.n) + ' ' + esc(top.title) + '</span><span class="outside-by">@' + esc(top.login) + (total > 1 ? " +" + (total - 1) : "") + '</span></a>';
   }
   function validSort(key) { return ["name","recent","commits","contributors","issues","size"].indexOf(key) >= 0 ? key : "issues"; }
   function compareMetric(a, b, key, getStatus, nameCompare) {

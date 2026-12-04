@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {repositoryIdentity, parseRepositoryURL, repositoryTargets, weekStartKST, commitRecord, listCount, metadataRecord, pagesRecord, safeError, createGitHubReader, collectRepository, mapLimited, statusDocument} from "../tools/status-core.mjs";
+import {repositoryIdentity, parseRepositoryURL, repositoryTargets, weekStartKST, commitRecord, listCount, metadataRecord, pagesRecord, safeError, createGitHubReader, collectRepository, outsideRecord, mapLimited, statusDocument} from "../tools/status-core.mjs";
 
 const identity = repositoryIdentity("YJ-YU", "Core-rpg");
 assert.equal(identity.key, "yj-yu/core-rpg");
@@ -58,6 +58,18 @@ assert.equal(Object.hasOwn(incompleteMetadata.row, "issues"), false);
 assert.equal(incompleteMetadata.row.forks, 1);
 assert.deepEqual(incompleteMetadata.missing, ["stars", "issues"]);
 
+const outsidePulls = [
+  {number: 3, title: "새 길  안내", state: "open", created_at: "2026-12-03T00:00:00Z", user: {login: "Helper-1", type: "User"}, labels: []},
+  {number: 2, title: "Owner work", state: "closed", merged_at: instant, user: {login: "YJ-YU", type: "User"}, labels: []},
+  {number: 4, title: "Bot bump", state: "closed", merged_at: instant, user: {login: "dependabot", type: "Bot"}, labels: []},
+  {number: 5, title: "Declined idea", state: "closed", merged_at: null, closed_at: instant, user: {login: "someone", type: "User"}, labels: []},
+  {number: 6, title: "Squashed by hand", state: "closed", merged_at: null, closed_at: "2026-12-02T00:00:00Z", user: {login: "artist", type: "User"}, labels: [{name: "applied"}]},
+  {number: 7, title: "Bad login", state: "open", created_at: instant, user: {login: "../x", type: "User"}, labels: []}
+];
+const outside = outsideRecord(outsidePulls, identity);
+assert.deepEqual(outside, {applied: 1, open: 1, people: 2, top: {n: 6, title: "Squashed by hand", login: "artist", state: "applied", date: "2026-12-02T00:00:00Z", url: "https://github.com/yj-yu/core-rpg/pull/6"}});
+assert.equal(outsideRecord([outsidePulls[1], outsidePulls[2]], identity), null);
+assert.throws(() => outsideRecord({}, identity));
 function fixture({fail = "", meta = metadata, workflows = [pages]} = {}) {
   const calls = [];
   const gh = async path => {
@@ -68,6 +80,7 @@ function fixture({fail = "", meta = metadata, workflows = [pages]} = {}) {
     if (path === "repos/yj-yu/core-rpg/commits?per_page=3") return {body: [commit], link: ""};
     if (path.startsWith("repos/yj-yu/core-rpg/commits?per_page=1&since=")) return {body: [], link: ""};
     if (path.startsWith("repos/yj-yu/core-rpg/actions/runs?")) return {body: {workflow_runs: workflows}, link: ""};
+    if (path === "repos/yj-yu/core-rpg/pulls?state=all&sort=updated&direction=desc&per_page=100") return {body: outsidePulls, link: ""};
     if (path === "repos/yj-yu/core-rpg/contributors?per_page=1&anon=1") return {body: [{login: "not-exported"}], link: ""};
     throw new Error("Unexpected mock request");
   };
@@ -79,6 +92,7 @@ assert.equal(complete.collectionState, "complete");
 assert.equal(complete.commits, 17);
 assert.equal(complete.week, 0); // A successful empty list is a measured zero.
 assert.equal(complete.contributors, 1);
+assert.equal(complete.outside.top.login, "artist");
 assert.equal(complete.last.sha.length, 40);
 assert.equal(complete.last.msg, title);
 assert.equal(complete.checkedAt, instant);

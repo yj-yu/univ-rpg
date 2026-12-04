@@ -127,6 +127,28 @@ export function createGitHubReader({token, fetchImpl = fetch, timeoutMs = 12000}
   };
 }
 
+// Outside pull requests: credit people other than the owner and bots. Only number, title, login, state and date are kept.
+const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
+export function outsideRecord(pulls, identity) {
+  if (!Array.isArray(pulls)) throw new Error("Invalid pull list");
+  const own = identity.owner.toLowerCase(), items = [];
+  for (const pr of pulls) {
+    const login = pr && pr.user && pr.user.login, number = pr && pr.number;
+    if (typeof login !== "string" || !LOGIN.test(login) || pr.user.type !== "User" || login.toLowerCase() === own) continue;
+    if (!Number.isInteger(number) || number < 1 || typeof pr.title !== "string") continue;
+    const labels = Array.isArray(pr.labels) ? pr.labels.map(l => l && l.name) : [];
+    const applied = !!pr.merged_at || labels.includes("applied");
+    const state = applied ? "applied" : pr.state === "open" ? "open" : null;
+    if (!state) continue;
+    const date = applied ? (pr.merged_at || pr.closed_at) : pr.created_at;
+    if (typeof date !== "string" || !Number.isFinite(Date.parse(date))) continue;
+    items.push({n: number, title: pr.title.replace(/\s+/g, " ").trim().slice(0, 120), login, state, date, url: identity.url + "/pull/" + number});
+  }
+  items.sort((a, b) => (a.state === b.state ? 0 : a.state === "applied" ? -1 : 1) || Date.parse(b.date) - Date.parse(a.date));
+  const people = new Set(items.map(i => i.login.toLowerCase()));
+  return items.length ? {applied: items.filter(i => i.state === "applied").length, open: items.filter(i => i.state === "open").length, people: people.size, top: items[0]} : null;
+}
+
 export async function collectRepository(identity, gh, weekStart, now = () => new Date().toISOString()) {
   const row = {owner: identity.owner, repo: identity.repo, url: identity.url}, errors = {}, full = identity.key;
   async function attempt(key, task) { try { await task(); } catch (error) { errors[key] = safeError(error); } }
@@ -160,6 +182,10 @@ export async function collectRepository(identity, gh, weekStart, now = () => new
       if (typeof metadata.default_branch !== "string" || !metadata.default_branch || metadata.default_branch.length > 255) throw new Error("Default branch unavailable");
       const result = await gh("repos/" + full + "/actions/runs?per_page=10&branch=" + encodeURIComponent(metadata.default_branch));
       const deployment = pagesRecord(result.body, identity); if (deployment) row.deploy = deployment;
+    });
+    await attempt("outside", async () => {
+      const result = await gh("repos/" + full + "/pulls?state=all&sort=updated&direction=desc&per_page=100");
+      const record = outsideRecord(result.body, identity); if (record) row.outside = record;
     });
     await attempt("contributors", async () => {
       const result = await gh("repos/" + full + "/contributors?per_page=1&anon=1");
