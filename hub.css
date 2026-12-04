@@ -835,6 +835,6 @@ html[lang=en] .pp-page h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.025em}
 .pp-view{width:min(980px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto}
 .pp-view :is(.pp-cap,.pp-meta,.pp-msg){overflow-wrap:anywhere}
 .pp-row .btn,.pp-foot .btn,.pp-state .btn{min-height:44px;justify-content:center;white-space:normal;text-align:center}
-.pp-row .btn[aria-disabled="true"]{opacity:.7;cursor:default;transform:none;box-shadow:none}
+.pp-row .btn[aria-disabled="true"],.pp-state .btn[aria-disabled="true"],.pp-foot .btn[aria-disabled="true"]{opacity:.7;cursor:default;transform:none;box-shadow:none}
 @media(max-width:480px){.pp-view{padding:12px}.pp-view img{max-height:50dvh}.pp-row .btn{flex:1 1 132px;min-width:0;overflow-wrap:anywhere}}
 @media(max-height:500px){.pp-view img{max-height:42dvh}}

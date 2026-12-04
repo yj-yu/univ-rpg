@@ -77,7 +77,7 @@
   }
   function btn(text, fn, cls) { var b = el("button", "btn " + (cls || ""), text); b.type = "button"; b.onclick = fn; return b; }
 
-  var grid, moreBtn, full, statusText, retryBtn, requestId = 0, loading = false, failed = false;
+  var grid, moreBtn, full, statusText, retryBtn, requestId = 0, loading = false, failed = false, retrying = false;
   function draw() {
     var active = document.activeElement, focusId = active && active.dataset && active.dataset.photoId;
     grid.replaceChildren();
@@ -93,18 +93,18 @@
     statusText.textContent = loading ? t("loading") : failed ? t("fail") : !items.length ? t("empty") : "";
     statusText.hidden = !statusText.textContent;
     retryBtn.textContent = t("retry");
-    retryBtn.hidden = !failed;
-    retryBtn.disabled = loading;
+    retryBtn.hidden = !failed && !(loading && retrying);
+    retryBtn.setAttribute("aria-disabled", String(loading));
     if (moreBtn) {
-      moreBtn.hidden = !more || failed;
-      moreBtn.disabled = loading;
+      moreBtn.hidden = !more || failed || (loading && retrying);
+      moreBtn.setAttribute("aria-disabled", String(loading));
     }
   }
-  function load(reset) {
-    if (!reset && loading) return;
+  function load(reset, trigger) {
+    if (loading && (!reset || trigger)) return;
     var token = ++requestId;
     if (reset) { items = []; more = false; }
-    loading = true; failed = false;
+    loading = true; failed = false; retrying = trigger === retryBtn;
     if (reset) draw(); else drawState();
     var u = new URLSearchParams({ limit: full ? "24" : "8" });
     if (school) u.set("school", school);
@@ -120,12 +120,21 @@
         if (!p || typeof p.id !== "string" || seen.has(p.id)) return false;
         seen.add(p.id); return true;
       });
+      var shouldFocus = trigger && document.activeElement === trigger;
+      var firstNew = items.length;
       items = items.concat(fresh);
       more = !!j.more && fresh.length > 0;
-      loading = false; draw();
+      loading = false; retrying = false; draw();
+      if (shouldFocus) {
+        var cards = grid.querySelectorAll("[data-photo-id]");
+        var target = cards[firstNew] || cards[cards.length - 1] || statusText;
+        target.focus();
+      }
     }).catch(function () {
       if (token !== requestId) return;
-      loading = false; failed = true; drawState();
+      var shouldFocus = trigger && document.activeElement === trigger;
+      loading = false; failed = true; retrying = false; drawState();
+      if (shouldFocus) retryBtn.focus();
     });
   }
   function translate() {
@@ -147,12 +156,12 @@
   function init() {
     full = !!$("ppGrid"); grid = $("ppGrid") || $("playerPhotos"); if (!grid) return;
     var state = el("div", "pp-state");
-    statusText = el("p", "pp-empty"); statusText.setAttribute("role", "status");
-    retryBtn = btn(t("retry"), function () { load(!items.length); }, "ghost");
+    statusText = el("p", "pp-empty"); statusText.setAttribute("role", "status"); statusText.tabIndex = -1;
+    retryBtn = btn(t("retry"), function () { load(!items.length, retryBtn); }, "ghost");
     retryBtn.hidden = true; state.append(statusText, retryBtn); grid.before(state);
     if (full) {
       document.documentElement.lang = lang;
-      moreBtn = $("ppMore"); moreBtn.onclick = function () { load(false); };
+      moreBtn = $("ppMore"); moreBtn.onclick = function () { load(false, moreBtn); };
       var sel = $("ppSchool");
       sel.onchange = function () { school = sel.value; var u = new URL(location.href); if (school) u.searchParams.set("school", school); else u.searchParams.delete("school"); history.replaceState(null, "", u); load(true); };
     } else if (typeof MutationObserver !== "undefined") {
