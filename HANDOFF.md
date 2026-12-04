@@ -188,3 +188,6 @@ English: Public activity now appears directly on the home page. The collector in
 
 ## Homepage rotating collections
 Reused featured-projects.js for a single large hero showcase: campus, Yongam archive capture, KAIST, Army/Wild development concepts, community workshop. Local captures are attributed; CSS concept graphics are not gameplay. Rotation pauses on hover/focus/hidden tabs and reduced motion, with manual controls and bilingual text. Added offline collection/provenance test. Actual Pages and responsive browser validation are separate; no new world registered.
+
+## Showcase visual refinement
+Restyled the existing rotating hero with larger images, themed backgrounds, thumbnail navigation, pause-aware progress, animated image/caption entrance, and original vector concept illustrations for Army, Wild and workshop. Preserved the existing game directory and compact activity section. Concept illustrations remain separate from gameplay captures. Browser and Pages verification are pending for this commit.

@@ -12,5 +12,5 @@ const named=new Set(["games.json","korea.json","status.json","project-vision.jso
 for(const item of fs.readdirSync(root,{withFileTypes:true})) {
   if(item.isFile()&&(/\.(html|css|js)$/.test(item.name)||named.has(item.name)))fs.copyFileSync(path.join(root,item.name),path.join(output,item.name));
 }
-for(const dir of ["logos","screenshots","docs"])if(fs.existsSync(path.join(root,dir)))fs.cpSync(path.join(root,dir),path.join(output,dir),{recursive:true});
+for(const dir of ["logos","screenshots","docs","art"])if(fs.existsSync(path.join(root,dir)))fs.cpSync(path.join(root,dir),path.join(output,dir),{recursive:true});
 console.log("Static site prepared in "+destination);
