@@ -203,3 +203,9 @@ Per user request, ARMY and WILD now have the same Enter World action in director
 ARMY `1ee3f403d05bf0fac147e46313893997a6b5a69a` [실행 47383125312](https://github.com/yj-yu/army-rpg/actions/runs/47383125312)은 게임 스모크, JS 검사, 브라우저 QA, Pages 패키징 및 별도 deploy 작업이 성공했다. 카드와 쇼케이스의 배포 미확인 표기를 갱신하고 동일한 입장 링크와 콘셉트 일러스트를 보존한다. 공개 주소에서 직접 브라우저 플레이는 미확인이다. WILD의 최신 `7d4d6c93100e29486d8a0ce3450a145ba39bf2f0` 실행 47383383107은 지도/지형 다운로드의 Network is unreachable로 중단됐으므로 이전 성공 배포 증거를 그대로 보존한다. 최신 실패가 기존 배포 삭제를 증명하지 않는다. [자연 여행 후보 검토](docs/NATURE-WORLD-CANDIDATES.md)는 조사 전용이며 등록/착수하지 않았다.
 
 English: ARMY has a successful browser-tested Pages deployment record; it is not a new gameplay capture or an independent live-play verification. WILD retains its previous successful deployment evidence, because its newer map-acquisition run failed before build. No game repository was modified. Candidate research is separate from public listings.
+
+
+## 쇼케이스 링크 상태 보존 / Showcase navigation
+메인 회전 쇼케이스에서 캠퍼스/도시를 누르면 기존 카테고리 바로가기 동작을 재사용한다. 선택한 정렬과 언어를 보존하고 이전 검색 및 저장 목록 필터를 해제한다. 일반 클릭은 현재 목록으로 이동하며 수정키/새 탭 링크도 유지한다. ARMY, WILD 및 작업실로 전환하면 이전 카테고리 표식을 지우고 현재 언어를 전달한다. 게임 주소, 캡처와 일러스트 및 기존 배포 상태를 변경하지 않는다. 자연 후보의 추가 공공 자료는 docs/NATURE-WORLD-CANDIDATES.md에 기록했으며 신규 게임은 착수하지 않았다. 변경한 JS 및 테스트 파일 3개 구문 검사와 Node URL/Event로 재현한 36개 링크 조건은 통과했다. 전체 빌드 및 실제 브라우저 확인은 네트워크 제한으로 미실시다.
+
+The rotating showcase reuses the existing directory category-link and language-link mechanisms rather than introducing a second navigation state. Category markers are cleared on direct-entry slides. Source URLs and deployment evidence are unchanged.

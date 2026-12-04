@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const {items,labels}=require("../featured-projects.js");
+const {items,labels,setSceneLink}=require("../featured-projects.js");
 assert(items.length>=6);assert.equal(new Set(items.map(x=>x.id)).size,items.length);
 for(const item of items){
  assert(labels[item.kind]);for(const k of ["title","caption","category"])assert(item[k].length===2&&item[k].every(Boolean));
@@ -25,3 +25,15 @@ assert.match(labels.entryArt[1],/UNVERIFIED/);
 const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");assert(platform.includes('play=entry.entryUrl'));assert(platform.includes('entry.deployment.state==="success"?"published":entry.deployment.state==="failed"?"deployFailed":entry.deployment.state==="pending"?"deployPending":"deployUnknown"'));assert(platform.includes('entryUrl:"https://yj-yu.github.io/army-rpg/"'));
 
 assert.match(platform,/revision:"1ee3f403d05bf0fac147e46313893997a6b5a69a",source:\{\},deployment:\{state:"success",evidenceUrl:"https:\/\/github.com\/yj-yu\/army-rpg\/actions\/runs\/47383125312"\}/);
+
+const events=[],scene={dataset:{},dispatchEvent(event){events.push([event.type,event.bubbles]);}};
+for(const id of ["city","army","campus","wild","workshop","kaist"]){
+ const item=items.find(x=>x.id===id);setSceneLink(scene,item);
+ assert.equal(scene.href,item.href);
+ assert.equal(scene.dataset.categoryLink,({city:"city",campus:"campus",kaist:"campus"})[id]);
+ assert.equal(scene.dataset.platformLanguageLink,"true");
+}
+assert.deepEqual(events,Array.from({length:6},()=>["etaverse:feature-link",true]));
+assert(html.includes('data-category-link="campus" href="?category=campus#worlds"'));
+assert(platform.includes('document.addEventListener("etaverse:feature-link",event=>{if(event.target.id==="featureLink")updateLink(event.target);})'));
+console.log("PASS showcase links switch between directory and direct entry");

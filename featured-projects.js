@@ -15,6 +15,13 @@
  {id:"workshop",theme:"violet",art:"art/workshop.svg",href:"developers.html",kind:"community",category:["오픈소스 작업실","Open-source workshop"],title:["우리의 세계를 만들다","Build our own worlds"],caption:["사진, 지도, 3D 에셋, 코드로 함께 기여하세요","Contribute photos, maps, 3D assets and code"]}
  ];
  const labels={capture:["게임 캡처","GAME CAPTURE"],archive:["이전 버전 게임 캡처","ARCHIVED GAME CAPTURE"],concept:["접속 준비 중 / 일러스트","ENTRY UNAVAILABLE / ILLUSTRATION"],entryArt:["배포 미확인 / 콘셉트 일러스트","DEPLOY UNVERIFIED / CONCEPT ART"],playableArt:["배포 기록 확인 / 콘셉트 일러스트","DEPLOY RECORD VERIFIED / CONCEPT ART"],community:["함께 만드는 에타버스","COMMUNITY WORKSHOP"]};
+ function setSceneLink(scene,item){
+  scene.href=item.href;
+  const category=item.href.startsWith("?category=")?item.href.split("#")[0].slice(10):"";
+  if(category)scene.dataset.categoryLink=category;else delete scene.dataset.categoryLink;
+  if(item.kind==="concept")delete scene.dataset.platformLanguageLink;else scene.dataset.platformLanguageLink="true";
+  scene.dispatchEvent(new Event("etaverse:feature-link",{bubbles:true}));
+ }
  function mount(doc){
   const $=id=>doc.getElementById(id),root=$("featuredProject");if(!root)return;
   const media=matchMedia("(prefers-reduced-motion: reduce)");let index=0,paused=media.matches;
@@ -28,7 +35,7 @@
   const interval=7500,progress=$("featureProgress");let elapsed=0,last=performance.now();
   function isHeld(){return paused||doc.hidden||root.matches(":hover")||root.contains(doc.activeElement);}
   function paint(announce=false){
-   const p=items[index],l=lang();root.dataset.theme=p.theme;scene.dataset.kind=p.kind;scene.href=p.href;
+   const p=items[index],l=lang();root.dataset.theme=p.theme;scene.dataset.kind=p.kind;setSceneLink(scene,p);
    $("featureCounter").textContent=String(index+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");
    $("featureCategory").textContent=p.category[l];$("featureTitle").textContent=p.title[l];$("featureCaption").textContent=p.caption[l];$("featureStatus").textContent=labels[p.kind][l];
    const src=p.image||p.art;
@@ -52,5 +59,5 @@
   setInterval(()=>{const now=performance.now(),dt=Math.min(250,now-last);last=now;if(isHeld())return;elapsed+=dt;if(elapsed>=interval)go(index+1);progress.style.transform="scaleX("+Math.min(1,elapsed/interval)+")";},100);
   paint();
  }
- return {items,labels,mount};
+ return {items,labels,mount,setSceneLink};
 });
