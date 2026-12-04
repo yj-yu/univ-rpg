@@ -8,9 +8,17 @@
 
 ## 현재 목록과 확장 방식
 
-현재 `games.json`의 기존 34개 캠퍼스는 ID, 저장소, 실행 주소, 지도 좌표와 여권 및 멀티플레이 계약을 유지한다. 추가 실제 장소를 담는 `worlds.json`은 검토를 마친 항목이 아직 없으므로 빈 배열이다. 가상의 작은 마을, 항구와 구름 우체국은 공개 목록에 포함하지 않는다.
+`games.json`의 기존 34개 캠퍼스는 ID, 저장소, 실행 주소, 지도 좌표와 여권 및 멀티플레이 계약을 유지한다. 추가 실제 장소는 `worlds.json`에 별도 기록하며, 실제 등록 여부와 검토한 버전은 이 파일을 기준으로 확인한다. 문서의 사례나 등록 초안이 공개 목록에 자동으로 포함되지는 않는다. 가상의 작은 마을, 항구와 구름 우체국은 공개 목록에 포함하지 않는다.
 
 새 실제 장소는 독립 저장소에서 개발하고 독립 주소로 배포한다. 관악 RPG 등 기존 프로젝트의 게임 시스템을 재사용할 수 있지만, 원본과 가져온 범위, 이용 조건을 기록하고 해당 장소의 지도와 건물을 실제 자료에 맞게 구현한다. 허브는 실제 장소 프로젝트들을 연결하는 목록이다.
+
+### 청주 용암동 연결 기준
+
+용암동은 실제 학교, 주거단지, 도서관과 망골공원을 잇는 도시(`city`) 사례다. 구현 저장소는 `yj-yu/yongam-rpg`로 분리하고, 허브에는 검토한 소스 SHA와 같은 버전의 공개 배포를 확인한 뒤 연결한다. [용암동 검토 기록](YONGAM-REVIEW.md)은 자료와 구현 범위, 로컬 확인과 공개 배포 확인을 구분한다.
+
+기본 화면은 실제 지도 좌표와 건물 외곽선을 바탕으로 거리 높이에서 걷는 원근 장면이며 처음부터 보행 모드로 열린다. WebGL을 사용할 수 없는 환경에서는 같은 공간을 CPU 원근 렌더러로 표시한다. 두 경로의 실제 동작 확인은 검토 기록에 구분해 남긴다. 지면은 평면이며 미확인 높이와 외관은 단순화한다. 정확한 좌표를 확정하지 못한 큰사랑약국은 주소 안내에 남기고 지도 마커를 만들지 않는다. 학교와 아파트를 개인의 생애나 거주 기록과 연결하지 않는다. 새 코드와 문서의 MIT, OSM 데이터의 ODbL, 외부 라이브러리의 원본 고지는 각각 유지한다.
+
+목록에는 검토 소스 `7d263a483567db835ee7a28bc2ae0bcc76bbed30`를 `preview`, 검토 결정 `partial`로 등록했다. 최종 로컬 CPU 원근 장면의 보행과 모바일 조작을 확인했고 실제 캡처 두 장을 같은 SHA에 고정했다. 이 SHA의 [Pages 실행 47298573807](https://github.com/yj-yu/yongam-rpg/actions/runs/47298573807) 성공을 확인했다. 공개 주소 [용암동](https://yj-yu.github.io/yongam-rpg/)에서 기본 원근 장면, 103동 검색 및 이동, Q 회전과 W 이동을 CPU 렌더러로 확인했다. 실제 WebGL 장치의 렌더링 검증과 허브 자체의 공개 반영은 별도다. 이후 소스가 바뀌면 새 버전의 배포와 실행을 다시 대조한다.
 
 ## 파일별 역할
 
@@ -102,7 +110,9 @@ Version 1.0.0 / 2026-12-04.
 
 Every publicly listed ETAVERSE world represents a real place. Campuses are one category. Towns and cities likewise need their own source repositories, actual geographic references, virtual reconstruction and independent deployment URLs. Fictional towns, local demos and name-swapped minigames are not substitutes for building the real place.
 
-The existing 34 campuses remain unchanged in `games.json`. `worlds.json` is currently empty because no additional real-place entry has completed review. Do not invent entries to fill empty categories. Existing engines and systems may be reused with source attribution and permissions, while each new place is developed in its own repository.
+The existing 34 campuses remain unchanged in `games.json`. Additional reviewed places are recorded separately in `worlds.json`; use that file to determine actual membership and reviewed revisions. A documentation example or registration draft does not add an entry. Do not invent entries to fill empty categories. Existing engines and systems may be reused with source attribution and permissions, while each new place is developed in its own repository.
+
+Yongam-dong, Cheongju is the city example for independently developed neighborhood worlds. Its implementation belongs in `yj-yu/yongam-rpg`. The [Yongam review record](YONGAM-REVIEW.md) separates geographic evidence, implementation, local checks and public deployment verification. Its default street-level perspective world uses real roads and building footprints, with flat ground and simplified unverified heights and facades. The app opens in walking mode and retains that perspective through CPU rendering when WebGL is unavailable. Observed play checks must distinguish the two rendering paths. A pharmacy with a verified address but no confirmed coordinate remains unmarked. Preserve separate MIT code/documentation, ODbL map-data and dependency notices, and do not attach personal residential histories to public places. The catalog includes a `preview` / `partial` entry pinned to `7d263a483567db835ee7a28bc2ae0bcc76bbed30`, with two verified local CPU runtime captures. [Pages run 47298573807](https://github.com/yj-yu/yongam-rpg/actions/runs/47298573807) succeeded for that source. The reviewer opened `https://yj-yu.github.io/yongam-rpg/` and observed the default perspective scene, Building 103 search and arrival, Q rotation and W movement through the CPU renderer. WebGL device verification and publication of the hub update remain separate; later source changes need their own deployment and play checks.
 
 New directory records require `basis: real-place`, bilingual actual place names, latitude, longitude, geographic evidence URLs, an independent source repository, a full reviewed commit SHA, an HTTPS deployment, review evidence, capabilities and a save contract. The public kinds exclude fictional settings. Legacy `town` maps to `village`; `fictional`, `imaginary` and `fantasy` are rejected.
 

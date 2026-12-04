@@ -1,4 +1,104 @@
 {
   "schemaVersion": "1.0.0",
-  "worlds": []
+  "worlds": [
+    {
+      "id": "yongam-rpg",
+      "kind": "city",
+      "basis": "real-place",
+      "geography": {
+        "placeName": {
+          "ko": "충청북도 청주시 상당구 용암동",
+          "en": "Yongam-dong, Sangdang-gu, Cheongju, South Korea"
+        },
+        "latitude": 36.613539,
+        "longitude": 127.507625,
+        "referenceUrls": [
+          "https://www.openstreetmap.org/#map=15/36.613539/127.507625",
+          "https://www.openstreetmap.org/way/453250812",
+          "https://www.openstreetmap.org/way/453250803",
+          "https://www.openstreetmap.org/way/453250808",
+          "https://www.openstreetmap.org/way/462046051",
+          "https://school.cbe.go.kr/cjyongam-e/M010208/"
+        ]
+      },
+      "title": {
+        "ko": "청주 용암동",
+        "en": "Yongam-dong, Cheongju"
+      },
+      "short": {
+        "ko": "용암동",
+        "en": "Yongam-dong"
+      },
+      "location": {
+        "ko": "청주, 대한민국",
+        "en": "Cheongju, South Korea"
+      },
+      "summary": {
+        "ko": "용암초등학교와 주공아파트, 도서관과 망골공원. 실제 지도에서 가져온 길과 건물 외곽선을 따라 거리 높이에서 청주의 동네를 걸어봅니다. 지면은 평면이며 확인되지 않은 높이와 외관은 단순화한 미리 보기입니다.",
+        "en": "Walk at street level past Yongam Elementary, apartment blocks, the city library and Manggol Park along real mapped streets and building footprints. A perspective-world preview with flat ground and simplified unverified heights and facades."
+      },
+      "stage": "preview",
+      "gameModes": [
+        "exploration"
+      ],
+      "entry": {
+        "url": "https://yj-yu.github.io/yongam-rpg/"
+      },
+      "source": {
+        "repository": "https://github.com/yj-yu/yongam-rpg",
+        "revision": "7d263a483567db835ee7a28bc2ae0bcc76bbed30",
+        "integration": "external-link",
+        "license": {
+          "identifier": "MIT (code/docs); ODbL-1.0 (OSM data)",
+          "termsUrl": "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/LICENSE"
+        }
+      },
+      "review": {
+        "decision": "partial",
+        "checkedAt": "2026-12-04T08:38:11Z",
+        "evidence": [
+          "https://github.com/yj-yu/yongam-rpg/commit/7d263a483567db835ee7a28bc2ae0bcc76bbed30",
+          "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/HANDOFF.md",
+          "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/DATA.md",
+          "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/PLACE-SOURCES.md",
+          "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/ENGINE.md",
+          "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/RECONSTRUCTION-AUDIT.md"
+        ]
+      },
+      "deployment": {
+        "state": "success",
+        "evidenceUrl": "https://github.com/yj-yu/yongam-rpg/actions/runs/47298573807",
+        "checkedAt": "2026-12-04T08:38:11Z",
+        "revision": "7d263a483567db835ee7a28bc2ae0bcc76bbed30"
+      },
+      "capabilities": {
+        "multiplayer": false,
+        "editor": false,
+        "passport": false,
+        "saveExport": false
+      },
+      "save": {
+        "namespace": "etaverse.yongam-rpg.v1",
+        "version": 1,
+        "migrationPolicy": "preserve-existing"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/yongam-walk.jpg",
+          "source": "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/images/yongam-walk.jpg",
+          "ko": "실제 도로 위에서 캐릭터로 걷는 용암동. 로컬 실행에서 확인한 CPU 원근 화면.",
+          "en": "Walking through Yongam-dong along mapped streets, captured from the local CPU perspective renderer.",
+          "kind": "gameplay"
+        },
+        {
+          "src": "screenshots/yongam-overview.jpg",
+          "source": "https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/images/yongam-overview.jpg",
+          "ko": "학교와 주공아파트, 도서관을 함께 보는 용암동 개관. 같은 실행 장면의 높은 시점.",
+          "en": "An elevated view of the same playable Yongam scene, showing schools, apartments and the city library.",
+          "kind": "gameplay"
+        }
+      ],
+      "color": "#315b49"
+    }
+  ]
 }

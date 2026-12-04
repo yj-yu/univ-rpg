@@ -21,7 +21,7 @@
 ### 세계 탐험과 목록
 
 - `catalog-core.js`는 브라우저의 `window.EtaverseCatalog`와 CommonJS를 지원한다. `create(gamesDoc, worldsDoc, statusDoc)`는 `{schemaVersion, entries, categories, counts, generatedAt}`, `validateRegistry(doc)`는 `{valid, errors}`를 반환한다.
-- `games.json`의 기존 34개 캠퍼스 ID, 저장소, 실행 주소와 좌표를 유지하고 검토한 `worlds.json`을 합친다. 현재 추가 장소 목록은 빈 배열이다. 실제 새 지역이 정해지고 검토되기 전에는 임의 주소나 대체 체험을 넣지 않는다.
+- `games.json`의 기존 34개 캠퍼스 ID, 저장소, 실행 주소와 좌표를 유지하고 검토한 `worlds.json`을 합친다. 추가 장소에는 실제 청주 용암동 한 항목을 도시 미리 보기로 등록했다. 로컬 CPU 보행과 해당 소스의 Pages 성공, 공개 주소의 CPU 보행을 확인했다. 실제 새 지역이 정해지고 검토되기 전에는 임의 주소나 대체 체험을 넣지 않는다.
 - 실제 장소 분류는 `campus`, `village`, `city`, `nature`, `school`, `company`, `military`, `memory`, `other`다. 메인 기본 분류는 캠퍼스, 마을, 도시와 자연이며 나머지는 추가 선택에 둔다. 목록의 `normalizeKind`는 예전 `town`을 `village`로 읽고 실제 장소 분류가 아닌 값은 `null`로 반환한다.
 - 새 공개 항목은 `basis: "real-place"`, 위도와 경도 및 공개 근거 URL을 가진 `geography`, 독립 저장소, 검토한 전체 커밋 SHA, 공개 HTTPS 실행 주소와 검토 및 배포 기록을 요구한다. 렌더링 차원을 별도 필수 필드로 두지 않는다. 구체적인 계약은 `docs/WORLD-CATALOG.md`가 기준이다.
 - 기존 캠퍼스의 기능, 이용 조건과 버전은 모르면 `null`로 유지한다. 검증된 캡처의 `gameplay` 또는 `render` 구분과 고정 출처를 보존한다. 수집된 Pages 성공은 현재 실시간 접속을 보장하지 않는다.
@@ -131,7 +131,7 @@ Pages는 `tools/check.mjs` 이후 `tools/build-static.mjs`를 사용한다. 배�
 
 Vision 1.1.0 defines virtual worlds based on real geographic places. Campuses are one category. Each distinct place has an independent Git repository and deployed entry, then joins the hub after review. Continue an existing repository for the same place and preserve attribution and terms when reusing campus systems. Keep the existing 34-campus IDs, coordinates, saves, passport and social interfaces intact.
 
-`EtaverseCatalog.create(gamesDoc, worldsDoc, statusDoc)` joins the legacy campus adapter and reviewed `worlds.json`; `validateRegistry` checks the directory contract. New entries require `basis: "real-place"`, geographic coordinates and source evidence, independent source, full reviewed SHA, public HTTPS entry and review and deployment records. No rendering-dimension field is required. The additional directory is currently empty. Do not add an invented location or a placeholder experience to populate a category.
+`EtaverseCatalog.create(gamesDoc, worldsDoc, statusDoc)` joins the legacy campus adapter and reviewed `worlds.json`; `validateRegistry` checks the directory contract. New entries require `basis: "real-place"`, geographic coordinates and source evidence, independent source, full reviewed SHA, public HTTPS entry and review and deployment records. No rendering-dimension field is required. The additional directory includes one city preview for the reviewed Yongam-dong implementation; the reviewed source has a successful Pages run and observed public CPU walking. Do not add an invented location or a placeholder experience to populate a category.
 
 The studio gathers actual location, optional public map link, buildings, roads, photos and local stories. New place requests require at least 20 photos; existing-place stories can use the evidence appropriate to the contribution. Preserve v1 drafts and old text. An obsolete category stays private until the contributor supplies a current real-place category and location. No automatic upload occurs. The user attaches original material and submits the prepared GitHub proposal.
 
@@ -155,3 +155,23 @@ The home, studio, developer guide and registration pages share `design.css` thro
 - 실제 이동: 제작실의 ‘함께 만드는 방법 보기’ 링크를 클릭해 개발 안내로 이동했고, 이어서 ‘이미 만든 가상 공간 연결’로 등록 화면에 도착했다. 긴 제작실 사이드바의 고정 위치는 해제했다.
 
 Local checks and browser observations above are separate from deployment evidence. Verify the Pages workflow and the public page for the published commit before reporting a release as live.
+
+
+## 용암동 첫 도시 연결 (2026-12-04)
+
+- 독립 저장소: [yj-yu/yongam-rpg](https://github.com/yj-yu/yongam-rpg), 검토 및 푸시된 SHA `7d263a483567db835ee7a28bc2ae0bcc76bbed30`.
+- `worlds.json`: `city`, `real-place`, `preview`, 검토 결정 `partial`. 기존 캠퍼스 34개와 합쳐 총 35개이며 새 세계는 1개다. 추천 상태로 승격하지 않는다.
+- 실제 원근 장면의 CPU 경로에서 기본 보행, 103동 검색과 이동, 개관, 회전, 저장 복원, 한영 전환을 확인한 용암의 [고정 검토 기록](https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/HANDOFF.md)을 연결했다. 390px 한국어 및 320px 영어에서 가로 넘침이 없고 터치 이동/해제와 점프를 확인했다. 실제 WebGL 기기의 그림자와 프레임 속도는 미확인이다.
+- `screenshots/yongam-walk.jpg`, `screenshots/yongam-overview.jpg`는 같은 소스 SHA에 포함된 실제 로컬 실행 캡처를 복사했다. 두 이미지 모두 출처를 해당 SHA로 고정하며 공개 배포 증명으로 취급하지 않는다.
+- 전체 source 지물 3,280개, 건물 객체 847개와 외곽 854개, 표시 건물 679개와 도로 1,285구간 및 공원 46면을 구분한다. 전체 건물의 사진 대조와 표고 조사는 완료하지 않았다. 약국은 좌표 null이며 지도에 만들지 않는다.
+- [Pages 실행 47298573807](https://github.com/yj-yu/yongam-rpg/actions/runs/47298573807)이 위 SHA로 성공했다. 공개 주소 `https://yj-yu.github.io/yongam-rpg/`에서 기본 원근 장면, 103동 검색과 이동, Q 회전 및 W 이동을 CPU 렌더러로 확인했다. 결과 기록 시각은 `2026-12-04T08:38:11Z`다. 실제 WebGL 기기 확인으로 확대하지 않는다.
+- 초기 공개 확인에서 공원의 두꺼운 장소 표식이 아바타를 가려, 보행 중 숨기도록 수정했다. 최종 SHA의 공개 배포를 다시 열어 공원에서 아바타가 온전히 보이고 Q 회전과 W 이동이 동작하는 것을 확인했다. 103동 검색 및 길 도착도 다시 확인했다.
+- 검토 상세와 공개 상태 표는 [docs/YONGAM-REVIEW.md](docs/YONGAM-REVIEW.md)에서 관리한다. 허브 커밋과 푸시 전 배포 기록을 최종 관찰과 대조한다. 병행 `platform.css` 변경과 기존 캠퍼스 및 저장 계약을 유지한다.
+
+English: The hub includes Yongam-dong as its first independent city preview, pinned to `7d263a483567db835ee7a28bc2ae0bcc76bbed30` with a partial review and two actual local CPU-runtime captures. Verified local play includes the perspective walk, Building 103 arrival, overview, saved-position resume, bilingual narrow layouts, touch movement and jump. Pages run 47298573807 succeeded for that SHA, and public CPU play confirmed the default perspective scene, Building 103 search and arrival, Q rotation and W movement. WebGL device verification remains separate. Preserve the 34 existing campuses and parallel stylesheet changes.
+
+### 메인에서 찾는 경로
+
+첫 화면의 `새로운 동네, 청주 용암동` 링크는 기존 `data-category-link` 경로로 도시 목록을 연다. 한국어와 영어를 함께 제공하며 실행 주소에도 현재 언어를 전달한다. 출처 펼침에는 확인된 라이선스가 있을 때 고정 버전의 이용 조건 링크를 표시하고, 조건이 미확인인 기존 세계의 안내는 유지한다.
+
+로컬 브라우저에서 첫 화면 링크 → 도시 1개 목록 → 용암동 카드, 실제 캡처, 소스 SHA와 이용 조건, Pages 실행 링크 및 영어 전환을 확인했다. 이는 허브의 공개 배포 관찰과 구분한다. `platform.js`의 캐시 표식은 `yongam-1`이다.
