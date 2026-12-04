@@ -14,7 +14,7 @@
  {id:"wild",theme:"amber",art:"art/wild.svg",href:"https://yj-yu.github.io/wild-rpg/",kind:"playableArt",category:["시대극 세계","Period fiction"],title:["WILD RPG","WILD RPG"],caption:["전차 시대 종로를 모티브로 한 창작 세계","A fictional world inspired by tram-era Jongno"]},
  {id:"workshop",theme:"violet",art:"art/workshop.svg",href:"developers.html",kind:"community",category:["오픈소스 작업실","Open-source workshop"],title:["우리의 세계를 만들다","Build our own worlds"],caption:["사진, 지도, 3D 에셋, 코드로 함께 기여하세요","Contribute photos, maps, 3D assets and code"]}
  ];
- const labels={capture:["게임 캡처","GAME CAPTURE"],archive:["이전 버전 게임 캡처","ARCHIVED GAME CAPTURE"],concept:["접속 준비 중 / 일러스트","ENTRY UNAVAILABLE / ILLUSTRATION"],entryArt:["들어가기 / 콘셉트 일러스트","ENTER WORLD / CONCEPT ILLUSTRATION"],playableArt:["들어가기 / 콘셉트 일러스트","ENTER WORLD / CONCEPT ILLUSTRATION"],community:["함께 만드는 에타버스","COMMUNITY WORKSHOP"]};
+ const labels={capture:["게임 캡처","GAME CAPTURE"],archive:["이전 버전 게임 캡처","ARCHIVED GAME CAPTURE"],concept:["접속 준비 중 / 일러스트","ENTRY UNAVAILABLE / ILLUSTRATION"],entryArt:["배포 미확인 / 콘셉트 일러스트","DEPLOY UNVERIFIED / CONCEPT ART"],playableArt:["들어가기 / 콘셉트 일러스트","ENTER WORLD / CONCEPT ILLUSTRATION"],community:["함께 만드는 에타버스","COMMUNITY WORKSHOP"]};
  function mount(doc){
   const $=id=>doc.getElementById(id),root=$("featuredProject");if(!root)return;
   const media=matchMedia("(prefers-reduced-motion: reduce)");let index=0,paused=media.matches;
