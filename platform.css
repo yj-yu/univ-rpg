@@ -87,3 +87,16 @@ html[lang=en] .hero h1 { font-size: clamp(38px, 4.25vw, 58px); line-height: 1.18
   .platform-create { border-radius: 20px; }
   .platform-create-copy > p { max-width: none; }
 }
+
+/* Keep card controls comfortable on touch screens and visible over any capture. */
+.world-bookmark { width: 44px; height: 44px; }
+.platform-worlds .world-bookmark:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #142e29;
+}
+.world-card-actions { flex-wrap: wrap; }
+.world-card-actions .btn { min-width: 0; white-space: normal; text-align: center; }
+.world-card-actions > a:last-child:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.world-card-source summary { min-height: 44px; box-sizing: border-box; padding-block: 10px; }
+.platform-worlds .world-card-source summary:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
