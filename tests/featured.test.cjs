@@ -6,8 +6,11 @@ for(const item of items){
  if(item.image){assert(fs.existsSync(path.resolve(__dirname,"..",item.image)));assert(item.credit&&["capture","archive"].includes(item.kind));}
  else {assert(!["capture","archive"].includes(item.kind));assert(item.art&&fs.existsSync(path.resolve(__dirname,"..",item.art)));}
  if(item.kind==="concept")assert(!item.image&&item.href.startsWith("https://github.com/"));
+ if(item.kind==="playableArt")assert(!item.image&&item.art&&item.href==="https://yj-yu.github.io/wild-rpg/");
 }
 assert(items.some(x=>x.id==="city")&&items.some(x=>x.id==="campus"));
 const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
 for(const id of ["featuredProject","featurePrev","featurePause","featureNext","featureDots","featureImage","featureCredit","featureProgress"])assert(html.includes('id="'+id+'"'));
 console.log("PASS featured collections and provenance");
+assert(!html.includes('id="armyDevelopment"'),"Obsolete development section");
+assert(items.find(x=>x.id==="wild").kind==="playableArt");

@@ -191,3 +191,6 @@ Reused featured-projects.js for a single large hero showcase: campus, Yongam arc
 
 ## Showcase visual refinement
 Restyled the existing rotating hero with larger images, themed backgrounds, thumbnail navigation, pause-aware progress, animated image/caption entrance, and original vector concept illustrations for Army, Wild and workshop. Preserved the existing game directory and compact activity section. Concept illustrations remain separate from gameplay captures. Browser and Pages verification are pending for this commit.
+
+## Fictional world entry cleanup
+Removed the separate development-world section; curated fictional worlds share the existing directory grid, search, categories, sorting and saved list without altering the real-place registry schema. WILD uses its verified Pages release (47376633511) as the direct entry in both directory and showcase. Army remains unavailable: 47376543840 failed before browser staging and no public release was established. Concept illustrations are not gameplay. No fictional place is promoted as a verified real location. New hub release pending.

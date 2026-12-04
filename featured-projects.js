@@ -10,11 +10,11 @@
  {id:"campus",theme:"forest",image:"screenshots/snu-angled.webp",href:"?category=campus#worlds",credit:captures+"snu-angled.webp",kind:"capture",category:["캠퍼스 컬렉션","Campus collection"],title:["관악의 오후","An afternoon at Gwanak"],caption:["실제 캠퍼스에서 시작하는 새로운 여행","Start a journey across real campuses"]},
  {id:"city",theme:"city",image:"screenshots/yongam-walk.jpg",href:"?category=city#worlds",credit:"https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/images/yongam-walk.jpg",kind:"archive",category:["도시와 마을","Cities and neighborhoods"],title:["청주 용암동","Yongam-dong, Cheongju"],caption:["익숙한 동네를 걷는 가상 여행","Walk through a familiar neighborhood"]},
  {id:"kaist",theme:"sky",image:"screenshots/kaist-wide.webp",href:"?category=campus#worlds",credit:captures+"kaist-wide.webp",kind:"capture",category:["캠퍼스 탐험","Campus exploration"],title:["과학의 캠퍼스","A campus of science"],caption:["KAIST에서 새로운 장소와 이야기를 발견하세요","Discover new places and stories at KAIST"]},
- {id:"army",theme:"olive",art:"art/army.svg",href:"https://github.com/yj-yu/army-rpg",kind:"concept",category:["개발 컬렉션","In development"],title:["ARMY RPG","ARMY RPG"],caption:["군대 생활을 소재로 한 허구의 코미디 세계","A fictional world of military-life comedy"]},
- {id:"wild",theme:"amber",art:"art/wild.svg",href:"https://github.com/yj-yu/wild-rpg",kind:"concept",category:["개발 컬렉션","In development"],title:["WILD RPG","WILD RPG"],caption:["전차 시대 종로를 모티브로 한 창작 세계","A fictional world inspired by tram-era Jongno"]},
+ {id:"army",theme:"olive",art:"art/army.svg",href:"https://github.com/yj-yu/army-rpg",kind:"concept",category:["가상 병영","Fictional camp"],title:["ARMY RPG","ARMY RPG"],caption:["군대 생활을 소재로 한 허구의 코미디 세계","A fictional world of military-life comedy"]},
+ {id:"wild",theme:"amber",art:"art/wild.svg",href:"https://yj-yu.github.io/wild-rpg/",kind:"playableArt",category:["시대극 세계","Period fiction"],title:["WILD RPG","WILD RPG"],caption:["전차 시대 종로를 모티브로 한 창작 세계","A fictional world inspired by tram-era Jongno"]},
  {id:"workshop",theme:"violet",art:"art/workshop.svg",href:"developers.html",kind:"community",category:["오픈소스 작업실","Open-source workshop"],title:["우리의 세계를 만들다","Build our own worlds"],caption:["사진, 지도, 3D 에셋, 코드로 함께 기여하세요","Contribute photos, maps, 3D assets and code"]}
  ];
- const labels={capture:["게임 캡처","GAME CAPTURE"],archive:["이전 버전 게임 캡처","ARCHIVED GAME CAPTURE"],concept:["개발 중 / 콘셉트 그래픽","IN DEVELOPMENT / CONCEPT ART"],community:["함께 만드는 에타버스","COMMUNITY WORKSHOP"]};
+ const labels={capture:["게임 캡처","GAME CAPTURE"],archive:["이전 버전 게임 캡처","ARCHIVED GAME CAPTURE"],concept:["접속 준비 중 / 일러스트","ENTRY UNAVAILABLE / ILLUSTRATION"],playableArt:["들어가기 / 콘셉트 일러스트","ENTER WORLD / CONCEPT ILLUSTRATION"],community:["함께 만드는 에타버스","COMMUNITY WORKSHOP"]};
  function mount(doc){
   const $=id=>doc.getElementById(id),root=$("featuredProject");if(!root)return;
   const media=matchMedia("(prefers-reduced-motion: reduce)");let index=0,paused=media.matches;
