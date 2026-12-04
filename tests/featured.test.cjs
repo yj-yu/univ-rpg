@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {items,labels}=require("../featured-projects.js");
+assert(items.length>=6);assert.equal(new Set(items.map(x=>x.id)).size,items.length);
+for(const item of items){
+ assert(labels[item.kind]);for(const k of ["title","caption","category"])assert(item[k].length===2&&item[k].every(Boolean));
+ if(item.image){assert(fs.existsSync(path.resolve(__dirname,"..",item.image)));assert(item.credit&&["capture","archive"].includes(item.kind));}
+ else assert(!["capture","archive"].includes(item.kind));
+ if(item.kind==="concept")assert(!item.image&&item.href.startsWith("https://github.com/"));
+}
+assert(items.some(x=>x.id==="city")&&items.some(x=>x.id==="campus"));
+const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+for(const id of ["featuredProject","featurePrev","featurePause","featureNext","featureDots","featureImage","featureCredit"])assert(html.includes('id="'+id+'"'));
+console.log("PASS featured collections and provenance");

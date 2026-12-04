@@ -185,3 +185,6 @@ English: The hub includes Yongam-dong as its first independent city preview, pin
 한국어와 영어, 데스크톱 및 390px와 320px 프레임에서 현황, 필터, 더 보기와 포커스, 초기 바로가기 위치를 확인했다. 좁은 화면의 숫자는 한 줄로 유지한다. 실제 공개 자료로 미리 보기를 확인했고, 의도적으로 잘못된 미리 보기 JSON에서 로딩 실패와 언어 전환을 확인했다. 공통 오프라인 검사와 정적 빌드를 통과했다. 배포 완료 여부는 최종 커밋의 Pages 결과와 공개 화면으로 따로 확인한다.
 
 English: Public activity now appears directly on the home page. The collector includes registered campuses, independent worlds and the hub. The new UI and data contract are documented in `docs/OPEN-SOURCE-ACTIVITY.md`. Local checks cover bilingual desktop and narrow-frame layouts, filters, keyboard expansion, deep-link alignment and explicit data-loading failure states. Public release evidence is verified separately.
+
+## Homepage rotating collections
+Reused featured-projects.js for a single large hero showcase: campus, Yongam archive capture, KAIST, Army/Wild development concepts, community workshop. Local captures are attributed; CSS concept graphics are not gameplay. Rotation pauses on hover/focus/hidden tabs and reduced motion, with manual controls and bilingual text. Added offline collection/provenance test. Actual Pages and responsive browser validation are separate; no new world registered.

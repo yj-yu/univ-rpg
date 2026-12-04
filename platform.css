@@ -111,3 +111,40 @@ html[lang=en] .hero h1 { font-size: clamp(38px, 4.25vw, 58px); line-height: 1.18
 
 /* Development discovery and source-photo collection */
 .world-grid[hidden],#armyDevelopment[hidden]{display:none!important}.featured-project{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.featured-project>a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:8px;min-height:96px}.featured-project img{width:100px;height:84px;object-fit:cover;border-radius:8px;flex:none}.featured-project img[hidden]{display:none}.feature-copy{display:grid;gap:4px;min-width:0}.feature-copy small{font-size:11px;color:var(--ink3)}.feature-copy b{font-size:18px}.feature-copy>span{font-size:13px}.feature-footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 10px 8px;font-size:11px}.feature-footer a{flex:1;color:var(--ink3);overflow-wrap:anywhere}.feature-footer button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper2);color:var(--ink);min-height:44px;border-radius:7px;padding:5px 9px}
+
+/* Featured worlds: one compact gallery, real captures and distinctly labeled concept cards. */
+.hero-worlds#featuredProject{margin:0;min-width:0;--accent:#d4e9b2;--deep:#183c36;--glow:#659f88;background:none;border:0;box-shadow:none;padding:0}
+#featuredProject[data-theme=city]{--accent:#f2cf9f;--deep:#244139;--glow:#ba9161}
+#featuredProject[data-theme=sky]{--accent:#b7e1ef;--deep:#203954;--glow:#70b1d3}
+#featuredProject[data-theme=olive]{--accent:#d9e3a7;--deep:#303a24;--glow:#a5b777}
+#featuredProject[data-theme=amber]{--accent:#f5d0a5;--deep:#35291f;--glow:#d58c54}
+#featuredProject[data-theme=violet]{--accent:#dfd3ff;--deep:#382f50;--glow:#a68ce1}
+.showcase-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d9e8dc;font:10px/1.4 var(--mono);letter-spacing:.12em;padding:0 3px 10px}
+#featuredProject .showcase-scene{isolation:isolate;position:relative;display:block;aspect-ratio:1.62;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 65% 30%,var(--glow),var(--deep) 72%);border:1px solid #ffffff25;color:#fff;box-shadow:0 18px 45px -20px #0008}
+#featuredProject .showcase-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.015)}
+#featuredProject .showcase-scene img[hidden]{display:none}
+#featuredProject .showcase-scene::after{content:none}
+.showcase-art{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 42px,#ffffff09 43px 44px),radial-gradient(ellipse at 70% 25%,#ffffff24,transparent 55%)}
+.showcase-orbit{position:absolute;width:68%;aspect-ratio:1;border:1px solid #ffffff42;border-radius:50%;transform:translate(36%,-9%) rotate(-24deg) scaleY(.72)}
+.showcase-orbit.inner{width:48%;transform:translate(52%,-12%) rotate(25deg) scaleY(.7)}
+.showcase-symbol{font:700 clamp(48px,8vw,104px)/1 var(--mono);color:var(--accent);opacity:.65;letter-spacing:-.08em;transform:translate(28%,-19%);text-shadow:0 0 46px var(--glow)}
+.showcase-shade{position:absolute;inset:0;background:linear-gradient(0deg,#071d1bea,transparent 78%),linear-gradient(115deg,#10231e35,transparent 65%);pointer-events:none}
+.showcase-status{position:absolute;top:13px;left:14px;border:1px solid #ffffff50;border-radius:99px;padding:5px 9px;background:#12221cbb;color:#f1f5e9;font-size:10px;line-height:1.4}
+.showcase-caption{position:absolute;z-index:2;inset:auto 42px 16px 17px;display:grid;gap:4px;min-width:0}
+.showcase-caption small{color:var(--accent);font-size:11px;letter-spacing:.02em}
+#featuredProject .showcase-caption b{font-size:clamp(18px,2.2vw,29px);line-height:1.2;letter-spacing:-.04em;margin:0}
+.showcase-caption>span{font-size:12px;color:#edf3e7;line-height:1.5;overflow-wrap:anywhere}
+.showcase-arrow{position:absolute;right:15px;bottom:17px;color:var(--accent);font-size:23px;z-index:2}
+.showcase-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.showcase-dots,.showcase-actions{display:flex;align-items:center;gap:3px}
+.showcase-dots button{width:23px;height:34px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.showcase-dots button::after{content:"";width:6px;height:6px;border-radius:8px;background:#bfd2c780;transition:width .24s,background .24s}
+.showcase-dots button[aria-current=true]::after{width:17px;background:var(--accent)}
+.showcase-actions button{border:1px solid #d4e5d842;border-radius:9px;background:#ffffff0c;color:#eff6ec;min-width:38px;height:36px;font:inherit;font-size:17px;cursor:pointer}
+.showcase-actions button:hover,.showcase-actions button:focus-visible{background:#ffffff22}
+.showcase-footer{min-height:16px;display:flex;justify-content:flex-end}
+.showcase-footer a{color:#d3e2d2;font-size:10px;text-decoration:underline}
+.showcase-enter{animation:showcase-in .52s ease both}
+@keyframes showcase-in{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.hero-worlds#featuredProject .showcase-scene{aspect-ratio:1.9;border-radius:12px}.showcase-caption{inset:auto 35px 12px 12px}.showcase-caption>span{font-size:11px}.showcase-actions button{min-width:40px;height:44px}.showcase-dots button{width:20px;height:44px}}
+@media(prefers-reduced-motion:reduce){.showcase-enter{animation:none}.showcase-dots button::after{transition:none}#featuredProject .showcase-scene img{transition:none;transform:none}}

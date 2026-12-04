@@ -1,5 +1,47 @@
-/* Curated source photos, not gameplay captures. Update releases only after verified deployment and play. */
-(function(){"use strict";const $=id=>document.getElementById(id), root=$("featuredProject");if(!root)return;const projects=[{"id":"army","title":"ARMY RPG","file":"PizzaCat.jpg","credit":"U.S. Air Force / public domain (US)","ko":"진급한 짬타이거? 군대 생활 코미디","en":"A promoted camp cat? Military-life comedy","url":"https://github.com/yj-yu/army-rpg"},{"id":"wild","title":"WILD RPG","file":"영추문뎐차의개통과쟝식즁의광화문.png","credit":"The Dong-A Ilbo, 1923 / public domain","ko":"전차 시대의 서울, 종로 1938","en":"Seoul in the tram era: Jongno 1938","url":"https://github.com/yj-yu/wild-rpg"}];
-let index=Math.floor(Math.random()*projects.length),paused=matchMedia("(prefers-reduced-motion: reduce)").matches;const english=()=>document.documentElement.lang==="en";
-function paint(){const p=projects[index],en=english(),im=$("featureImage");$("featureLink").href=p.url;$("featureTitle").textContent=p.title;$("featureStatus").textContent=en?"IN DEVELOPMENT / REFERENCE PHOTO":"개발 중 / 관련 사진 (게임 화면 아님)";$("featureCaption").textContent=en?p.en:p.ko;const src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(p.file)+"?width=480";if(im.dataset.file!==p.file){im.dataset.file=p.file;im.hidden=false;im.src=src}im.alt=en?p.en:p.ko;$("featureCredit").href="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(p.file);$("featureCredit").textContent=p.credit;$("featureNext").textContent=en?"Next collection ↻":"다음 컬렉션 ↻";$("featurePause").textContent=paused?(en?"Resume":"자동 전환 켜기"):(en?"Pause":"자동 전환 끄기");$("featurePause").setAttribute("aria-pressed",String(paused))}
-function next(){index=(index+1)%projects.length;paint()}$("featureImage").addEventListener("error",()=>{$("featureImage").hidden=true});$("featureNext").addEventListener("click",next);$("featurePause").addEventListener("click",()=>{paused=!paused;paint()});new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});setInterval(()=>{if(!paused&&!document.hidden&&!root.matches(":hover")&&!root.contains(document.activeElement))next()},12000);paint()})();
+/* Reuse the homepage's existing featured rotation; local game captures only.
+   Development concepts use abstract CSS art rather than fake gameplay. */
+(function(rootFactory){
+ if(typeof module==="object"&&module.exports)module.exports=rootFactory();
+ else rootFactory().mount(document);
+})(function(){
+ "use strict";
+ const captures="https://github.com/yj-yu/univ-rpg/blob/cf3abfc9946aaf0772a224e3391334f3669bb08e/screenshots/";
+ const items=[
+ {id:"campus",theme:"forest",image:"screenshots/snu-angled.webp",href:"?category=campus#worlds",credit:captures+"snu-angled.webp",kind:"capture",category:["캠퍼스 컬렉션","Campus collection"],title:["관악의 오후","An afternoon at Gwanak"],caption:["실제 캠퍼스에서 시작하는 새로운 여행","Start a journey across real campuses"]},
+ {id:"city",theme:"city",image:"screenshots/yongam-walk.jpg",href:"?category=city#worlds",credit:"https://github.com/yj-yu/yongam-rpg/blob/7d263a483567db835ee7a28bc2ae0bcc76bbed30/docs/images/yongam-walk.jpg",kind:"archive",category:["도시와 마을","Cities and neighborhoods"],title:["청주 용암동","Yongam-dong, Cheongju"],caption:["익숙한 동네를 걷는 가상 여행","Walk through a familiar neighborhood"]},
+ {id:"kaist",theme:"sky",image:"screenshots/kaist-wide.webp",href:"?category=campus#worlds",credit:captures+"kaist-wide.webp",kind:"capture",category:["캠퍼스 탐험","Campus exploration"],title:["과학의 캠퍼스","A campus of science"],caption:["KAIST에서 새로운 장소와 이야기를 발견하세요","Discover new places and stories at KAIST"]},
+ {id:"army",theme:"olive",symbol:"★",href:"https://github.com/yj-yu/army-rpg",kind:"concept",category:["개발 컬렉션","In development"],title:["ARMY RPG","ARMY RPG"],caption:["군대 생활을 소재로 한 허구의 코미디 세계","A fictional world of military-life comedy"]},
+ {id:"wild",theme:"amber",symbol:"1938",href:"https://github.com/yj-yu/wild-rpg",kind:"concept",category:["개발 컬렉션","In development"],title:["WILD RPG","WILD RPG"],caption:["전차 시대 종로를 모티브로 한 창작 세계","A fictional world inspired by tram-era Jongno"]},
+ {id:"workshop",theme:"violet",symbol:"◇",href:"developers.html",kind:"community",category:["오픈소스 작업실","Open-source workshop"],title:["우리의 세계를 만들다","Build our own worlds"],caption:["사진, 지도, 3D 에셋, 코드로 함께 기여하세요","Contribute photos, maps, 3D assets and code"]}
+ ];
+ const labels={capture:["게임 캡처","GAME CAPTURE"],archive:["이전 버전 게임 캡처","ARCHIVED GAME CAPTURE"],concept:["개발 중 / 콘셉트 그래픽","IN DEVELOPMENT / CONCEPT ART"],community:["함께 만드는 에타버스","COMMUNITY WORKSHOP"]};
+ function mount(doc){
+  const $=id=>doc.getElementById(id),root=$("featuredProject");if(!root)return;
+  const media=matchMedia("(prefers-reduced-motion: reduce)");let index=0,paused=media.matches;
+  const lang=()=>doc.documentElement.lang==="en"?1:0;
+  const dots=$("featureDots"),im=$("featureImage"),scene=$("featureLink");
+  const buttons=items.map((item,i)=>{const b=doc.createElement("button");b.type="button";b.addEventListener("click",()=>go(i,true));dots.append(b);return b});
+  function paint(announce=false){
+   const p=items[index],l=lang();root.dataset.theme=p.theme;scene.dataset.kind=p.kind;scene.href=p.href;
+   $("featureCounter").textContent=String(index+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");
+   $("featureCategory").textContent=p.category[l];$("featureTitle").textContent=p.title[l];$("featureCaption").textContent=p.caption[l];$("featureStatus").textContent=labels[p.kind][l];$("featureSymbol").textContent=p.symbol||"";
+   if(p.image){if(im.dataset.file!==p.image){im.dataset.file=p.image;im.src=p.image;im.hidden=false}im.alt=p.title[l]+" — "+labels[p.kind][l];}else{im.hidden=true;im.alt="";}
+   const credit=$("featureCredit");credit.hidden=!p.credit;if(p.credit)credit.href=p.credit;credit.textContent=l?"Capture source":"캡처 출처";
+   $("featurePrev").setAttribute("aria-label",l?"Previous collection":"이전 컬렉션");$("featureNext").setAttribute("aria-label",l?"Next collection":"다음 컬렉션");
+   $("featurePause").setAttribute("aria-label",paused?(l?"Resume rotation":"자동 전환 켜기"):(l?"Pause rotation":"자동 전환 끄기"));
+   $("featurePause").setAttribute("aria-pressed",String(paused));$("featurePause").textContent=paused?"▷":"Ⅱ";
+   dots.setAttribute("aria-label",l?"Choose collection":"컬렉션 선택");
+   buttons.forEach((b,i)=>{b.setAttribute("aria-label",items[i].title[l]);b.setAttribute("aria-current",String(i===index));});
+   if(announce)$("featureLive").textContent=p.title[l];
+  }
+  function go(i,announce=false){index=(i+items.length)%items.length;scene.classList.remove("showcase-enter");paint(announce);void scene.offsetWidth;scene.classList.add("showcase-enter");}
+  im.addEventListener("error",()=>{im.hidden=true;});
+  $("featureNext").addEventListener("click",()=>go(index+1,true));$("featurePrev").addEventListener("click",()=>go(index-1,true));
+  $("featurePause").addEventListener("click",()=>{paused=!paused;paint()});
+  media.addEventListener?.("change",e=>{if(e.matches){paused=true;paint()}});
+  new MutationObserver(()=>paint()).observe(doc.documentElement,{attributes:true,attributeFilter:["lang"]});
+  setInterval(()=>{if(!paused&&!doc.hidden&&!root.matches(":hover")&&!root.contains(doc.activeElement))go(index+1)},6500);
+  paint();
+ }
+ return {items,labels,mount};
+});

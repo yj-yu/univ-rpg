@@ -18,7 +18,7 @@ for(const file of fs.readdirSync(root)){
     }
   }
 }
-for(const test of ["studio.test.cjs","certificate.test.js","registration.test.cjs","contributions.test.mjs","catalog.test.cjs","activity.test.cjs","status.test.mjs"]){
+for(const test of ["studio.test.cjs","certificate.test.js","registration.test.cjs","contributions.test.mjs","catalog.test.cjs","activity.test.cjs","status.test.mjs","featured.test.cjs"]){
   const target=path.join(root,"tests",test);if(!fs.existsSync(target))throw Error("Missing regression suite: "+test);
   execFileSync(process.execPath,[target],{cwd:root,stdio:"inherit"});
 }
