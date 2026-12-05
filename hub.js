@@ -1084,17 +1084,21 @@
     drawFriends(); open();
   }
 
+  var gamesData = getJSON("games.json");
+  var worldsData = getJSON("worlds.json").then(function (document) {
+    if (!document || !Array.isArray(document.worlds)) throw new Error("Invalid world directory");
+    return document;
+  });
+  // Keep the independent result available even if the campus request fails.
+  window.EtaverseWorldData = worldsData;
   var hubData = Promise.all([
-    getJSON("games.json"),
+    gamesData,
     Promise.resolve(null),
     getJSON("status.json").then(function (document) {
       if (!document || typeof document !== "object" || ![document.repos, document.repositories].some(function (records) { return records && typeof records === "object" && !Array.isArray(records); })) throw new Error("Invalid activity snapshot");
       return document;
     }).catch(function () { activityStatusUnavailable = true; return null; }),
-    getJSON("worlds.json").then(function (document) {
-      if (!document || !Array.isArray(document.worlds)) throw new Error("Invalid world directory");
-      return document;
-    }).catch(function () { activityWorldsUnavailable = true; return null; })
+    worldsData.catch(function () { activityWorldsUnavailable = true; return null; })
   ]);
   window.EtaverseHubData = hubData;
   hubData.then(function (r) {

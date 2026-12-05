@@ -82,3 +82,28 @@ console.log("PASS bilingual showcase image failure labels");
   context.load("");context.notes();assert.equal(element.textContent,"saveFailed");
   console.log("PASS independent catalog and bookmark storage warnings");
 }
+
+// Shared directory requests must survive a campus failure without downloading worlds twice.
+(async()=>{
+  const vm=require("node:vm");
+  const load=platform.slice(platform.indexOf("  async function load(retry)"),platform.indexOf("  function showHashTarget()"));
+  const worlds={worlds:[{id:"yongam-rpg"}]},games={games:[{id:"kaist"}]},status={repos:{}};
+  async function scenario({campus=true,world=true,shared=true,retry=false,duplicate=true,stat=true}={}){
+    const calls=[],els={worldRetry:{},worldResult:{}};
+    const window={EtaverseHubData:campus?Promise.resolve([games,null,stat?status:null,world?worlds:null]):Promise.reject(Error("campus unavailable"))};
+    window.EtaverseHubData.catch(()=>{});
+    if(shared){window.EtaverseWorldData=world?Promise.resolve(worlds):Promise.reject(Error("world unavailable"));window.EtaverseWorldData.catch(()=>{});}
+    const ctx={window,document:{activeElement:null},$:k=>els[k],json:async url=>{calls.push(url);if(url==="games.json")return games;if(url==="status.json")return status;if(duplicate)return worlds;throw Error("duplicate worlds unavailable");},EtaverseCatalog:{create:(g,w)=>({g,w})},emptyRegistry:{worlds:[]},labels(){},render(){},syncURL(){},t:x=>x};
+    vm.createContext(ctx);
+    const result=await vm.runInContext('let request=0,noteKey="",catalog,statusDocument;'+load+';load('+retry+').then(()=>({catalog,noteKey,worldResult:$("worldResult").textContent}));',ctx);
+    return {...result,calls};
+  }
+  let r=await scenario({campus:false,duplicate:false});assert.equal(r.catalog.w,worlds);assert.equal(r.noteKey,"partial");assert.equal(r.calls.length,0);
+  r=await scenario();assert.equal(r.catalog.g,games);assert.equal(r.catalog.w,worlds);assert.equal(r.noteKey,"");assert.equal(r.calls.length,0);
+  r=await scenario({world:false});assert.equal(r.catalog.g,games);assert.equal(r.catalog.w.worlds.length,0);assert.equal(r.noteKey,"partial");assert.equal(r.calls.length,0);
+  r=await scenario({campus:false,world:false});assert.equal(r.catalog,undefined);assert.equal(r.worldResult,"loadingFailed");assert.equal(r.calls.length,0);
+  r=await scenario({stat:false});assert.equal(r.catalog.w,worlds);assert.equal(r.noteKey,"partial");
+  r=await scenario({shared:false,campus:false});assert.equal(r.catalog.w,worlds);assert.equal(r.calls.length,1);
+  r=await scenario({retry:true});assert.equal(r.catalog.w,worlds);assert.equal(r.noteKey,"");assert.equal(r.calls.length,3);
+  console.log("PASS shared world request recovery and explicit retry");
+})().catch(error=>{console.error(error);process.exitCode=1;});
