@@ -115,7 +115,7 @@
     activityPagesPending: ["진행 중","In progress"],
     activityPagesOther: ["상태 확인","View status"],
     galleryTitle: ["게임 속 캠퍼스","Inside the game"],
-    galleryNote: ["배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 3일). 화면 안내는 가렸습니다.","Taken from the live games in a browser with the camera lifted high above campus (Dec 3, 2026). The on-screen UI is hidden."],
+    galleryNote: ["배포된 게임을 브라우저로 열고 하늘 높이 시점을 옮겨 찍은 화면입니다(2026년 12월 5일, 건물과 모델을 다 불러온 뒤). 화면 안내는 가렸습니다.","Taken from the live games in a browser with the camera lifted high above campus (Dec 5, 2026, after every building and model finished loading). The on-screen UI is hidden."],
     gallerySnu: ["관악 RPG 캠퍼스 플레이 화면","Gwanak RPG gameplay"],
     galleryKaist: ["KAIST RPG E19 건물 렌더링","KAIST RPG E19 in-game render"],
     workshopTitle: ["함께 만든 변화", "Changes we made together"],
