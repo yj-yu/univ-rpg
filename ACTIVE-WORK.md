@@ -10,6 +10,14 @@
 - WORLD main `aa55e74b949d68c09add39962c621676c8e868bb`; 최근 용암 스테이징 성공은 캐릭터 호환의 증거 아님. 실제 연속 동작, 차량/점프/두 클라이언트/실기기 FPS 및 표본 대학 브라우저 검증 전 일괄 전파 금지.
 - QA-001 (P1): [허브 Pages #116](https://github.com/yj-yu/univ-rpg/actions/runs/47511909655) 기준 SHA `1a029f364c8f3fa7eb9658c5152a9ea97df80b7c`, build 145648894813/deploy 145649080402 성공. 실제 로그 node tools/check.mjs 9개 회귀 스위트, 15 JS/9 HTML/JSON/참조 PASS, 상태 수집 및 정적 빌드/로고 처리/업로드/배포 단계 성공. 신규 허브 회귀 실패 없음. 실제 사진 서버/공개 URL 브라우저/실기기는 미확인.
 - NEW-001 (P2), blocked: games.json 캠퍼스 34, worlds.json 용암동 1, platform.js ARMY/WILD 2 확인. 신규 후보 착수 보류.
-- 다음 한 가지: KAIST 담당 회차에서 Wave 중단 후보(이동/점프/승하차/피격/다운에서 wavePending=0, 정지 시에만 인사)를 실제 게임 브라우저에서 검증한다. 즉시 취소 후 재열기 및 Idle 복귀의 연속 캡처도 기존 회귀와 함께 확인. 후보의 다른 저장소 반영은 해당 담당 작업에서만 진행.
-- 차단: 이번 회차에도 직접 GitHub DNS 조회 실패(git ls-remote), 전체 게임 브라우저 및 공개 URL 검증 미실시. Chromium 축소 재현과 CI 로그 검토를 실제 게임 검증과 구분. 새 세션 초기화 확인 없음.
+- 다음 한 가지: KAIST 담당 회차에서 Wave 중단 후보를 실제 게임의 의상 확정 직후 W/Shift, 점프 및 승하차 연속 화면으로 검증한다. 원본 후보의 다른 게임 반영은 해당 담당 작업에서만 진행.
+- 차단: 직접 GitHub DNS 조회 실패(git ls-remote), 내려받은 실제 Pages 산출물을 로컬 HTTP로 서빙하여 Chromium 접근을 시도했지만 ERR_BLOCKED_BY_ADMINISTRATOR로 중단. 새 세션 초기화 확인 없음. 실제 CI 및 캡처와 로컬 정적 검사를 구분.
 - 보호: 허브 UI/입장 링크/ID/저장/사진 기능/마지막 정상 공개판/병행 변경/워크플로/다른 모든 게임 및 템플릿(읽기 전용)/스케줄. 신규 세계 제작 및 일괄 전파 없음.
+
+## 2026-12-05 후속 확인 (RIG-003/004/005, QA-001)
+- 허브 기준 main `a253c4982b982fb4c3187c250f39baf4cd639131`, 열린 PR 0. [Pages #117](https://github.com/yj-yu/univ-rpg/actions/runs/47516789373) build 145664009899/deploy 145664379305 성공, 마지막 확인 공개 SHA는 기준 main. 실제 로그 node tools/check.mjs 9개 회귀 스위트 및 15 JS/9 HTML 검사 PASS. 상태 수집, 정적 빌드, 로고 및 배포 단계 성공.
+- #117 실제 Pages ZIP을 내려받아 배포된 JS 15개에 node --check 수행(통과), catalog-core.create/validateRegistry 실제 데이터 검사: 34 캠퍼스+1 실제 세계, ID 35개 고유, 입장 URL 누락 0, registry valid; 별도 platform.js ARMY/WILD 가상 항목 2개 유지. 산출물의 시점상 상태는 pending 31/success 3/failed 1이며 실시간 가동 여부가 아님. 신규 후보 착수 보류.
+- POSTECH의 허브에 기록된 [#530](https://github.com/yj-yu/postech-rpg/actions/runs/47516354790) 실패 로그에서 missing or duplicate OSM building mesh 단언 실패, 배포 skipped 확인. OSM 없는 건물 1채를 되돌린 SHA `e6e7b009e24a39fee663177adc6919a98760674c`의 [#531](https://github.com/yj-yu/postech-rpg/actions/runs/47516908404) 실제 browser smoke/static checks/public endpoint/deploy 성공 확인(마지막 확인 정상 공개 SHA). 최신 main `5b266860cce3d4c48690b890ec0e95b9c8fcb676` [#535](https://github.com/yj-yu/postech-rpg/actions/runs/47520725859)는 확인 시 진행 중. 타 저장소 수정 없음.
+- KAIST 최신 main `b53759ebaa90f76e3274c1df054186a009020cfd` [Pages #219](https://github.com/yj-yu/kaist-rpg/actions/runs/47518948428) 실제 avatar browser 145670732055 및 deploy 145672126096 성공, PASS tests/avatar-browser.js. 신규 색 변경과 취소에서 동일 model/mixer 보존 단언 포함. 실제 avatar-qa artifact 15932197712의 PC/모바일 10장 검토: 보행/달리기 단일 프레임에서 큰 골반 분리 미관찰, custom의 팔 벌어짐은 남음. 연속 모션 검증 아님. 실제 배포 파일 campus-avatar.js 및 avatar-gltf-loader.js node --check 통과. avatar blob 312ac240a52d57af6be1dc6e2467415ad4c5fac1의 Wave 우선 분기 유지.
+- 대학 원본 main `42f75cc1ec3dbd9e2cd1a523d0d329fb95fe77e7` [#535](https://github.com/yj-yu/univ-rpg-template/actions/runs/47520796530) build/deploy skipped, avatar blob 7fa1b98f43d401fa3a1a816cb081efc27bbeba35도 Wave 우선 분기 유지. 실제 렌더/차량/점프/두 클라이언트/실기기 성능의 후보 검증 미완료, 일괄 전파 금지.
+- 변경: ACTIVE-WORK.md만 갱신, 변경 SHA는 이 문서의 Git 커밋. 코드 및 워크플로 변경 없음. 다른 저장소 읽기 전용. 스케줄 유지.
