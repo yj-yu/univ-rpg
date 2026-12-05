@@ -209,3 +209,8 @@ English: ARMY has a successful browser-tested Pages deployment record; it is not
 메인 회전 쇼케이스에서 캠퍼스/도시를 누르면 기존 카테고리 바로가기 동작을 재사용한다. 선택한 정렬과 언어를 보존하고 이전 검색 및 저장 목록 필터를 해제한다. 일반 클릭은 현재 목록으로 이동하며 수정키/새 탭 링크도 유지한다. ARMY, WILD 및 작업실로 전환하면 이전 카테고리 표식을 지우고 현재 언어를 전달한다. 게임 주소, 캡처와 일러스트 및 기존 배포 상태를 변경하지 않는다. 자연 후보의 추가 공공 자료는 docs/NATURE-WORLD-CANDIDATES.md에 기록했으며 신규 게임은 착수하지 않았다. 변경한 JS 및 테스트 파일 3개 구문 검사와 Node URL/Event로 재현한 36개 링크 조건은 통과했다. 전체 빌드 및 실제 브라우저 확인은 네트워크 제한으로 미실시다.
 
 The rotating showcase reuses the existing directory category-link and language-link mechanisms rather than introducing a second navigation state. Category markers are cleared on direct-entry slides. Source URLs and deployment evidence are unchanged.
+
+
+## 2026-12-05 캠퍼스 카드 배포 표기 / Campus card deployment labels
+캠퍼스 미리보기 카드에 기존 수집 배포 기록이 미확인, 진행 중 또는 문제 상태일 때 해당 상태를 바로 표시한다. 상세 정보에는 개발 미리보기 상태와 배포 근거를 유지한다. 성공 기록이 있는 미리 보기, 공개된 캠퍼스, 용암동 및 ARMY/WILD 표시와 입장 주소는 그대로 유지한다. 실시간 접속으로 해석하지 않는다. 캐시 버전 campus-deploy-state-1. platform.js와 catalog-core.js V8 구문 검사 및 실제 목록 JSON 기반의 모의 URL/DOM 카드 한영 상태 검사 172개 조건 통과. 전체 사이트 빌드 및 실제 브라우저는 로컬 GitHub DNS 제한으로 미실시.
+English: Campus preview cards expose collected pending, failed or unverified deployment states while preserving the development-stage label in details and all launch actions. This is not a live availability check. Mocked render checks are not browser tests.

@@ -62,3 +62,11 @@ English: The official park visitor-map page was inspected visually, and one lice
 - 허브 main 24b8d793dde4f99db6b6e19896124a7d4ade4e56, [Pages #99](https://github.com/yj-yu/univ-rpg/actions/runs/47449442653) 성공 및 열린 PR 없음. 검색한 RPG 저장소 41개와 캠퍼스 34개, 용암동 및 ARMY/WILD 기존 등록을 재확인했다. WORLD 최신 용암동 스테이징과 대학 템플릿의 최신 기록은 이전 조사와 동일하다. 신규 공원 저장소 생성이나 공개 등록은 계속 보류한다.
 
 English: Seoul's creative-photo page lists 15 downloadable images with editorial/commercial-use terms, not a verified open redistribution or derivative license. Two small previews were viewed; no full-resolution files or camera geometry were acquired. The DEM tile name is derived from the documented naming rule, not verified availability or elevation data. The original spatial files and photo/asset rights remain necessary before implementation.
+
+
+## 2026-12-05 원작 에셋 다운로드 경로와 템플릿 재검토 / Asset acquisition checkpoint
+- [Kenney Nature Kit 원작자 페이지](https://kenney.nl/assets/nature-kit)에서 330개 파일, CC0, 무료 다운로드 안내 재확인. [공식 ZIP 직접 주소](https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip)까지 확인했으나 접근 실패. 원본 ZIP, 내부 License.txt, 개별 모델 축척 및 성능은 미확인이다. 범용 식생/돌 후보이지 실제 억새 형태의 근거가 아니다.
+- [2018년 사진 14번](https://commons.wikimedia.org/wiki/File:Haneul_Park_Seoul_14.jpg)은 U2em의 CC BY-SA 3.0 사진으로 13번과 동일한 기록 위치 및 표고 152m를 갖는다. 독립 관찰 위치나 지형 표고로 계산하지 않는다. 원본 및 방향 검증 전에는 20장 기준을 충족했다고 보지 않는다.
+- 기존 main 701a5ad9a628eb00c8d1300c0324fd633c17362d, [Pages #100](https://github.com/yj-yu/univ-rpg/actions/runs/47456996837) 성공, 열린 PR 0건. 캠퍼스 34개, 용암동 1개, 창작 세계 2개 및 RPG 저장소 검색 41개 재확인. WORLD 최신 [07ee1e2](https://github.com/yj-yu/world-rpg-template/commit/07ee1e25db0be50bcf6a6da85cebd754b91a94e0)의 [용암동 스테이징 #15](https://github.com/yj-yu/world-rpg-template/actions/runs/47457366462) 성공. 대학 템플릿 기존 SHA d7cfcedfc03a874467e16bddceafc1340bf709b1, Pages skipped, 캐릭터/차량 회귀 성공. 자연 후보의 검증은 아니다.
+- 기존 후보 우선 유지. 지도, 고도, 사진과 에셋 원본 및 권리 검토 전에는 새 저장소, 스테이징, 허브 등록 보류.
+English: The official asset ZIP URL was identified but could not be downloaded. A second photo repeats an earlier camera position and unreliable altitude, not independent survey geometry. WORLD staging #15 is for Yongam only. No park implementation or public entry approved.
