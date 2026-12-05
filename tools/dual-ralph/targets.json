@@ -33,7 +33,7 @@
       "steps": [
         "Check shared pages and contribution flows",
         "Build site folder",
-        "Deploy to GitHub Pages"
+        "Run actions/deploy-pages@v4"
       ]
     },
     {
