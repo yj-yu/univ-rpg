@@ -1,9 +1,12 @@
 # ACTIVE WORK
 
-- QA-001 (P1), blocked / 허브 갤러리 안정화. 기준 main `2eea5c5e34b0848a24512faff24bc4ac6491e99c`, player-photos.js blob `48b51ea60a77a6238f585d6a9d690139ad5dedc2`. 열린 PR 0.
-- 마지막 정상 배포: [Pages #105](https://github.com/yj-yu/univ-rpg/actions/runs/47480007717), 기준 SHA와 동일. 2026-12-05 실제 build/deploy 성공, 기존 8개 회귀 스위트 및 15 JS/9 HTML 참조 검사, 정적 빌드, 로고 34개 성공 로그 확인.
-- 갤러리: 저장 데이터 형식 복구 및 사진 관리 권한 경계 검증이 남아 있음. 원본 Git blob 일치 확인, 로컬 원본/후보 `node --check` 통과. VM에서 손상 저장 형식 7종, 정상 소유 기록 보존, 서버 정책 5종 통과. 브라우저 실제 조작/요청 및 전체 빌드는 미검증. 코드 변경 SHA 없음; 이 문서만 기록.
-- RIG-003/004 (P0), read-only 확인: 대학 템플릿 `b5016a1397c9ebba28a9edde9e275434d18a9c7b`의 [rig #5](https://github.com/yj-yu/univ-rpg-template/actions/runs/47480495292) 실제 로그에서 975 자세 및 닫힌 스킨 검사 통과, [차량 #9](https://github.com/yj-yu/univ-rpg-template/actions/runs/47480495271) 경북대 지도 keyboard/touch starter-entry 검사 통과. [Pages #483](https://github.com/yj-yu/univ-rpg-template/actions/runs/47480495294) build/deploy 모두 skipped. 허벅지 연결의 실제 보행/달리기 화면 및 모바일 렌더링 검증 미확인. WORLD 호환 작업은 해당 검증 이후 담당자 범위에서 진행.
-- 다음 한 가지: 허브 갤러리 수정 후보를 현재 main 기준으로 재현하고 실제 브라우저 회귀 및 전체 check/build-static을 완료한 뒤에만 반영. 공용 리그는 담당 템플릿의 화면 증거를 읽기 전용으로 확인.
-- 차단: GitHub 직접 DNS 실패, 로컬 테스트 브라우저 탐색 ERR_BLOCKED_BY_ADMINISTRATOR. 연결 도구는 GitHub 파일/CI 조회 가능. 별도 세션 초기화 기능 미확인.
-- 보호: 기존 입장 링크, 게임 ID/저장 및 사진 기능, 마지막 정상 공개판, 다른 작업자 파일, 워크플로, 모든 대학/게임 저장소(허브 작업에서는 읽기 전용). 신규 세계는 안정성 우선 기간 착수 보류.
+- QA-001 (P1), verify / 허브 갤러리 안정화. 기준 main `5ef4067994f89bafce80a866c43599303903ee8b`, player-photos.js blob `48b51ea60a77a6238f585d6a9d690139ad5dedc2`. 열린 PR 0.
+- 마지막 정상 배포: [Pages #110](https://github.com/yj-yu/univ-rpg/actions/runs/47484079600), 기준 SHA와 동일. 실제 build/deploy 단계 성공, 15 JS/9 HTML 참조 검사, 정적 빌드 및 로고 34개 성공 로그 확인. #106/107 취소 이후 #108/109/110 성공. 브라우저 공개 접속은 별도 확인 필요.
+- 2026-12-05: Pages #110 산출물 15916589890 다운로드 및 원본 JS blob 일치 확인. Chromium에서 실제 gallery.html DOM과 원본 JS를 사용한 오프라인 검사로 저장 복구/사진 관리 권한 문제 두 건 재현. 서버/저장은 합성 fixture, 외부 요청 금지. 로컬 후보는 소유 데이터 형식 검증, 공식 서버에 한정한 관리 동작, 리다이렉트 제한 및 다른 정상 소유 기록 보존을 적용. 한영/PC 및 모바일 설정의 10개 브라우저 DOM 조건과 node --check 통과. 실제 서버 요청 및 정상 사이트 URL 탐색 검증은 미실시.
+- 후보 산출물에서 check.mjs의 정적 검사 부분(15 JS, 9 HTML, JSON과 로컬 참조) 통과. 원본 blob `4e2c070036c52df7f06827bf9b0bda90e205aea4`의 tools/build-static.mjs를 이용한 산출물 재패키징 성공. 소스 전체의 8개 회귀 스위트는 후보에서 미실행(배포 산출물에 테스트 파일 없음). 코드 변경 SHA 없음; 이번 커밋은 상태 기록만.
+- RIG-005 (P0), read-only 확인: KAIST [Pages #195](https://github.com/yj-yu/kaist-rpg/actions/runs/47483988363)는 Ubuntu 26.04/Playwright 1.51.1 지원 문제로 아바타 검사 실행 전 실패. [Pages #196](https://github.com/yj-yu/kaist-rpg/actions/runs/47484163843), SHA `91f62c059016dcb16f36a2546379a3ecab19d480`는 실제 Chromium 아바타 단계와 build/deploy 성공. 로그에서 PC/mobile skinCount 10, Idle 및 옷장 저장, tests/avatar-browser.js PASS 확인.
+- #196 avatar-qa 산출물 15918135043의 실제 캡처 5장(walk/run, mobile move, desktop/mobile custom)을 다운로드하여 직접 검토. 후면 보행/달리기 및 의상 변경 장면에서 명백한 골반-허벅지 분리 없음. 모바일 이동 캡처에서는 상호작용 안내가 발 일부를 가림. 연속 보행 영상, 전면/측면, 승하차 및 멀티는 이 검사로 확인하지 못함. 서버/날씨 off, 저그래픽 검사이며 공용 전파 완료 판정 금지.
+- RIG-003/004 (P0), read-only 확인: 대학 템플릿 main `76a64e1478ff6ff5841afef76bee5f3576f62705` [Pages #487](https://github.com/yj-yu/univ-rpg-template/actions/runs/47484828965) build/deploy skipped. 이전 [rig #5](https://github.com/yj-yu/univ-rpg-template/actions/runs/47480495292) 975 자세 수치 검사 통과판은 실제 표면 확인과 다름. WORLD main `aa55e74b949d68c09add39962c621676c8e868bb`, [용암 스테이징 #16](https://github.com/yj-yu/world-rpg-template/actions/runs/47465077449) 성공은 이전 SHA 기준이며 캐릭터 호환 검증으로 해석하지 않음. 다른 저장소는 미수정.
+- 다음 한 가지: QA-001 원본 전체 소스 확보 후 동일 후보의 전체 node tools/check.mjs, tools/build-static.mjs 및 정상 URL 기반 브라우저 검사를 완료하고 캐시 버전을 갱신해 검증된 수정만 반영. RIG는 담당 작업자가 실제 연속 동작/승하차/멀티 검증 후 전파.
+- 차단: GitHub 직접 DNS 실패, 브라우저 localhost 탐색 ERR_BLOCKED_BY_ADMINISTRATOR. 연결 도구를 통한 실제 Pages/QA 산출물 확보와 오프라인 Chromium DOM 검사는 가능. 별도 세션 초기화 기능 미확인.
+- 보호: 기존 입장 링크, 게임 ID/저장 및 사진 기능, 마지막 정상 공개판, 다른 작업자 파일, 워크플로, 대학/게임 저장소(허브 작업에서는 읽기 전용). 신규 세계는 안정성 우선 기간 착수 보류. 스케줄 변경 없음.
