@@ -65,3 +65,20 @@ console.log("PASS bilingual showcase image failure labels");
   raw=JSON.stringify(Array.from({length:1002},(_,i)=>"campus-"+i));listener({key:"etaverse.saved-worlds.v1",storageArea:area});assert.equal(ids().length,1000);
   console.log("PASS directory storage recovery and cross-tab synchronization");
 }
+
+// A failed bookmark write must not hide a catalog warning or outlive a successful retry.
+{
+  const vm=require("node:vm");
+  const click=platform.match(/if\(save\)\{const id=save\.dataset\.worldSave;[^\n]*?render\(id\);return;\}/)[0];
+  const notes=platform.match(/function renderNotes\(\)\{[^\n]+\}/)[0];
+  const element={},context={element,Set};
+  vm.createContext(context);
+  vm.runInContext('let noteKey="partial",saveFailed=false,saved=new Set(),fail=true;const savedKey="x",save={dataset:{worldSave:"kaist"}},allEntries=()=>[{id:"kaist"}],storage={set(){return !fail;}},render=()=>{},$=()=>element,t=x=>x;'+notes+';this.click=()=>{'+click+'};this.notes=renderNotes;this.fail=v=>{fail=v};this.load=v=>{noteKey=v};',context);
+  context.click();context.notes();assert.equal(element.textContent,"partial saveFailed");assert.equal(element.hidden,false);
+  context.load("invalid");context.notes();assert.equal(element.textContent,"invalid saveFailed");
+  context.fail(false);context.click();context.notes();assert.equal(element.textContent,"invalid");
+  context.load("");context.notes();assert.equal(element.hidden,true);assert.equal(element.textContent,"");
+  context.fail(true);context.click();context.notes();assert.equal(element.textContent,"saveFailed");
+  context.load("");context.notes();assert.equal(element.textContent,"saveFailed");
+  console.log("PASS independent catalog and bookmark storage warnings");
+}
