@@ -9,9 +9,11 @@
 <meta property="og:description" content="우리가 사는 실제 장소를 가상으로 만들고 함께 여행합니다. 캠퍼스에서 마을과 도시까지, 누구나 기여하는 에타버스.">
 <meta name="theme-color" content="#f5f6f2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="screenshots/snu-angled.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="hub.css?v=open-worlds-2">
 <link rel="stylesheet" href="polish.css?v=real-worlds-4">
 <link rel="stylesheet" href="platform.css?v=showcase-5">
@@ -57,7 +59,7 @@
   <div class="hero-worlds" id="featuredProject" aria-label="에타버스 컬렉션">
     <div class="showcase-top"><span class="showcase-kicker"><i aria-hidden="true"></i> ETAVERSE COLLECTIONS</span><span id="featureCounter">01 / 06</span></div>
     <a id="featureLink" class="hero-campus showcase-scene" data-category-link="campus" href="?category=campus#worlds">
-      <img id="featureImage" src="screenshots/snu-angled.webp" width="1280" height="720" alt="관악 RPG 게임 화면" decoding="async">
+      <img id="featureImage" src="screenshots/snu-angled.webp" width="1280" height="720" alt="관악 RPG 게임 화면" decoding="async" fetchpriority="high">
       <span class="showcase-art" aria-hidden="true"></span>
       <span class="showcase-shade" aria-hidden="true"></span>
       <span class="showcase-status" id="featureStatus">실제 게임 화면</span>
@@ -274,13 +276,13 @@
   </form>
 </dialog>
 
-<script src="emblem.js"></script>
-<script src="passport.js"></script>
-<script src="activity-core.js?v=activity-1"></script>
-<script src="hub.js?v=activity-2"></script>
-<script src="player-photos.js?v=3"></script>
-<script src="catalog-core.js?v=real-worlds-4"></script>
-<script src="platform.js?v=directory-storage-2"></script>
-<script src="featured-projects.js?v=9"></script>
+<script src="emblem.js" defer></script>
+<script src="passport.js" defer></script>
+<script src="activity-core.js?v=activity-1" defer></script>
+<script src="hub.js?v=activity-2" defer></script>
+<script src="player-photos.js?v=3" defer></script>
+<script src="catalog-core.js?v=real-worlds-4" defer></script>
+<script src="platform.js?v=directory-storage-2" defer></script>
+<script src="featured-projects.js?v=9" defer></script>
 </body>
 </html>

@@ -174,3 +174,4 @@ html[lang=en] .hero h1 { font-size: clamp(38px, 4.25vw, 58px); line-height: 1.18
 @media(prefers-reduced-motion:reduce){.showcase-enter img,.showcase-enter .showcase-caption{animation:none}.showcase-dots button,.showcase-arrow,#featuredProject .showcase-scene img{transition:none;transform:none}.showcase-timer{visibility:hidden}}
 
 .world-entry-pending{display:inline-flex;align-items:center;min-height:44px;color:var(--ink3);font-size:13px;font-weight:600}.world-card[data-world-id="army-rpg"] .world-cover img,.world-card[data-world-id="wild-rpg"] .world-cover img{object-fit:cover}
+.development-section,.platform-create,.campus-collection{content-visibility:auto;contain-intrinsic-size:auto 600px}

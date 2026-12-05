@@ -34,7 +34,7 @@
   const dots=$("featureDots"),im=$("featureImage"),scene=$("featureLink");
   const buttons=items.map((item,i)=>{
    const b=doc.createElement("button"),thumb=doc.createElement("img");
-   b.type="button";b.dataset.slide=item.id;thumb.alt="";thumb.decoding="async";thumb.loading="lazy";
+   b.type="button";b.dataset.slide=item.id;thumb.alt="";thumb.decoding="async";thumb.loading="lazy";thumb.fetchPriority="low";
    thumb.addEventListener("error",()=>{thumb.remove();b.textContent=String(i+1).padStart(2,"0");});
    b.append(thumb);thumb.src=item.image||item.art;
    b.addEventListener("click",()=>go(i,true));dots.append(b);return b;

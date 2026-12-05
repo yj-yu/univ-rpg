@@ -205,12 +205,29 @@
         if (next !== lang) { lang = next; translate(); }
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }
-    loading = true; translate();
-    fetch("games.json").then(function (r) { if (!r.ok) throw new Error("games"); return r.json(); }).then(function (j) {
+    var gamesReady = window.EtaverseHubData
+      ? window.EtaverseHubData.then(function (r) { return r && r[0]; }).catch(function () {
+          return fetch("games.json").then(function (r) { if (!r.ok) throw new Error("games"); return r.json(); });
+        })
+      : fetch("games.json").then(function (r) { if (!r.ok) throw new Error("games"); return r.json(); });
+    gamesReady.then(function (j) {
+      if (!j) return;
       (j.games || []).forEach(function (g) { games[g.id] = g; });
       translate();
     }).catch(function () {});
-    load(true);
+    var det = !full && grid.closest ? grid.closest("details") : null;
+    if (det && !det.open) {
+      loading = false; translate();
+      var started = false;
+      det.addEventListener("toggle", function () {
+        if (started || !det.open) return;
+        started = true;
+        load(true);
+      });
+    } else {
+      loading = true; translate();
+      load(true);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

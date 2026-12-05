@@ -318,7 +318,7 @@
   }
   function mapPinLabel(g) { return g18(g).name + " / " + t(playLabel(g)); }
   function drawMap() {
-    if (!geo) return;
+    if (!geo || !campusCollectionOpen()) return;
     var svg = $("map"), p = Passport.get(), h = "";
     var active = focusIn(svg), pin = active && active.closest(".pin"), focusedId = pin && pin.dataset.id;
     var insets = games.filter(function (g) { return g.mapInset; });
@@ -378,6 +378,7 @@
     random.setAttribute("aria-label", random.title);
   }
   function drawMarquee() {
+    if (!campusCollectionOpen()) return;
     var one = games.slice().sort(byName).map(function (g) { return '<a tabindex="-1" href="' + esc(g.url) + '" data-play="' + g.id + '" title="' + esc(mapPinLabel(g)) + '">' + emb(g, 96) + "</a>"; }).join("");
     $("marquee").innerHTML = one + one;
   }
@@ -407,6 +408,7 @@
   var galleryAllOpen=false;
   /* 첫 화면에는 커밋이 많은 4곳만, 나머지는 전체 보기로 (사용자 결정) */
   function drawGallery(){
+    if(!communityDetailsOpen())return;
     var grid=$("galleryGrid"),active=document.activeElement;
     var focused=grid.contains(active)?active:null;
     var focusedId=focused&&focused.dataset.gallery;
@@ -500,6 +502,7 @@
     return '<div class="sort-metric"><span>' + esc(t(label)) + '</span><b>' + esc(value) + '</b></div>';
   }
   function drawCards() {
+    if (!campusCollectionOpen()) return;
     var list = games.slice().sort(byMetric);
     var matches = list.filter(visible);
     var grid = $("grid"), key = cardFocusKey(focusIn(grid));
@@ -510,6 +513,7 @@
     restoreCardFocus(grid, key);
   }
   function drawRequests() {
+    if (!communityDetailsOpen()) return;
     if (!requests || !requests.length) { $("requests").hidden = true; return; }
     $("requests").hidden = false;
     $("reqList").innerHTML = requests.map(function (r) {
@@ -518,6 +522,7 @@
     }).join("");
   }
   function drawCollab() {
+    if (!communityDetailsOpen()) return;
     var box = $("colList"); if (!box) return;
     if (!collab) { box.innerHTML = ""; return; }
     if (!collab.length) { box.innerHTML = '<p class="col-empty">' + esc(t("colEmpty")) + "</p>"; return; }
@@ -560,7 +565,7 @@
     return { k: k, list: ids.slice().sort(byName) };
   }
   function drawWeek() {
-    if (!$("wkMine") || !games.length) return;
+    if (!$("wkMine") || !games.length || !communityDetailsOpen()) return;
     var p = Passport.get(), w = weekInfo(), th = theme(w, p), goal = Math.min(3, th.list.length);
     var got = th.list.filter(function (g) { var s = p.stamps[g.id]; return s && (s.last || s.first) >= w.start; }).length, done = got >= goal;
     $("wkMine").innerHTML = '<div class="wk-top"><b>' + esc(t("wkMine")) + '</b><small>' + esc(t("wkLeft")) + " " + w.left + "</small></div>" +
@@ -639,6 +644,7 @@
   }
   var WORK_STATES = {received:"workReceived",review:"workReview",done:"workDone",closed:"workClosed"};
   function drawWorkshop() {
+    if (!communityDetailsOpen()) return;
     var list = $("workshopList"), counts = $("workshopCounts"), choice = $("workshopFilter").value;
     if (!workshop || !Array.isArray(workshop.items)) {
       counts.innerHTML = "";
@@ -663,8 +669,63 @@
   $("feedList").addEventListener("click",function(event){var button=event.target.closest("[data-activity-repo]");if(!button)return;$("feedCampus").value=button.dataset.activityRepo;feedLimit=3;drawFeed();$("feedCampus").focus();});
   $("workshopFilter").addEventListener("change",drawWorkshop);
 
+  var campusCollectionEl = $("campusCollection"), communityDetailsEl = $("communityDetails");
+  var geoPromise = null, communityLoaded = false, liveLoaded = false, presenceStarted = false, templateUrl = null, templateChecked = false;
+  function campusCollectionOpen() { return !campusCollectionEl || campusCollectionEl.open; }
+  function communityDetailsOpen() { return !communityDetailsEl || communityDetailsEl.open; }
+  function ensurePresence() {
+    if (!presenceStarted) {
+      presenceStarted = true;
+      presence();
+    }
+  }
+  function ensureCampusCollection() {
+    if (!campusCollectionOpen()) return;
+    if (!geo && !geoPromise) {
+      geoPromise = getJSON("korea.json").then(function (data) {
+        geo = data;
+        if (games.length && campusCollectionOpen()) drawMap();
+        return data;
+      }).catch(function () { geoPromise = null; return null; });
+    }
+    if (games.length) {
+      drawMap();
+      drawMarquee();
+      drawCards();
+      if (!liveLoaded) {
+        liveLoaded = true;
+        liveRefresh().then(function () { drawStats(); drawCards(); });
+      }
+      ensurePresence();
+    }
+  }
+  function ensureCommunityDetails() {
+    if (!communityDetailsOpen() || !games.length) return;
+    drawGallery();
+    drawWeek();
+    drawWorkshop();
+    drawRequests();
+    drawCollab();
+    if (!communityLoaded) {
+      communityLoaded = true;
+      loadRequests();
+      loadCollab();
+    }
+    ensurePresence();
+  }
+  if (campusCollectionEl) {
+    campusCollectionEl.addEventListener("toggle", function () {
+      if (campusCollectionEl.open) ensureCampusCollection();
+    });
+  }
+  if (communityDetailsEl) {
+    communityDetailsEl.addEventListener("toggle", function () {
+      if (communityDetailsEl.open) ensureCommunityDetails();
+    });
+  }
+
   var drawFriends = function () {};
-  function drawAll() { applyText(); drawFriends(); drawPresence(); drawStats(); drawMap(); drawMarquee(); drawCards(); drawRequests(); drawCollab(); drawWeek(); drawUpdated(); paintPass(); drawFeed(); drawWorkshop(); drawGallery(); }
+  function drawAll() { applyText(); drawFriends(); drawPresence(); drawStats(); ensureCampusCollection(); ensureCommunityDetails(); drawUpdated(); paintPass(); drawFeed(); }
   function redrawLive() { drawStats(); drawMap(); drawCards(); drawWeek(); paintPass(); }
 
   /* ---------- 여권 ---------- */
@@ -707,7 +768,14 @@
     if (lang === "en") g.en.short = initials || en || "NEW";
     $("aPreview").innerHTML = card(g, { preview: true });
   }
+  function updateTemplateHint() {
+    var selfInput = document.querySelector('input[name="aHow"][value="self"]');
+    var self = !!(selfInput && selfInput.checked);
+    $("tplHint").hidden = !(self && template);
+    if (template) $("tplHint").innerHTML = esc(t("tplHint")).replace("{s}", '<a href="' + esc(template) + '" target="_blank" rel="noopener">' + esc(template.replace("https://github.com/", "")) + "</a>");
+  }
   function openAdd() {
+    if (templateUrl && !templateChecked) { templateChecked = true; checkTemplate(templateUrl); }
     $("aColors").setAttribute("role", "group"); $("aColors").setAttribute("aria-label", t("aColor"));
     $("aMotifs").setAttribute("role", "group"); $("aMotifs").setAttribute("aria-label", t("aMotif"));
     $("aColors").innerHTML = ADD_COLORS.map(function (c) { return '<button type="button" data-ac="' + c + '" style="background:' + c + '" class="' + (c === add.color ? "on" : "") + '" aria-pressed="' + (c === add.color) + '" aria-label="' + c + '"></button>'; }).join("") +
@@ -715,9 +783,7 @@
     var keys = Object.keys(Emblem.motifs);
     $("aMotifs").innerHTML = keys.map(function (k) { var m = Emblem.motifs[k]; return '<button type="button" data-am="' + k + '" title="' + esc(lang === "en" ? m.en : m.ko) + '" aria-label="' + esc(lang === "en" ? m.en : m.ko) + '" aria-pressed="' + (k === add.motif) + '" class="' + (k === add.motif ? "on" : "") + '" style="--pc:' + add.color + '">' + Emblem.glyph(k, add.color) + "</button>"; }).join("");
     $("aColorPick").oninput = function () { setAddColor(this.value); };
-    var self = document.querySelector('input[name="aHow"][value="self"]').checked;
-    $("tplHint").hidden = !(self && template);
-    if (template) $("tplHint").innerHTML = esc(t("tplHint")).replace("{s}", '<a href="' + esc(template) + '" target="_blank" rel="noopener">' + esc(template.replace("https://github.com/", "")) + "</a>");
+    updateTemplateHint();
     addPreview();
     openDlg($("addDlg"));
     setTimeout(function () { $("aName").focus(); }, 50);
@@ -885,7 +951,7 @@
   function checkTemplate(url) {
     if (!url) return;
     var m = /github\.com\/([^/]+\/[^/]+)/.exec(url); if (!m) return;
-    cached("univ.tpl", 60 * 60 * 1000, "https://api.github.com/repos/" + m[1]).then(function (r) { if (r && !r.private) template = r.html_url; }).catch(function () {});
+    cached("univ.tpl", 60 * 60 * 1000, "https://api.github.com/repos/" + m[1]).then(function (r) { if (r && !r.private) { template = r.html_url; updateTemplateHint(); } }).catch(function () {});
   }
   /* 접속 현황은 미확인, 확인 완료, 연결 오류를 구분한다. 숫자만 갱신해 주간 도전 링크의 포커스를 보존한다. */
   function onlineTotal() {
@@ -941,7 +1007,7 @@
     if (LOBBY || !WORLD || WORLD === "off" || !window.fetch) return;
     var busy = false;
     function poll() {
-      if (busy || document.hidden) return; busy = true;
+      if (busy || document.hidden || (!campusCollectionOpen() && !communityDetailsOpen())) return; busy = true;
       fetch(WORLD.replace(/\/$/, "") + "/presence", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
         busy = false;
         updatePresence(m && m.schools, m && m.week, m && m.plaza);
@@ -1020,7 +1086,7 @@
 
   var hubData = Promise.all([
     getJSON("games.json"),
-    getJSON("korea.json").catch(function () { return null; }),
+    Promise.resolve(null),
     getJSON("status.json").then(function (document) {
       if (!document || typeof document !== "object" || ![document.repos, document.repositories].some(function (records) { return records && typeof records === "object" && !Array.isArray(records); })) throw new Error("Invalid activity snapshot");
       return document;
@@ -1032,15 +1098,12 @@
   ]);
   window.EtaverseHubData = hubData;
   hubData.then(function (r) {
-    games = r[0].games; owner = r[0].owner || owner; hubRepo = r[0].hub || hubRepo; geo = r[1];
+    games = r[0].games; owner = r[0].owner || owner; hubRepo = r[0].hub || hubRepo; if (r[1]) geo = r[1];
+    templateUrl = r[0].template || null;
     activityModel = window.EtaverseActivity.create(r[0], r[3], r[2]);
     if (r[2]) { status = r[2].repos || {}; workshop = r[2].workshop || null; window.__generated = /^\d{4}-/.test(r[2].generated) ? r[2].generated : null; }
     drawAll();
-    liveRefresh().then(function () { drawStats(); drawCards(); });
-    loadRequests();
-    loadCollab();
-    checkTemplate(r[0].template);
-    lobby(); presence(); friendsLive();
+    lobby(); friendsLive();
     if (location.hash === "#add") openAdd();
     window.UnivHub = { games: games, status: function (id) { var g = byId(id); return g ? st(g) : null; }, go: go, openAdd: openAdd };
   }).catch(function (e) {
