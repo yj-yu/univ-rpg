@@ -782,7 +782,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/University_of_Washington_signature.svg",
     "source": "https://commons.wikimedia.org/wiki/File:University_of_Washington_signature.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/uw-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/e53d89268c7b1e69ae81d8151c601be1d3f899be/screenshots/uw-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/uw-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/e53d89268c7b1e69ae81d8151c601be1d3f899be/screenshots/uw-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "unist",
@@ -1274,7 +1290,23 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Postech_Logotype.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Postech_Logotype.svg",
     "license": "PD-textlogo (Commons file page)"
-   }
+   },
+   "screenshots": [
+    {
+     "src": "screenshots/postech-wide.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/e53d89268c7b1e69ae81d8151c601be1d3f899be/screenshots/postech-wide.webp",
+     "ko": "남동쪽 하늘에서 본 캠퍼스 전경",
+     "en": "Campus overview from the southeast sky",
+     "kind": "render"
+    },
+    {
+     "src": "screenshots/postech-angled.webp",
+     "source": "https://github.com/yj-yu/univ-rpg/blob/e53d89268c7b1e69ae81d8151c601be1d3f899be/screenshots/postech-angled.webp",
+     "ko": "남서쪽에서 비스듬히 내려다본 캠퍼스",
+     "en": "Campus at a low angle from the southwest",
+     "kind": "render"
+    }
+   ]
   },
   {
    "id": "hknu",
