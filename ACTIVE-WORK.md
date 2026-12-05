@@ -6,4 +6,4 @@
 - RIG-003/004 (P0), read-only 확인: 대학 템플릿 `b5016a1397c9ebba28a9edde9e275434d18a9c7b`의 [rig #5](https://github.com/yj-yu/univ-rpg-template/actions/runs/47480495292) 실제 로그에서 975 자세 및 닫힌 스킨 검사 통과, [차량 #9](https://github.com/yj-yu/univ-rpg-template/actions/runs/47480495271) 경북대 지도 keyboard/touch starter-entry 검사 통과. [Pages #483](https://github.com/yj-yu/univ-rpg-template/actions/runs/47480495294) build/deploy 모두 skipped. 허벅지 연결의 실제 보행/달리기 화면 및 모바일 렌더링 검증 미확인. WORLD 호환 작업은 해당 검증 이후 담당자 범위에서 진행.
 - 다음 한 가지: 허브 갤러리 수정 후보를 현재 main 기준으로 재현하고 실제 브라우저 회귀 및 전체 check/build-static을 완료한 뒤에만 반영. 공용 리그는 담당 템플릿의 화면 증거를 읽기 전용으로 확인.
 - 차단: GitHub 직접 DNS 실패, 로컬 테스트 브라우저 탐색 ERR_BLOCKED_BY_ADMINISTRATOR. 연결 도구는 GitHub 파일/CI 조회 가능. 별도 세션 초기화 기능 미확인.
-- 보호: 기존 입장 링크, 게임 ID/저장 및 사진 기능, 마지막 정상 공개판, 다른 작업자 파일, 워크플로, 모든 대학/게임 저장소(특히 KAIST 종민 영역). 신규 세계는 안정성 우선 기간 착수 보류.
+- 보호: 기존 입장 링크, 게임 ID/저장 및 사진 기능, 마지막 정상 공개판, 다른 작업자 파일, 워크플로, 모든 대학/게임 저장소(허브 작업에서는 읽기 전용). 신규 세계는 안정성 우선 기간 착수 보류.
