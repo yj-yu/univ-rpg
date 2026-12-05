@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "owner": "yj-yu",
+  "targets": [
+    {
+      "name": "army-rpg",
+      "tests": [
+        [
+          "node",
+          "gameplay-tests/smoke.mjs"
+        ]
+      ],
+      "workflow": "stage-preview.yml",
+      "steps": [
+        "Run node gameplay-tests/smoke.mjs",
+        "Run node integration/smoke.cjs _site _qa",
+        "Deploy browser-tested preview"
+      ]
+    },
+    {
+      "name": "univ-rpg",
+      "tests": [
+        [
+          "node",
+          "tools/check.mjs"
+        ],
+        [
+          "node",
+          "tools/build-static.mjs"
+        ]
+      ],
+      "workflow": "pages.yml",
+      "steps": [
+        "Check shared pages and contribution flows",
+        "Build site folder",
+        "Deploy to GitHub Pages"
+      ]
+    },
+    {
+      "name": "gwanak-rpg"
+    },
+    {
+      "name": "kaist-rpg"
+    },
+    {
+      "name": "postech-rpg"
+    },
+    {
+      "name": "uw-rpg"
+    },
+    {
+      "name": "wild-rpg"
+    },
+    {
+      "name": "yongam-rpg"
+    },
+    {
+      "name": "kangwon-rpg"
+    },
+    {
+      "name": "gknu-rpg"
+    },
+    {
+      "name": "kyungpook-rpg"
+    },
+    {
+      "name": "gnu-rpg"
+    },
+    {
+      "name": "kongju-rpg"
+    },
+    {
+      "name": "kunsan-rpg"
+    },
+    {
+      "name": "kumoh-rpg"
+    },
+    {
+      "name": "dgist-rpg"
+    },
+    {
+      "name": "mokpo-rpg"
+    },
+    {
+      "name": "mmu-rpg"
+    },
+    {
+      "name": "pknu-rpg"
+    },
+    {
+      "name": "pnu-rpg"
+    },
+    {
+      "name": "seoultech-rpg"
+    },
+    {
+      "name": "UOS-rpg"
+    },
+    {
+      "name": "sunchon-rpg"
+    },
+    {
+      "name": "unist-rpg"
+    },
+    {
+      "name": "inu-rpg"
+    },
+    {
+      "name": "chonnam-rpg"
+    },
+    {
+      "name": "jbnu-rpg"
+    },
+    {
+      "name": "jejunu-rpg"
+    },
+    {
+      "name": "gist-rpg"
+    },
+    {
+      "name": "changwon-rpg"
+    },
+    {
+      "name": "chungnam-rpg"
+    },
+    {
+      "name": "cbnu-rpg"
+    },
+    {
+      "name": "hknu-rpg"
+    },
+    {
+      "name": "knue-rpg"
+    },
+    {
+      "name": "ut-rpg"
+    },
+    {
+      "name": "knsu-rpg"
+    },
+    {
+      "name": "kmou-rpg"
+    },
+    {
+      "name": "hanbat-rpg"
+    },
+    {
+      "name": "univ-rpg-template"
+    },
+    {
+      "name": "world-rpg-template"
+    },
+    {
+      "name": "rpg-core"
+    }
+  ]
+}
