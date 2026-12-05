@@ -3,10 +3,41 @@
    내 사진(localStorage "univ.myphotos", 게임과 같은 출처라 공유)은 지울 수 있고, 남의 사진은 신고할 수 있다. */
 (function () {
   "use strict";
+  var OFFICIAL = "https://univ-world.youngjae4yu.workers.dev";
+  function photoId(value) {
+    if (typeof value === "number") return Number.isSafeInteger(value) && value > 0 ? String(value) : null;
+    return typeof value === "string" && /^[1-9][0-9]*$/.test(value) && Number.isSafeInteger(Number(value)) ? value : null;
+  }
+  function ownedPhotos(raw) {
+    var result = Object.create(null), parsed;
+    try { parsed = JSON.parse(raw || "{}"); } catch (e) { return result; }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return result;
+    Object.keys(parsed).forEach(function (id) {
+      if (photoId(id) && typeof parsed[id] === "string" && parsed[id].length) result[id] = parsed[id];
+    });
+    return result;
+  }
+  function serverBase(value) {
+    return (value || OFFICIAL).replace(/^wss:/, "https:").replace(/^ws:/, "http:").replace(/\/ws\/?$/, "").replace(/\/$/, "");
+  }
+  function canManage(server) { return server === OFFICIAL; }
+  function freshPhotos(photos, items) {
+    var seen = new Set(items.map(function (p) { return p.id; })), fresh = [];
+    photos.forEach(function (p) {
+      var id = p && photoId(p.id);
+      if (!id || seen.has(id)) return;
+      seen.add(id); fresh.push(Object.assign({}, p, { id: id }));
+    });
+    return fresh;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { photoId: photoId, ownedPhotos: ownedPhotos, serverBase: serverBase, canManage: canManage, freshPhotos: freshPhotos };
+    return;
+  }
   var q = new URLSearchParams(location.search), store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } } };
   var lang = q.get("lang") || store.get("univ.lang") || ((navigator.language || "ko").slice(0, 2) === "ko" ? "ko" : "en");
   if (lang !== "en") lang = "ko";
-  var SRV = (q.get("server") || window.UNIV_SERVER || "wss://univ-world.youngjae4yu.workers.dev/ws").replace(/^wss:/, "https:").replace(/^ws:/, "http:").replace(/\/ws\/?$/, "");
+  var SRV = serverBase(q.get("server") || window.UNIV_SERVER);
   var T = {
     title: ["플레이어 사진", "Player photos"], sub: ["게임에서 P로 찍고 📤 올리기를 누르면 여기에 올라와요.", "Press P in a game, then 📤 Share, and your shot shows up here."],
     all: ["모든 캠퍼스", "All campuses"], more: ["더 보기", "Load more"], empty: ["아직 올라온 사진이 없어요. 게임에서 첫 사진을 올려 보세요!", "No photos yet. Share the first one from a game!"],
@@ -20,7 +51,7 @@
   function t(k) { return T[k][lang === "en" ? 1 : 0]; }
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function mine() { try { return JSON.parse(store.get("univ.myphotos") || "{}"); } catch (e) { return {}; } }
+  function mine() { return ownedPhotos(store.get("univ.myphotos")); }
   var games = {}, items = [], more = false, school = q.get("school") || "";
   function gname(id) { var g = games[id]; return g ? ((lang === "en" && g.en) || g.ko).short : id; }
   function when(at) { return new Date(at).toLocaleString(lang === "en" ? "en-US" : "ko-KR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); }
@@ -42,7 +73,12 @@
     var msg = el("p", "pp-msg"), row = el("div", "pp-row"), m = mine(), pending = false;
     msg.setAttribute("role", "status");
     function current() { return row.isConnected && d.open; }
-    function post(path, body) { return fetch(SRV + "/photos/" + p.id + "/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }); }
+    function post(path, body) {
+      if (path === "delete" && !canManage(SRV)) return Promise.reject(new Error("photo server"));
+      var options = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) };
+      if (path === "delete") options.redirect = "error";
+      return fetch(SRV + "/photos/" + p.id + "/" + path, options);
+    }
     function action(button, path, body, done) {
       if (pending || button.getAttribute("aria-disabled") === "true") return;
       pending = true; button.setAttribute("aria-disabled", "true"); msg.textContent = t("actionSending");
@@ -54,9 +90,12 @@
         if (current()) msg.textContent = t("actionFail");
       });
     }
-    if (m[p.id]) {
+    if (canManage(SRV) && m[p.id]) {
       var del = btn(t("del"), function () { return action(del, "delete", { del: m[p.id] }, function () {
-        var saved = mine(); delete saved[p.id]; try { localStorage.setItem("univ.myphotos", JSON.stringify(saved)); } catch (e) {}
+        var saved = mine();
+        if (saved[p.id] === m[p.id]) {
+          delete saved[p.id]; try { localStorage.setItem("univ.myphotos", JSON.stringify(saved)); } catch (e) {}
+        }
         var index = items.findIndex(function (x) { return x.id === p.id; }), wasCurrent = current();
         items = items.filter(function (x) { return x.id !== p.id; });
         if (wasCurrent) d.close();
@@ -115,11 +154,7 @@
     }).then(function (j) {
       if (token !== requestId) return;
       if (!j || !Array.isArray(j.photos)) throw new Error("invalid photos");
-      var seen = new Set(items.map(function (p) { return p.id; }));
-      var fresh = j.photos.filter(function (p) {
-        if (!p || typeof p.id !== "string" || seen.has(p.id)) return false;
-        seen.add(p.id); return true;
-      });
+      var fresh = freshPhotos(j.photos, items);
       var shouldFocus = trigger && document.activeElement === trigger;
       var firstNew = items.length;
       items = items.concat(fresh);
