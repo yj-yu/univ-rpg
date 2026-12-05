@@ -43,3 +43,25 @@ for(const item of items)for(const l of [0,1]){
  assert.equal(imageLabel(item,l,true),item.image?["게임 캡처 로딩 실패","GAME CAPTURE UNAVAILABLE"][l]:["일러스트 로딩 실패","ILLUSTRATION UNAVAILABLE"][l]);
 }
 console.log("PASS bilingual showcase image failure labels");
+
+ 
+// Run the actual directory storage initialization and event handler in isolation.
+{
+  const vm=require("node:vm");
+  const savedInit=platform.slice(platform.indexOf('  const savedKey='),platform.indexOf('  let catalog='));
+  const storageHandler=platform.match(/window\.addEventListener\("storage",event=>\{[^\n]+\}\);/)[0];
+  let raw='["kaist"]', listener, renders=0;
+  const area={}, context={storage:{get:()=>raw},localStorage:area,window:{addEventListener(name,fn){assert.equal(name,"storage");listener=fn;}},render(){renders++;}};
+  vm.createContext(context);
+  vm.runInContext(savedInit+"\n"+storageHandler+"\nthis.savedIds=()=>Array.from(saved);",context);
+  const ids=()=>Array.from(context.savedIds());
+  assert.deepEqual(ids(),["kaist"]);
+  raw=null;listener({key:null,storageArea:area});assert.deepEqual(ids(),[]);
+  raw='["snu","snu",42,"../bad","'+"a".repeat(65)+'"]';listener({key:"etaverse.saved-worlds.v1",newValue:'["kaist"]',storageArea:area});assert.deepEqual(ids(),["snu"]);
+  raw="broken";listener({key:"etaverse.saved-worlds.v1",storageArea:area});assert.deepEqual(ids(),[]);
+  raw="{}";listener({key:"etaverse.saved-worlds.v1",storageArea:area});assert.deepEqual(ids(),[]);
+  raw='["kaist"]';listener({key:"other",storageArea:area});listener({key:null,storageArea:{}});assert.deepEqual(ids(),[]);assert.equal(renders,4);
+  listener({key:"etaverse.saved-worlds.v1",storageArea:area});assert.deepEqual(ids(),["kaist"]);
+  raw=JSON.stringify(Array.from({length:1002},(_,i)=>"campus-"+i));listener({key:"etaverse.saved-worlds.v1",storageArea:area});assert.equal(ids().length,1000);
+  console.log("PASS directory storage recovery and cross-tab synchronization");
+}
