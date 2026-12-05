@@ -158,6 +158,7 @@ html[lang=en] .hero h1 { font-size: clamp(38px, 4.25vw, 58px); line-height: 1.18
 .showcase-dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .showcase-dots button{position:relative;aspect-ratio:1.55;min-width:0;min-height:35px;border:1px solid #dce9df29;border-radius:7px;background:#213c33;padding:0;cursor:pointer;overflow:hidden;opacity:.64;transition:opacity .2s,border-color .2s,transform .2s}
 .showcase-dots button img{width:100%;height:100%;display:block;object-fit:cover}
+.showcase-dots button{color:#eff6ec;font:600 12px/1 var(--mono);font-variant-numeric:tabular-nums}
 .showcase-dots button[aria-current=true]{border:2px solid var(--accent);opacity:1;box-shadow:0 0 0 2px #0f2b25}
 .showcase-dots button:hover,.showcase-dots button:focus-visible{opacity:1}
 .showcase-footer{min-height:18px;display:flex;justify-content:flex-end;padding-top:6px}

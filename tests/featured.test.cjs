@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const {items,labels,setSceneLink}=require("../featured-projects.js");
+const {items,labels,setSceneLink,imageLabel}=require("../featured-projects.js");
 assert(items.length>=6);assert.equal(new Set(items.map(x=>x.id)).size,items.length);
 for(const item of items){
  assert(labels[item.kind]);for(const k of ["title","caption","category"])assert(item[k].length===2&&item[k].every(Boolean));
@@ -37,3 +37,9 @@ assert.deepEqual(events,Array.from({length:6},()=>["etaverse:feature-link",true]
 assert(html.includes('data-category-link="campus" href="?category=campus#worlds"'));
 assert(platform.includes('document.addEventListener("etaverse:feature-link",event=>{if(event.target.id==="featureLink")updateLink(event.target);})'));
 console.log("PASS showcase links switch between directory and direct entry");
+
+for(const item of items)for(const l of [0,1]){
+ assert.equal(imageLabel(item,l,false),labels[item.kind][l]);
+ assert.equal(imageLabel(item,l,true),item.image?["게임 캡처 로딩 실패","GAME CAPTURE UNAVAILABLE"][l]:["일러스트 로딩 실패","ILLUSTRATION UNAVAILABLE"][l]);
+}
+console.log("PASS bilingual showcase image failure labels");

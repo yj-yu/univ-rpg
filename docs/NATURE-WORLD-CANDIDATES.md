@@ -52,3 +52,13 @@ English: The official 2.8 km walking route is a reference, not the proposed game
 - 제작 판단: 보류. 안내도와 사진 미리 보기의 실제 대조로 다음 조사 범위를 좁혔지만 원본 지도/DEM, 20장 사진 원본과 권리 검토, 에셋 원본 및 실제 성능 검증이 남았다. DNS 제한으로 로컬 Git, 지도/사진 원본 다운로드, 전체 검사 및 정적 빌드는 수행하지 못했다. 새 게임, 공개 카드, 지도 도형 또는 썸네일은 추가하지 않는다.
 
 English: The official park visitor-map page was inspected visually, and one licensed 2018 photo preview was actually viewed. The map is schematic, the photograph is historical, and its EXIF elevation conflicts with the official approximate height. Neither establishes surveyed geometry. The accessibility guide helps narrow an inclusive summit-walk concept; a 78-file Commons category is only a screening pool, not 78 approved photos. Three additional photo descriptions were checked, not their original files. The latest WORLD staging passed for Yongam only. Implementation remains deferred pending original spatial data, 20 distinct permission-cleared photos, asset checks and target-device testing. No new public world or image was added.
+
+
+## 2026-12-05 서울시 사진 자료 추가 선별 / Municipal photo screening
+
+- [서울시 Seoul Creative Photos: Haneul Park in Seoul](https://english.seoul.go.kr/haneul-park-in-seoul/), 게시 2021-04-25, 사진 15개 항목과 다운로드 링크를 확인했다. 각 사진의 안내에는 무료 제공 및 편집/상업 이용 허용과 색상 보정이 명시되어 있다. 이는 CC0 또는 오픈소스 재배포/변형 허가와 동일하지 않다. 원본의 정확한 촬영 연도와 별도 권리, 인물의 초상 및 조형물 권리, 배포 조건은 추가 검토한다.
+- 위 페이지의 상공 경관과 탐방로 사진 150px 미리 보기 2개를 실제 확인했다. 초목, 주변 경관과 흙길 교차 구간 참고 후보이다. 원본 사진, ZIP, 카메라 위치 및 각도를 확보하지 않았으며 현재 2026년의 지형으로 확정하지 않는다. 사람을 식별할 수 있는 이미지 및 조형물은 그대로 게임에 복제하지 않는다. 15개 항목을 20장 기준의 검증 완료 사진으로 계산하지 않는다.
+- [AWS 공개 Copernicus DEM 설명](https://copernicus-dem-30m.s3.amazonaws.com/readme.html)은 1도 타일 명명 규칙 및 tileList.txt를 제공한다. 위치점 기준 대상 후보 이름은 Copernicus_DSM_COG_10_N37_00_E126_00_DEM이다. 목록과 타일 다운로드가 되지 않아 타일의 실제 제공 여부와 값은 미확인이다. GLO-30은 지표의 건물과 식생을 포함하는 DSM이며 좁은 탐방로 경사를 검증하기에는 부족하다.
+- 허브 main 24b8d793dde4f99db6b6e19896124a7d4ade4e56, [Pages #99](https://github.com/yj-yu/univ-rpg/actions/runs/47449442653) 성공 및 열린 PR 없음. 검색한 RPG 저장소 41개와 캠퍼스 34개, 용암동 및 ARMY/WILD 기존 등록을 재확인했다. WORLD 최신 용암동 스테이징과 대학 템플릿의 최신 기록은 이전 조사와 동일하다. 신규 공원 저장소 생성이나 공개 등록은 계속 보류한다.
+
+English: Seoul's creative-photo page lists 15 downloadable images with editorial/commercial-use terms, not a verified open redistribution or derivative license. Two small previews were viewed; no full-resolution files or camera geometry were acquired. The DEM tile name is derived from the documented naming rule, not verified availability or elevation data. The original spatial files and photo/asset rights remain necessary before implementation.

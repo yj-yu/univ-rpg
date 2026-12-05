@@ -15,6 +15,11 @@
  {id:"workshop",theme:"violet",art:"art/workshop.svg",href:"developers.html",kind:"community",category:["오픈소스 작업실","Open-source workshop"],title:["우리의 세계를 만들다","Build our own worlds"],caption:["사진, 지도, 3D 에셋, 코드로 함께 기여하세요","Contribute photos, maps, 3D assets and code"]}
  ];
  const labels={capture:["게임 캡처","GAME CAPTURE"],archive:["이전 버전 게임 캡처","ARCHIVED GAME CAPTURE"],concept:["접속 준비 중 / 일러스트","ENTRY UNAVAILABLE / ILLUSTRATION"],entryArt:["배포 미확인 / 콘셉트 일러스트","DEPLOY UNVERIFIED / CONCEPT ART"],playableArt:["배포 기록 확인 / 콘셉트 일러스트","DEPLOY RECORD VERIFIED / CONCEPT ART"],community:["함께 만드는 에타버스","COMMUNITY WORKSHOP"]};
+ function imageLabel(item,l,unavailable){
+  if(!unavailable)return labels[item.kind][l];
+  const failure=item.image?["게임 캡처 로딩 실패","GAME CAPTURE UNAVAILABLE"]:["일러스트 로딩 실패","ILLUSTRATION UNAVAILABLE"];
+  return failure[l];
+ }
  function setSceneLink(scene,item){
   scene.href=item.href;
   const category=item.href.startsWith("?category=")?item.href.split("#")[0].slice(10):"";
@@ -29,7 +34,9 @@
   const dots=$("featureDots"),im=$("featureImage"),scene=$("featureLink");
   const buttons=items.map((item,i)=>{
    const b=doc.createElement("button"),thumb=doc.createElement("img");
-   b.type="button";b.dataset.slide=item.id;thumb.src=item.image||item.art;thumb.alt="";thumb.decoding="async";thumb.loading="lazy";b.append(thumb);
+   b.type="button";b.dataset.slide=item.id;thumb.alt="";thumb.decoding="async";thumb.loading="lazy";
+   thumb.addEventListener("error",()=>{thumb.remove();b.textContent=String(i+1).padStart(2,"0");});
+   b.append(thumb);thumb.src=item.image||item.art;
    b.addEventListener("click",()=>go(i,true));dots.append(b);return b;
   });
   const interval=7500,progress=$("featureProgress");let elapsed=0,last=performance.now();
@@ -37,10 +44,10 @@
   function paint(announce=false){
    const p=items[index],l=lang();root.dataset.theme=p.theme;scene.dataset.kind=p.kind;setSceneLink(scene,p);
    $("featureCounter").textContent=String(index+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");
-   $("featureCategory").textContent=p.category[l];$("featureTitle").textContent=p.title[l];$("featureCaption").textContent=p.caption[l];$("featureStatus").textContent=labels[p.kind][l];
+   $("featureCategory").textContent=p.category[l];$("featureTitle").textContent=p.title[l];$("featureCaption").textContent=p.caption[l];
    const src=p.image||p.art;
    if(im.dataset.file!==src){im.dataset.file=src;im.src=src;im.hidden=false}
-   im.alt=p.title[l]+" — "+labels[p.kind][l];
+   paintImageStatus();
    root.closest(".hero").dataset.showcaseTheme=p.theme;
    const credit=$("featureCredit");credit.hidden=!p.credit;if(p.credit)credit.href=p.credit;credit.textContent=l?"Capture source":"캡처 출처";
    $("featurePrev").setAttribute("aria-label",l?"Previous collection":"이전 컬렉션");$("featureNext").setAttribute("aria-label",l?"Next collection":"다음 컬렉션");
@@ -50,8 +57,12 @@
    buttons.forEach((b,i)=>{b.setAttribute("aria-label",items[i].title[l]);b.title=items[i].title[l];b.setAttribute("aria-current",String(i===index));});
    if(announce)$("featureLive").textContent=p.title[l];
   }
+  function paintImageStatus(){
+   const p=items[index],l=lang(),label=imageLabel(p,l,im.hidden);
+   $("featureStatus").textContent=label;im.alt=p.title[l]+" — "+label;
+  }
   function go(i,announce=false){elapsed=0;last=performance.now();progress.style.transform="scaleX(0)";index=(i+items.length)%items.length;scene.classList.remove("showcase-enter");paint(announce);void scene.offsetWidth;scene.classList.add("showcase-enter");}
-  im.addEventListener("error",()=>{im.hidden=true;});
+  im.addEventListener("error",()=>{im.hidden=true;paintImageStatus();});
   $("featureNext").addEventListener("click",()=>go(index+1,true));$("featurePrev").addEventListener("click",()=>go(index-1,true));
   $("featurePause").addEventListener("click",()=>{paused=!paused;paint()});
   media.addEventListener?.("change",e=>{if(e.matches){paused=true;paint()}});
@@ -59,5 +70,5 @@
   setInterval(()=>{const now=performance.now(),dt=Math.min(250,now-last);last=now;if(isHeld())return;elapsed+=dt;if(elapsed>=interval)go(index+1);progress.style.transform="scaleX("+Math.min(1,elapsed/interval)+")";},100);
   paint();
  }
- return {items,labels,mount,setSceneLink};
+ return {items,labels,mount,setSceneLink,imageLabel};
 });
