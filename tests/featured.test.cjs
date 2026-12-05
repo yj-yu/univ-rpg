@@ -105,5 +105,23 @@ console.log("PASS bilingual showcase image failure labels");
   r=await scenario({stat:false});assert.equal(r.catalog.w,worlds);assert.equal(r.noteKey,"partial");
   r=await scenario({shared:false,campus:false});assert.equal(r.catalog.w,worlds);assert.equal(r.calls.length,1);
   r=await scenario({retry:true});assert.equal(r.catalog.w,worlds);assert.equal(r.noteKey,"");assert.equal(r.calls.length,3);
+  // An unsuccessful explicit refresh must keep previously loaded cards and their warning,
+  // even after a filter or language change re-renders the directory.
+  {
+    const els={worldRetry:{},worldResult:{},worldLoadNote:{}};
+    let offline=true;
+    const window={EtaverseHubData:Promise.reject(Error("campus unavailable")),EtaverseWorldData:Promise.resolve(worlds)};
+    window.EtaverseHubData.catch(()=>{});
+    const notes=platform.match(/function renderNotes\(\)\{[^\n]+\}/)[0];
+    const ctx={window,document:{activeElement:null},$:k=>els[k],json:async u=>{if(offline)throw Error("offline");return u==="worlds.json"?worlds:u==="games.json"?games:status;},EtaverseCatalog:{create:(g,w)=>({g,w})},emptyRegistry:{worlds:[]},labels(){},syncURL(){},t:x=>x};
+    vm.createContext(ctx);
+    vm.runInContext('let request=0,noteKey="",catalog,statusDocument,saveFailed=false;'+notes+';function render(){ $("worldResult").textContent="results";renderNotes(); }'+load+';this.load=load;this.rerender=render;this.state=()=>({catalog,noteKey});',ctx);
+    await ctx.load(false);assert.equal(ctx.state().catalog.w,worlds);assert.equal(els.worldLoadNote.textContent,"partial");
+    await ctx.load(true);ctx.rerender();
+    assert.equal(ctx.state().catalog.w,worlds);assert.equal(els.worldRetry.hidden,false);assert.equal(els.worldRetry.disabled,false);
+    assert.equal(els.worldLoadNote.hidden,false);assert.equal(els.worldLoadNote.textContent,"retryFailed");
+    offline=false;await ctx.load(true);assert.equal(ctx.state().catalog.g,games);assert.equal(els.worldLoadNote.hidden,true);assert.equal(els.worldRetry.hidden,true);
+  }
   console.log("PASS shared world request recovery and explicit retry");
+  console.log("PASS cached directory warning across failed refresh and recovery");
 })().catch(error=>{console.error(error);process.exitCode=1;});

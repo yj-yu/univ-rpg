@@ -234,3 +234,8 @@ English: Use one saved-list parser for initialization and storage notifications,
 ## 2026-12-06 공유 목록 부분 실패 복구 (QA-001)
 기준 `1368a3bb1513002ac410023a7ab5cd9d34d580e2`의 병행 성능 개선 이후 games.json 실패 시 기존 worlds.json의 성공 결과가 버려지고 두 번째 요청 실패로 용암 목록도 사라지는 경로를 실제 load 함수와 모의 Promise로 재현. 기존 독립 worlds Promise를 공유하여 중복 요청 없이 결과 보존, 구버전 hub 호환 및 명시적 재시도 유지. 수정 7개 모의 시나리오 및 새 회귀 함수, 변경 JS 구문 검사 통과. 병행 지연 로드 및 입장 링크/저장 형식 유지. 캐시 shared-data-1. 로컬 Git DNS 제한으로 전체 신규 브라우저 및 로컬 정적 빌드는 미실시, 새 Pages에서 확인한다.
 English: Preserve the already requested world directory when the campus request fails, rather than discarding it and making a second network request. Preserve explicit retry and older hub compatibility. Mocked Promise regression, not a live browser result.
+
+
+## 2026-12-06 재시도 실패 안내 유지 (QA-001)
+기준 0f535a5159f0c1c012b32e95458e3b572fdef8e8, [Pages #130](https://github.com/yj-yu/univ-rpg/actions/runs/47573257907) build/deploy 성공. 실제 산출물 platform.js blob ba531d4ac72b0c06106b89cd3812d0f81332664d 일치. 부분 목록 성공 후 양쪽 재요청 실패 시 이전 목록이 남지만 다음 렌더에서 경고가 사라지는 문제를 실제 load 및 renderNotes 함수의 모의 Promise/DOM 검사로 재현했다. 이미 받은 목록을 유지할 때 새 실패 문구(한영, 배포 상태 변경 가능)를 유지하고 정상 로딩 시 제거한다. 변경 platform.js blob f4c69e611313757d6fd956beb46c54b64347ded2, index 캐시 directory-refresh-1, 기존 featured 회귀에 순차 실패/재렌더/복구 추가. 원본 실패, 후보 PASS 및 node --check PASS. 실제 Chromium navigation은 관리자 제한, 새 전체 CI/Pages 및 공개 접속 미확인. 기존 저장, 목록, 입장 링크, 워크플로 변경 없음. 변경 커밋은 본 문서와 같은 Git 커밋.
+English: Retain an explicit bilingual stale-directory warning when a refresh fails after a partial successful load; subsequent re-rendering must not remove it. The cached cards are not a fresh deployment check. Normal retry clears the warning. Targeted mocked regression, not a live browser test.
