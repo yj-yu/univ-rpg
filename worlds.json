@@ -194,6 +194,85 @@
         }
       ],
       "color": "#3f5f8a"
+    },
+    {
+      "id": "seoulworld-rpg",
+      "kind": "city",
+      "basis": "real-place",
+      "geography": {
+        "placeName": {
+          "ko": "서울특별시",
+          "en": "Seoul, South Korea"
+        },
+        "latitude": 37.5665,
+        "longitude": 126.978,
+        "referenceUrls": [
+          "https://www.openstreetmap.org/#map=11/37.5665/126.9780",
+          "https://www.openstreetmap.org/relation/2297418",
+          "https://www.seoul.go.kr/"
+        ]
+      },
+      "title": {
+        "ko": "서울 오픈월드 RPG",
+        "en": "Seoul World RPG"
+      },
+      "short": {
+        "ko": "서울",
+        "en": "Seoul"
+      },
+      "location": {
+        "ko": "서울, 대한민국",
+        "en": "Seoul, South Korea"
+      },
+      "summary": {
+        "ko": "한강과 27개 교량, 관악구와 4개 대학 구역부터 500m 청크 스트리밍으로 넓혀 가는 서울 오픈월드 미리 보기입니다. AWS SRTM 및 Terrarium 표고 지형, Overture와 OpenStreetMap 건물 외곽선 및 도로, 공공 상가 자료의 한글 간판으로 세웠으며, 확인되지 않은 건물 높이와 외관은 단순화한 절차적 추정치입니다. 현재 상세 거리 청크는 관악구 일대부터 우선 구현되어 있습니다.",
+        "en": "A streamed 500m-chunk open-world preview of Seoul, starting from the Han River and its 27 bridges, Gwanak-gu and four university campus zones. Built with AWS SRTM and Terrarium elevation terrain, Overture and OpenStreetMap building footprints and roads, and Korean storefront signs from public store records, with simplified procedural heights and facades where unverified. Detailed street chunks currently cover Gwanak-gu first while other districts remain in progress."
+      },
+      "stage": "preview",
+      "gameModes": [
+        "exploration"
+      ],
+      "entry": {
+        "url": "https://yj-yu.github.io/seoulworld-rpg/"
+      },
+      "source": {
+        "repository": "https://github.com/yj-yu/seoulworld-rpg",
+        "revision": "cf19126485c6abe1154fcc18225b6de8edda58e8",
+        "integration": "external-link",
+        "license": null
+      },
+      "review": {
+        "decision": "partial",
+        "checkedAt": "2026-12-06T07:48:10Z",
+        "evidence": [
+          "https://github.com/yj-yu/seoulworld-rpg/commit/cf19126485c6abe1154fcc18225b6de8edda58e8",
+          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/README.md",
+          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/world.json",
+          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/docs/ralph/DISTRICTS.md",
+          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/audit/streetview.md",
+          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/audit/conflicts.json",
+          "https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600426"
+        ]
+      },
+      "deployment": {
+        "state": "success",
+        "evidenceUrl": "https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600403",
+        "checkedAt": "2026-12-06T07:48:10Z",
+        "revision": "cf19126485c6abe1154fcc18225b6de8edda58e8"
+      },
+      "capabilities": {
+        "multiplayer": null,
+        "editor": false,
+        "passport": null,
+        "saveExport": false
+      },
+      "save": {
+        "namespace": "etaverse.seoulworld-rpg.v1",
+        "version": 1,
+        "migrationPolicy": "preserve-existing"
+      },
+      "screenshots": [],
+      "color": "#2c5d7c"
     }
   ]
 }

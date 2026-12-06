@@ -26,6 +26,12 @@
 
 목록에는 검토 소스 `53b82f3335800b04814f8a404b227b5b17b1d461`를 `preview`, 검토 결정 `partial`로 등록했다. 이 SHA의 [Pages 실행 47614166164](https://github.com/yj-yu/city/actions/runs/47614166164) 성공을 확인했고, 공개 주소 [관악구](https://yj-yu.github.io/city/)에서 데스크톱 WebGL로 걷기, 운전, 비행 전환을 확인했다. 건물 높이는 대부분 추정이고 일부 골목은 건물 자료가 모자라며, 모바일 조작은 없다.
 
+### 서울 오픈월드 RPG 연결 기준
+
+서울 오픈월드 RPG는 서울 25개 자치구 전역을 목표로 500m 바이너리 청크 스트리밍, 한강과 27개 교량, 관악구 상가 간판과 4개 대학 캠퍼스 구역을 연결한 도시(`city`) 사례다. 구현 저장소는 `yj-yu/seoulworld-rpg`로 분리했다. [서울 오픈월드 검토 기록](SEOULWORLD-REVIEW.md)에 자료 출처, 현재 구현된 자치구 범위와 미검증 항목을 구분해 남겼다.
+
+목록에는 검토 소스 `cf19126485c6abe1154fcc18225b6de8edda58e8`를 `preview`, 검토 결정 `partial`로 등록했다. 이 SHA의 [Quality Gate CI 47624600426](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600426)과 [Pages 실행 47624600403](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600403) 성공 및 공개 주소 [서울 오픈월드 RPG](https://yj-yu.github.io/seoulworld-rpg/) 응답을 확인했다. AWS SRTM 및 Terrarium 표고 지형, Overture와 OpenStreetMap 건물 외곽선 및 도로, 공공 상가 자료를 사용하며, 미확인 건물 높이와 외관은 단순화한 절차적 추정치다. 상세 거리 청크는 관악구 일대부터 우선 들어와 있고 나머지 자치구 확장과 실기기 검증은 진행 중이다.
+
 ## 파일별 역할
 
 | 파일 | 역할 |
@@ -129,3 +135,5 @@ The catalog accepts preview, published and archived states. Deployment observati
 `EtaverseCatalog.create(games, worlds, status)` provides the normalized directory. Invalid metadata fails closed; a UI may show an error and fall back to existing campuses. Run `node tests/catalog.test.cjs`, then verify the browser experience and actual deployment separately. `world.schema.json` is a distinct interchange proposal and cannot grant admission to this directory.
 
 Gwanak-gu, Seoul is a city world that rebuilds the whole district from mapped roads, building footprints and elevation in the independent repository `yj-yu/city`, with the SNU campus scene placed from the same author's gwanak-rpg. The catalog includes a `preview` / `partial` entry pinned to `53b82f3335800b04814f8a404b227b5b17b1d461`. [Pages run 47614166164](https://github.com/yj-yu/city/actions/runs/47614166164) succeeded for that source, and the reviewer played `https://yj-yu.github.io/city/` on desktop WebGL, checking walking, driving and flying. Most building heights are estimated, some alleys lack footprints and there are no touch controls. See the [Gwanak-gu review record](GWANAK-CITY-REVIEW.md).
+
+Seoul World RPG is a streamed 500m-chunk city world in the independent repository `yj-yu/seoulworld-rpg`, built toward all 25 districts of Seoul with the Han River and 27 bridges, Gwanak-gu storefront signs from public store records, and four campus zones. The catalog includes a `preview` / `partial` entry pinned to `cf19126485c6abe1154fcc18225b6de8edda58e8`, for which [Quality Gate CI 47624600426](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600426) and [Pages run 47624600403](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600403) succeeded. Terrain uses AWS SRTM and Terrarium elevation, buildings and roads come from Overture and OpenStreetMap, unverified heights and facades are simplified procedural estimates, and detailed street chunks currently start in Gwanak-gu while other districts remain in progress. See the [Seoul World review record](SEOULWORLD-REVIEW.md).

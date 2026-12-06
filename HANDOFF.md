@@ -273,3 +273,12 @@ English: Gwanak-gu (`gwanak-city`) is listed as a second independent city previe
 
 ## 2026-12-06 ARMY/WILD 실제 플레이 장면 노출
 사용자가 업데이트가 보이지 않는다고 보고. 기준 허브 main 38c9492486d68658821ef1aecc69640a609c7349, Pages 47621374700 성공; ARMY 사진 기능 47606443491 및 WILD 사진 기능 47606457208 성공, 실제 공용 서버 게시 여부는 별도. 이전 메인에는 사진 업로드 목록과 콘셉트 일러스트만 있어 신규 플레이 화면이 눈에 띄지 않았다. 메인 세계 목록 앞에 별도의 개발 캡처 2장과 플레이/검증 출처 링크 추가. 실제 성공 QA artifact 15974386125 (ARMY fa70d6d2 / run 47615738277, desktop-futsal-dribble.png), 15976330139 (WILD 5b42fb66 / run 47620953385, desktop-apprentice-render.png)를 직접 열람하여 선정, 원본 1280x800 전체 프레임을 360x225 WebP 미리 보기로 축소했다. 업로드된 사용자 사진이나 실사/역사 증거로 분류하지 않으며, 컨셉 이미지와도 구분. 실제 이미지 Git blob SHA를 로컬 계산과 대조했다. JS 구문, HTML ID 유일성 검사 통과, 새 Pages/실제 DOM 및 URL 탐색은 아직 미검증. 별도 서버 쓰기/기존 게임 변경 없음.
+
+## 서울 오픈월드 RPG 도시 연결 (2026-12-06)
+
+- 독립 저장소: [yj-yu/seoulworld-rpg](https://github.com/yj-yu/seoulworld-rpg), 검토 및 푸시된 SHA `cf19126485c6abe1154fcc18225b6de8edda58e8`.
+- `worlds.json`: ID `seoulworld-rpg`, `city`, `real-place`, `preview`, 검토 결정 `partial`. 추가 실제 세계는 용암동, 관악구와 함께 3개다.
+- 위 SHA에서 [Quality Gate CI 47624600426](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600426)과 [Pages 실행 47624600403](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600403) 성공 및 공개 주소 `https://yj-yu.github.io/seoulworld-rpg/` 응답을 확인했다(기록 시각 `2026-12-06T07:48:10Z`).
+- AWS SRTM 및 Terrarium 표고 지형, Overture와 OpenStreetMap 건물 외곽선 및 도로, 공공 상가 기록 간판, 한강과 27개 교량, 4개 대학 구역을 사용하며, 미확인 높이와 외관은 단순화한 절차적 추정치다. 상세 거리 청크는 관악구 일대부터 우선 구현되어 있고, 별도 루트 `LICENSE`와 고정 스크린샷, 다중 클라이언트 실접속은 미확인이므로 각각 `null`과 빈 배열로 정직하게 기록했다. 상세는 [docs/SEOULWORLD-REVIEW.md](docs/SEOULWORLD-REVIEW.md).
+
+English: Seoul World RPG (`seoulworld-rpg`) joins `worlds.json` as a third independent city preview pinned to `cf19126485c6abe1154fcc18225b6de8edda58e8` (`partial`), backed by AWS SRTM and Terrarium elevation, Overture and OSM footprints and roads, public store records, the Han River with 27 bridges, and four campus zones, with simplified procedural heights and facades where unverified and detailed street chunks starting in Gwanak-gu. Pages run 47624600403 and Quality Gate CI run 47624600426 succeeded for that SHA.
