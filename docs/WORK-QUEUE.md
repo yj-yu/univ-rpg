@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 11개 공용 대학 PC/모바일 QA PASS 추정, 시립대 캡처 timeout 재검증. 최신 안정화 12/30 추정, 잔여 18개 및 WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 12개 공용 대학 PC/모바일 QA PASS 추정, 시립대 동일 SHA 재검증 성공. UNIST 추가 이식으로 최신 안정화 13/30 추정, 잔여 17개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -82,3 +82,9 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - 서울과기대 main 9ffaa3a1 [QA 47644835262](https://github.com/yj-yu/seoultech-rpg/actions/runs/47644835262), [Pages 47644835275](https://github.com/yj-yu/seoultech-rpg/actions/runs/47644835275) 모두 success. 다른 작업의 정문 초기 역할 도착 대기 수정 후 실제 avatar/wardrobe 및 PC/mobile 승하차, 서버 회귀 전부 통과.
 - 시립대 main 381906cf [QA 47642041662](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041662) 실패: server 38/38 및 실제 PC/mobile E/터치 승하차 성공, avatar-browser.js:205:296 screenshot 30000ms timeout(폰트 로딩 완료, 캡처 실패). [Pages 47642041649](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041649) 성공. 일시적 캡처 지연 여부 확인을 위해 동일 SHA의 실패 job만 한 번 재실행 요청 성공. 검사/시간 제한/게임 코드 변경 없음. 반복 실패 시 렌더 성능 및 캡처 원인 진단 우선. 새 결과 미확인.
 - KAIST main 4645df34 [Pages 47643818888](https://github.com/yj-yu/kaist-rpg/actions/runs/47643818888), MMU main 14b1181b [Pages 47644454166](https://github.com/yj-yu/mmu-rpg/actions/runs/47644454166) success. 순천대 및 UNIST main과 열린 PR(0) 확인, 시립대 검증 전 이식 보류. 이전 인벤토리 기준 12/30 이식, 11/30 브라우저 검증 추정. 전체 blob 재조회는 도구 호출 한도로 미완료. 실제 화면 직접 열람/실기기 FPS/두 클라이언트/주행·점프 결합 및 WORLD 호환 미검증. 다음: 시립대 동일 검사 결과 확인 후 안전한 소규모 이식 또는 캡처 실패 원인 해결.
+
+## 2026-12-06 RIG-004 — 시립대 검증 및 UNIST 이식
+- 시립대 main 381906cf [QA 47642041662](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041662) 동일 SHA 실패 job 재실행 후 서버 회귀, 실제 PC/mobile avatar/wardrobe, E/터치 승하차 및 artifact 업로드 모두 success. 이전 캡처 timeout 원인은 확정하지 않음. [Pages 47642041649](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041649) success. 검사 완화 없음. KAIST main 77b3ba84 [Pages 47649341998](https://github.com/yj-yu/kaist-rpg/actions/runs/47649341998) 실제 avatar browser smoke와 deploy success, MMU main 14b1181b [Pages 47644454166](https://github.com/yj-yu/mmu-rpg/actions/runs/47644454166) success. 템플릿 7360fd26 차량 회귀 47650093214 success, Pages skipped; 신규 옷장 후보는 별도 검증 전 혼합하지 않음.
+- UNIST 기준 3c436f8e, 열린 PR 0, 이전 Pages 47623929992 success. 시립대의 패치 전 117개 관련 의존 경로(avatar-assets 포함)와 전부 동일 SHA 확인, 변경 6개 파일을 검증된 시립대 버전으로 이식. 일반 JS 3개 구문 검사 통과, 전체 tree diff가 지정 6개 경로 및 동일 blob SHA임을 검증한 후 정상 fast-forward [main 063c376b](https://github.com/yj-yu/unist-rpg/commit/063c376b307ccbd86e209cd9c1d11fa0234b6423). [QA 47653224290](https://github.com/yj-yu/unist-rpg/actions/runs/47653224290), [Pages 47653224255](https://github.com/yj-yu/unist-rpg/actions/runs/47653224255) 진행 중. 학교 지도, 저장, 교통, 기존 입력 보존.
+- 학교별 기존 명시 주차 좌표와 시작점 직선거리 확인: UNIST 93.2m, 순천대 340.9m, 인천대 633.2m, GIST 77.7m, 창원대 54.9m. 순천대/인천대는 거리 회귀 위험으로 이식 보류. GIST/창원대는 다음 후보(전체 호환 확인 필요). 직선거리는 실제 엔진의 차량 위치나 도보 접근 보장이 아님. 전북대/제주대 해당 파일 조회 404로 별도 확인 필요.
+- 이전 전체 인벤토리 및 신규 커밋 기준 13/30 이식, 12/30 브라우저 검증 추정. 전체 재조회 도구 호출 한도로 미완료. 로컬 GitHub DNS 불가로 실제 화면 직접 열람, 실기기 FPS, 두 클라이언트 실접속 및 주행/점프 결합 검증 미수행. WORLD 미변경. 다음: UNIST 실제 QA/Pages 확인 후 GIST/창원대 소규모 이식 또는 실패 원인 해결.
