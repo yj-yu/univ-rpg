@@ -1,12 +1,12 @@
 # ETAVERSE 현재 작업 큐
 
-갱신 기준: 2026-12-05. 장기 이력은 각 저장소 HANDOFF.md/Git history. 아래는 진행 우선순위이며 자동화별 소유 범위를 바꾸지 않는다.
+갱신 기준: 2026-12-06. 장기 이력은 각 저장소 HANDOFF.md/Git history. 아래는 진행 우선순위이며 자동화별 소유 범위를 바꾸지 않는다.
 
 | ID | 우선 | 상태 | 대상 | 다음 작업 |
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
-| RIG-005 | P0 | verify | KAIST RPG | CC0 스켈레탈 캐릭터 3종, Idle/Walk/Run 블렌딩, 옷장 UI 및 색상 저장. 실제 브라우저/배포 게이트와 화면 확인. |
-| RIG-004 | P0 | todo | 호환 대학 30개, 용암/ARMY/WILD 등 | RIG-005의 실제 화면 검증 통과 후 공용 모듈을 정확히 복제하고 엔진별 호환 테스트. 멀티/NPC 및 시대별 의상도 별도 검증. |
+| RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 대학 30개 모듈 존재 확인, MMU 안정화 패치 반영. 표본 실제 검증 후 나머지 29개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -32,3 +32,9 @@
 
 ## PHOTO-001 / verify
 ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 최근 사진과 세계별 필터 연결 후보. 각 게임의 실제 캔버스와 모의 업로드 브라우저 테스트 및 허브 Pages 확인, 공용 서버 실연동은 별도 검증. QA 사진을 사용자 게시물로 자동 게시하지 않는다. 권리/출처 확인된 실제 개발 캡처만 별도 큐레이션 가능.
+
+## 2026-12-06 RIG-005 / RIG-004 — 현재 검증 체크포인트
+- KAIST main `31075be0` [Pages 47603404119](https://github.com/yj-yu/kaist-rpg/actions/runs/47603404119) build/deploy 및 실제 Chromium desktop/mobile avatar-browser PASS: skinCount=10, attached=true, classic figure hidden=true, wardrobe persisted. 현재 모듈형 부품/헤어/얼굴/색 저장과 보행·달리기·터치 검사를 확인. 실기기 FPS, 실제 두 클라이언트, 점프/주행/승하차 결합 및 이번 회차 화면 직접 열람은 미검증.
+- 허브 games.json 34개 저장소의 main 루트 campus-avatar.js를 개별 조회: KAIST 및 공용 30개 대학에 모듈 있음. 공용 30개는 조회 당시 동일 이전 blob `1d8a391e9095`(로딩 실패 재시도 제한 없음). 관악/UW/POSTECH는 해당 경로 404(별도 엔진의 캐릭터 기능 자체 부재로 단정하지 않음). WORLD upstream에는 공용 avatar 모듈 없음, 기존 player blob `21472abe`; ARMY integration/avatar 및 WILD runtime/avatar에는 별도 모듈 `7ec60507`, 용암 main 트리에는 해당 모듈/manifest 경로 없음. 호환 검증 전 일괄 덮어쓰기 금지.
+- MMU [main 5b37ae49](https://github.com/yj-yu/mmu-rpg/commit/5b37ae491dac88b7c8c60127de708568ff445dcd) 반영: 공용 원본의 기존 서버가 avatar-assets manifest/GLB 요청을 거부하는 경로 수정(내장 HTTP 서버에 해당, Pages 직접 원인으로 단정하지 않음), GLB 실패 후 400ms마다 재요청하는 군중/peer 로딩을 10초 개체별 cooldown으로 제한. 공용 후보 4개 파일만 동일 내용 이식, 학교 데이터/저장/입력/차량/워크플로 보존. 실제 코드에서 기존 peer 회귀 실패 재현, 수정 41개 모의 peer 단언 포함 총 314개 검사, manifest GLB 86개 존재 및 허용/차단/MIME 확인. JS 2개 구문 및 ESM 2개 본문 모의 구문 통과. 전체 npm test, 실제 MMU 브라우저/서버/두 클라이언트 및 FPS 미실행(GitHub DNS 접근 제한). [새 Pages 47606805441](https://github.com/yj-yu/mmu-rpg/actions/runs/47606805441) 최초 조회 진행 중, 마지막 확인 성공 47596053145(`2db393cd`, 브라우저 단계 없음).
+- 다음: MMU 새 배포 결과 확인, 실제 MMU 표본 PC/모바일 avatar 로딩/옷장/점프/승하차 검증(기존 tests/avatar-browser.js 및 차량 테스트 사용). 나머지 29개 대학의 재시도 패치 확산은 검증 후 진행. WORLD는 별도 어댑터 및 시대별 부품 검증. 학교별 정상판 유지.
