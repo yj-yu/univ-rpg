@@ -41,8 +41,19 @@
    games["wild-rpg"]={id:"wild-rpg",ko:{short:"야인시대 RPG"},en:{short:"WILD RPG"},url:"https://yj-yu.github.io/wild-rpg/"};
    return games;
   }
+  async function fetchPhotoList(url, request = fetch, timeoutMs = 12000) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+    try {
+      var response = await request(url, { signal: controller.signal });
+      if (!response.ok) throw new Error("photos " + response.status);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { photoId: photoId, ownedPhotos: ownedPhotos, serverBase: serverBase, canManage: canManage, freshPhotos: freshPhotos, photoGames: photoGames };
+    module.exports = { photoId: photoId, ownedPhotos: ownedPhotos, serverBase: serverBase, canManage: canManage, freshPhotos: freshPhotos, photoGames: photoGames, fetchPhotoList: fetchPhotoList };
     return;
   }
   var q = new URLSearchParams(location.search), store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } } };
@@ -159,10 +170,7 @@
     var u = new URLSearchParams({ limit: full ? "24" : "8" });
     if (school) u.set("school", school);
     if (!reset && items.length) u.set("before", items[items.length - 1].id);
-    return fetch(SRV + "/photos?" + u).then(function (r) {
-      if (!r.ok) throw new Error("photos " + r.status);
-      return r.json();
-    }).then(function (j) {
+    return fetchPhotoList(SRV + "/photos?" + u).then(function (j) {
       if (token !== requestId) return;
       if (!j || !Array.isArray(j.photos)) throw new Error("invalid photos");
       var fresh = freshPhotos(j.photos, items);

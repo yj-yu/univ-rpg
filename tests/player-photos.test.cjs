@@ -26,3 +26,20 @@ assert.equal(worlds["wild-rpg"].url,"https://yj-yu.github.io/wild-rpg/");
 assert.equal(Object.keys(P.photoGames()).length,2);
 assert.equal(worlds.bad,undefined);
 console.log("PASS gallery world registry: existing campuses, ARMY/WILD, missing campus document and fixed links");
+
+(async () => {
+  const url = "https://example.invalid/photos?limit=8";
+  let signal;
+  assert.deepEqual(await P.fetchPhotoList(url, async (u, o) => {
+    assert.equal(u, url); signal = o.signal;
+    return { ok: true, json: async () => ({ photos: [], more: false }) };
+  }, 5), { photos: [], more: false });
+  await new Promise(r => setTimeout(r, 15));
+  assert.equal(signal.aborted, false);
+  await assert.rejects(P.fetchPhotoList(url, async () => ({ ok: false, status: 503 }), 5), /photos 503/);
+  await assert.rejects(P.fetchPhotoList(url, async () => ({ ok: true, json: async () => { throw Error("bad json"); } }), 5), /bad json/);
+  const stalled = (_u, { signal }) => new Promise((_, reject) => signal.addEventListener("abort", () => reject(Error("aborted")), { once: true }));
+  await assert.rejects(P.fetchPhotoList(url, stalled, 5), /aborted/);
+  await assert.rejects(P.fetchPhotoList(url, async (u, o) => ({ ok: true, json: () => stalled(u, o) }), 5), /aborted/);
+  console.log("PASS photo list request timeout, recovery and timer cleanup");
+})().catch(e => { console.error(e); process.exitCode = 1; });

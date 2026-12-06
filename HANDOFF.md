@@ -254,3 +254,6 @@ English: The manual Playwright smoke test now fails on document overflow in both
 
 ## ARMY/WILD 플레이어 갤러리 연결 (2026-12-06 KST)
 사용자 요청: 두 게임의 재미있는 실제 게임 사진을 메인 홈페이지에서 볼 수 있도록 한다. 기존 공용 사진 API와 신고/삭제 흐름 유지. 홈페이지 플레이어 사진을 접힌 커뮤니티 섹션 밖으로 이동해 최근 업로드를 표시하고 두 세계별 갤러리 링크를 추가했다. 전체 갤러리는 기존 대학과 고정된 ARMY/WILD ID를 함께 제공한다. 기존 사진 ID, 삭제 토큰, 대학 목록, 콘셉트 아트 및 개발 캡처 분류는 유지. ARMY 048024dd, WILD 1ee3222d에 기존 Gwanak 사진 업로더 호환 후보 반영. 실제 캡처/공개 업로드는 사용자 명시 동의 후만 수행; 테스트에서 실제 게시하지 않음. 개발자 QA 화면과 사용자 사진을 혼용하거나 가짜 사진을 채우지 않는다. 허브 V8 11 조건 검사 및 구문 통과; 새 전체 사이트/브라우저/실제 공용 서버 업로드 및 Pages는 미검증. 다음은 세 저장소 CI와 실제 공용 업로드 경로 확인, 별도 출처가 있는 개발 캡처 큐레이션 검토.
+
+## 2026-12-06 PHOTO-001 사진 목록 요청 시간 제한
+Pages #140의 실제 배포 JS로 응답이 멈춘 사진 목록이 13초 후에도 로딩 상태이며 재시도할 수 없는 것을 격리 Chromium에서 재현했다. 목록 읽기와 본문 파싱에 12초 AbortController 제한을 두고 타이머를 정리한다. 기존 실패 안내, 재시도, 세계 필터, 페이지 커서와 이전 카드 보존을 재사용한다. 업로드, 삭제, 신고 요청 및 서버 규격은 변경하지 않는다. 수정 Node 6조건 및 JS 문법 검사, 모바일 영어 최초 요청과 데스크톱 한국어 추가 페이지의 모의 네트워크/시계 Chromium 재시도 성공. 이전 정상 Pages #140의 15 JS 구문 및 70개 캡처 디코딩도 통과. 실제 URL 탐색 및 공개 API는 환경 제한으로 미검증이며 새 Pages는 별도 확인. English: bounded photo list reads to 12 seconds, with timer cleanup and existing bilingual retry UI; controlled Chromium verified timeout and pagination recovery without publishing photos. Live origin, server and deployment still need verification.
