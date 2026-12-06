@@ -95,7 +95,7 @@ console.log("PASS bilingual showcase image failure labels");
     if(shared){window.EtaverseWorldData=world?Promise.resolve(worlds):Promise.reject(Error("world unavailable"));window.EtaverseWorldData.catch(()=>{});}
     const ctx={window,document:{activeElement:null},$:k=>els[k],json:async url=>{calls.push(url);if(url==="games.json")return games;if(url==="status.json")return status;if(duplicate)return worlds;throw Error("duplicate worlds unavailable");},EtaverseCatalog:{create:(g,w)=>({g,w})},emptyRegistry:{worlds:[]},labels(){},render(){},syncURL(){},t:x=>x};
     vm.createContext(ctx);
-    const result=await vm.runInContext('let request=0,noteKey="",catalog,statusDocument;'+load+';load('+retry+').then(()=>({catalog,noteKey,worldResult:$("worldResult").textContent}));',ctx);
+    const result=await vm.runInContext('let request=0,noteKey="",catalog,statusDocument,cachedGames=null,cachedWorlds=null;'+load+';load('+retry+').then(()=>({catalog,noteKey,worldResult:$("worldResult").textContent}));',ctx);
     return {...result,calls};
   }
   let r=await scenario({campus:false,duplicate:false});assert.equal(r.catalog.w,worlds);assert.equal(r.noteKey,"partial");assert.equal(r.calls.length,0);
@@ -115,13 +115,34 @@ console.log("PASS bilingual showcase image failure labels");
     const notes=platform.match(/function renderNotes\(\)\{[^\n]+\}/)[0];
     const ctx={window,document:{activeElement:null},$:k=>els[k],json:async u=>{if(offline)throw Error("offline");return u==="worlds.json"?worlds:u==="games.json"?games:status;},EtaverseCatalog:{create:(g,w)=>({g,w})},emptyRegistry:{worlds:[]},labels(){},syncURL(){},t:x=>x};
     vm.createContext(ctx);
-    vm.runInContext('let request=0,noteKey="",catalog,statusDocument,saveFailed=false;'+notes+';function render(){ $("worldResult").textContent="results";renderNotes(); }'+load+';this.load=load;this.rerender=render;this.state=()=>({catalog,noteKey});',ctx);
+    vm.runInContext('let request=0,noteKey="",catalog,statusDocument,cachedGames=null,cachedWorlds=null,saveFailed=false;'+notes+';function render(){ $("worldResult").textContent="results";renderNotes(); }'+load+';this.load=load;this.rerender=render;this.state=()=>({catalog,noteKey});',ctx);
     await ctx.load(false);assert.equal(ctx.state().catalog.w,worlds);assert.equal(els.worldLoadNote.textContent,"partial");
     await ctx.load(true);ctx.rerender();
     assert.equal(ctx.state().catalog.w,worlds);assert.equal(els.worldRetry.hidden,false);assert.equal(els.worldRetry.disabled,false);
     assert.equal(els.worldLoadNote.hidden,false);assert.equal(els.worldLoadNote.textContent,"retryFailed");
     offline=false;await ctx.load(true);assert.equal(ctx.state().catalog.g,games);assert.equal(els.worldLoadNote.hidden,true);assert.equal(els.worldRetry.hidden,true);
   }
+  // Alternating endpoint failures must not erase already validated entries.
+  for (const firstFailure of ["games.json","worlds.json"]) {
+    const els={worldRetry:{},worldResult:{}};
+    let failing=new Set([firstFailure]),currentWorlds=worlds;
+    const ctx={window:{},document:{activeElement:null},$:k=>els[k],json:async u=>{if(failing.has(u))throw Error("offline");return u==="games.json"?games:u==="worlds.json"?currentWorlds:status;},EtaverseCatalog:{create:(g,w,s)=>{if(w.invalid)throw Error("invalid registry");return {g,w,s};}},emptyRegistry:{worlds:[]},labels(){},render(){},syncURL(){},t:x=>x};
+    vm.createContext(ctx);
+    vm.runInContext('let request=0,noteKey="",catalog,statusDocument,cachedGames=null,cachedWorlds=null;'+load+';this.load=load;this.state=()=>({catalog,noteKey});',ctx);
+    await ctx.load(true);assert.equal(ctx.state().noteKey,"partial");
+    failing=new Set([firstFailure==="games.json"?"worlds.json":"games.json"]);
+    await ctx.load(true);
+    assert.equal(ctx.state().catalog.g,games);assert.equal(ctx.state().catalog.w,worlds);assert.equal(ctx.state().noteKey,"partialCached");
+    if(failing.has("games.json"))assert.equal(ctx.state().catalog.s,null);
+    failing=new Set(["games.json","worlds.json"]);await ctx.load(true);
+    assert.equal(ctx.state().catalog.g,games);assert.equal(ctx.state().catalog.w,worlds);assert.equal(ctx.state().noteKey,"retryFailed");
+    failing.clear();await ctx.load(true);assert.equal(ctx.state().noteKey,"");assert.equal(els.worldRetry.hidden,true);
+    currentWorlds={worlds:[]};await ctx.load(true);assert.equal(ctx.state().catalog.w,currentWorlds);
+    failing.add("worlds.json");await ctx.load(true);assert.equal(ctx.state().catalog.w,currentWorlds);
+    failing.clear();currentWorlds={invalid:true};await ctx.load(true);assert.equal(ctx.state().noteKey,"invalid");
+    failing.add("worlds.json");await ctx.load(true);assert.equal(ctx.state().noteKey,"partial");assert.equal(ctx.state().catalog.w.worlds.length,0);
+  }
+  console.log("PASS alternating directory endpoint failures and recovery");
   console.log("PASS shared world request recovery and explicit retry");
   console.log("PASS cached directory warning across failed refresh and recovery");
 })().catch(error=>{console.error(error);process.exitCode=1;});
