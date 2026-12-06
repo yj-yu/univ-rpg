@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 13개 공용 대학 PC/모바일 QA PASS 추정. GIST 추가 이식으로 최신 안정화 avatar blob 14/30 확인, 잔여 16개 및 WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 13개 공용 대학 PC/모바일 QA PASS 추정. GIST PC 승차 전 정문 카드 QA 경합 수정 및 재검증 필요. 최신 안정화 avatar blob 14/30(직전 인벤토리), 잔여 16개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -95,3 +95,9 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - GIST 기준 0b1f0c52, 열린 PR 0, 이전 Pages 47623859461 success. UNIST 이식 전 tree와 비교해 496개 blob 동일, 6개 변경 경로의 기존 상태 일치, index.html의 script 목록/순서 동일. 통과한 UNIST의 6개 파일만 이식하고 새 tree blob SHA 전부 일치 및 6개 경로만 변경 확인 후 정상 fast-forward [main a1faca79](https://github.com/yj-yu/gist-rpg/commit/a1faca79cc26cc5b9f59bd475ab9f721b90824a5). 새 [Pages 47659057767](https://github.com/yj-yu/gist-rpg/actions/runs/47659057767) success, [QA 47659057724](https://github.com/yj-yu/gist-rpg/actions/runs/47659057724) 진행 중. 로컬 검사 신규 실행 없음(GitHub DNS 제한), 대상 학교 실제 브라우저 검증 미완료. 지역 데이터 보존.
 - 창원대 기준 402822dc, 열린 PR 0, 이전 Pages 47623847622 success, UNIST 이식 전 tree와 494개 blob 동일 및 변경 대상 6개 경로/스크립트 순서 호환 확인. 도구 호출 한도로 main 변경하지 않음. 다음 후보로 유지.
 - 공용 대학 30개 전부 main campus-avatar.js blob 재조회: 최신 8edd23a5 14곳(mmu, kyungpook, pnu, chonnam, kangwon, gknu, gnu, kongju, kumoh, pknu, seoultech, UOS, unist, gist), 이전 1d8a391e 16곳(changwon, kunsan, dgist, mokpo, sunchon, inu, jbnu, jejunu, chungnam, cbnu, hknu, knue, ut, knsu, kmou, hanbat). 적용률은 확인된 avatar blob 기준이며 전체 동작 검증과 별개, 브라우저 통과 13/30 추정. 직접 화면 열람, 실기기 FPS, 실제 두 클라이언트, 주행/점프 결합 및 WORLD 호환 미검증. 다음: GIST 실제 QA/Pages 확인, 성공 시 창원대 이식. 신규 템플릿 후보와 WORLD 별도 검증 필요.
+
+
+## 2026-12-07 RIG-004 — GIST PC 승차 QA의 정문 도착 경합 수정
+- GIST 기준 main a1faca79, 열린 PR 0. [Pages 47659057767](https://github.com/yj-yu/gist-rpg/actions/runs/47659057767) success, [QA 47659057724](https://github.com/yj-yu/gist-rpg/actions/runs/47659057724) failure: 서버 38/38, 실제 Chromium PC/mobile 아바타/옷장 PASS(skinCount=10, attached/hidden=true, wardrobe persisted), 모바일 정차 승하차 PASS(거리 11.33m, landed, blocked/occupied=false). PC는 승차 전 정문 도착 카드가 남아 onboarding clearance 5000ms timeout, 실제 E 검사는 미도달. 역할 step=1, 열린 정문 카드, JS 오류 0. 실패는 그대로 기록.
+- GIST roles.js와 서울과기대 동일 blob 67e0640d, GIST 첫 역할 목표 gate(-170,372), 반경 24m. roles.js의 10프레임마다 도착 판정 및 서울과기대의 동일 증상 해결 [QA 47644835262](https://github.com/yj-yu/seoultech-rpg/actions/runs/47644835262) 근거로, 이미 목표 반경 안일 때 실제 역할 단계가 진행되기를 기다린 뒤 기존 카드 닫기 및 clearance 검사 수행하는 동일 검증판 이식. 기존 test 499f30f5 → 875802da; 문법 PASS, 나머지 단언/파일 불변 확인. [main 1f5207bd](https://github.com/yj-yu/gist-rpg/commit/1f5207bd97c2b703618cbf1c3c5c499dba3ec0c9) 정상 반영, Git compare에서 tests/starter-entry.js 한 파일만 변경 확인. 새 [QA 47665231842](https://github.com/yj-yu/gist-rpg/actions/runs/47665231842) 대기, 새 Pages 미확인. GIST 자체 재검증 전 완료 판정 금지. 런타임과 학교 콘텐츠는 미변경.
+- KAIST 최신 195adf0a [Pages 47660240083](https://github.com/yj-yu/kaist-rpg/actions/runs/47660240083) 실제 아바타 smoke 및 build/deploy success, 통합 QA 47660239942 success. MMU 최신 14b1181b [Pages 47644454166](https://github.com/yj-yu/mmu-rpg/actions/runs/47644454166) success. 기존 MMU QA 통과는 이전 SHA. 창원대 main 402822dc 유지, GIST 검증 실패 때문에 신규 이식 보류. 이전 전체 인벤토리 14/30 안정화 적용, 13/30 브라우저 통과 추정, 미적용 16개. 이번 회차 전체 재조회 및 실제 화면 직접 열람, 실기기 FPS, 실서버 두 클라이언트, 주행/점프 결합, WORLD 호환 미완료. 다음: GIST 신규 QA 및 Pages 결과 확인 후 창원대 확산 또는 실패 원인 진단.
