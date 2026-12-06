@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 대학 30개 모듈 존재 확인, MMU 안정화 패치 반영. 표본 실제 검증 후 나머지 29개 및 WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 대학 30개 모듈 존재 확인, MMU 안정화 패치 반영. MMU PC/모바일 PASS, 경북대 표본 새 QA 확인 후 나머지 28개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -42,3 +42,7 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 ## 2026-12-06 RIG-004 — MMU 승하차 중 NPC 모델 중복 방지
 - MMU main [9ae17740](https://github.com/yj-yu/mmu-rpg/commit/9ae17740afde52b18b6fb30b432dd46edc3c0158): 기준 4ee785ba, template `campus-avatar.js` blob `8edd23a5c60ecfd70317d56bfaaabd3cb160a1c1` 및 `tests/avatar-browser.js` blob `c6ecc8e16a6bed97fd358ccfb391073dfa7c9b36`만 이식. GLB 로딩 중 운전자가 된/제거된 보행자 또는 차량 탑승/숨겨진 원격·기타 리그의 늦은 attach 방지, 프레임마다 무효 리그 해제. 이전 MMU 코드에서 운전 시작 후 중복 attach 단언 실패 재현, 새 코드 peer/crowd 60개 및 전체 브라우저 전 모의 검사 168개 단언 통과, JS 구문 통과. 학교 데이터/입력/저장/지도 보존.
 - MMU 전용 `.github/workflows/mmu-avatar-qa.yml` 추가: Ubuntu 24.04, 실제 학교 PC/모바일 아바타·옷장 및 E/터치 승하차, 실패 시 캡처. 변경 경로에 한정하며 Pages 배포와 별도, QA 실패를 성공으로 처리하지 않음. 새 Actions 결과 미확인. 마지막 확인 성공 Pages 47609081612(4ee785ba). 이 실행에서는 GitHub DNS 제한으로 실제 로컬 브라우저 미실행. 다음: [MMU Actions](https://github.com/yj-yu/mmu-rpg/actions)에서 새 SHA의 QA/Pages 결과 및 캡처 확인, 실패 시 원인 수정 후 확산. 다른 학교 및 WORLD 이번 회차 미변경.
+
+## 2026-12-06 RIG-004 — MMU 실제 브라우저 통과 및 경북대 표본 이식
+- MMU main `daadeabe2f4a127921a67899c3b5f863bb468d1a`: [QA 47614480535](https://github.com/yj-yu/mmu-rpg/actions/runs/47614480535) 실제 Chromium desktop/mobile avatar-browser 및 starter-entry 모두 PASS 로그 확인. skinCount=10, attached/hidden=true, wardrobe persisted; 정문 starter 46.53m, 실제 E/터치 정차 승하차 landed, blocked=false/occupied=false. [Pages 47614480579](https://github.com/yj-yu/mmu-rpg/actions/runs/47614480579) 성공. 이전 9ae17740의 411.63m 거리 실패는 학교별 주차 위치 수정으로 해결. 실제 두 클라이언트, 주행/점프 및 실기기 FPS, 캡처 직접 열람 미확인.
+- 경북대 기준 873687e2f63d8b0da21cf405555a499f7573c30a, 열린 PR 0, 이전 정상 Pages 47609485603. MMU/공용 원본의 avatar blob 8edd23a5c60ecfd70317d56bfaaabd3cb160a1c1 및 검증 테스트/서버 GLB 허용 4개 파일을 [main 7ac3118e](https://github.com/yj-yu/kyungpook-rpg/commit/7ac3118ed7f3b5d16e6eebf0e3902385fc1e47ed)에 정상 fast-forward 반영. net, player, vehicles, loader, manifest, avatarbake, tests/run, starter-entry 동일 SHA 확인. 이전 코드에서 실패 재시도 단언 재현, 수정본 실제 함수 모의 168개, 경로/MIME 포함 총 260개 단언 및 JS 2개 구문 통과. 학교 지도/교통/저장/기존 입력/워크플로 보존. 경북대에만 실제 PC/mobile avatar, E/터치 및 npm server regression workflow 추가(실패 우회 없음). 새 QA/Pages 결과 확인 전 확대 금지. 전체 학교 재조회는 도구 호출 한도에 걸려 완료하지 못함; 이전 34개 인벤토리 유지, MMU/경북대 새 blob만 확인. KAIST 최신 main a841d70d Pages 47613167793 성공. 다른 학교와 WORLD 미변경.
