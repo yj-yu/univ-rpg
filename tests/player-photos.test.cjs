@@ -14,3 +14,15 @@ assert.deepEqual({...P.ownedPhotos('{"7":"one","8":"two","9":false,"__proto__":"
 for (const src of [null, official, official + "/", "wss://univ-world.youngjae4yu.workers.dev/ws", official + "/ws/"]) assert.equal(P.canManage(P.serverBase(src)), true);
 for (const src of ["https://example.invalid", "https://univ-world.youngjae4yu.workers.dev.example.invalid", "https://example.invalid@univ-world.youngjae4yu.workers.dev", "http://univ-world.youngjae4yu.workers.dev", official + "/other", official + "?x=1"]) assert.equal(P.canManage(P.serverBase(src)), false);
 console.log("PASS player photos: numeric IDs, deduplication, invalid paths, damaged ownership records and official-server boundary");
+
+const campus={id:"snu",ko:{short:"서울대"},en:{short:"SNU"},url:"https://yj-yu.github.io/gwanak-rpg/"};
+const worlds=P.photoGames([campus,null,{id:"bad"},{id:"army-rpg",ko:{short:"Fake"},url:"https://example.invalid"}]);
+assert.equal(Object.getPrototypeOf(worlds),null);
+assert.equal(worlds.snu,campus);
+assert.equal(worlds["army-rpg"].ko.short,"군대 RPG");
+assert.equal(worlds["army-rpg"].url,"https://yj-yu.github.io/army-rpg/");
+assert.equal(worlds["wild-rpg"].en.short,"WILD RPG");
+assert.equal(worlds["wild-rpg"].url,"https://yj-yu.github.io/wild-rpg/");
+assert.equal(Object.keys(P.photoGames()).length,2);
+assert.equal(worlds.bad,undefined);
+console.log("PASS gallery world registry: existing campuses, ARMY/WILD, missing campus document and fixed links");

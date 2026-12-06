@@ -30,8 +30,19 @@
     });
     return fresh;
   }
+  function photoGames(campuses){
+   const games=Object.create(null);
+   for(const g of Array.isArray(campuses)?campuses:[]){
+    if(!g||typeof g.id!=="string"||!g.id||!g.ko?.short||typeof g.url!=="string")continue;
+    games[g.id]=g;
+   }
+   // These two existing curated hub worlds are not part of the campus registry.
+   games["army-rpg"]={id:"army-rpg",ko:{short:"군대 RPG"},en:{short:"ARMY RPG"},url:"https://yj-yu.github.io/army-rpg/"};
+   games["wild-rpg"]={id:"wild-rpg",ko:{short:"야인시대 RPG"},en:{short:"WILD RPG"},url:"https://yj-yu.github.io/wild-rpg/"};
+   return games;
+  }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { photoId: photoId, ownedPhotos: ownedPhotos, serverBase: serverBase, canManage: canManage, freshPhotos: freshPhotos };
+    module.exports = { photoId: photoId, ownedPhotos: ownedPhotos, serverBase: serverBase, canManage: canManage, freshPhotos: freshPhotos, photoGames: photoGames };
     return;
   }
   var q = new URLSearchParams(location.search), store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } } };
@@ -40,19 +51,19 @@
   var SRV = serverBase(q.get("server") || window.UNIV_SERVER);
   var T = {
     title: ["플레이어 사진", "Player photos"], sub: ["게임에서 P로 찍고 📤 올리기를 누르면 여기에 올라와요.", "Press P in a game, then 📤 Share, and your shot shows up here."],
-    all: ["모든 캠퍼스", "All campuses"], more: ["더 보기", "Load more"], empty: ["아직 올라온 사진이 없어요. 게임에서 첫 사진을 올려 보세요!", "No photos yet. Share the first one from a game!"],
-    loading: ["사진을 불러오는 중…", "Loading photos…"], retry: ["다시 시도", "Try again"], school: ["캠퍼스 선택", "Choose a campus"],
+    all: ["모든 세계", "All worlds"], more: ["더 보기", "Load more"], empty: ["아직 올라온 사진이 없어요. 게임에서 첫 사진을 올려 보세요!", "No photos yet. Share the first one from a game!"],
+    loading: ["사진을 불러오는 중…", "Loading photos…"], retry: ["다시 시도", "Try again"], school: ["세계 선택", "Choose a world"],
     fail: ["사진을 불러오지 못했어요.", "Couldn't load photos."], del: ["🗑 내 사진 지우기", "🗑 Delete my photo"], report: ["🚩 신고", "🚩 Report"],
     actionSending: ["처리 중…", "Sending…"], actionFail: ["처리하지 못했어요. 다시 시도해 주세요.", "Action failed. Please try again."],
     reported: ["신고했어요. 여러 사람이 신고하면 숨겨져요.", "Reported. Photos reported by several people get hidden."], close: ["닫기", "Close"],
-    play: ["이 캠퍼스 플레이", "Play this campus"], seeAll: ["사진 전체 보기 →", "See all photos →"], back: ["← 에타버스", "← ETAVERSE"],
+    play: ["이 세계 플레이", "Play this world"], seeAll: ["사진 전체 보기 →", "See all photos →"], armyShots: ["군대 RPG 사진", "ARMY RPG photos"], wildShots: ["야인시대 RPG 사진", "WILD RPG photos"], back: ["← 에타버스", "← ETAVERSE"],
     rules: ["얼굴이나 개인정보가 보이는 사진, 불쾌한 사진은 신고해 주세요.", "Please report photos that show faces, personal info, or anything offensive."]
   };
   function t(k) { return T[k][lang === "en" ? 1 : 0]; }
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function mine() { return ownedPhotos(store.get("univ.myphotos")); }
-  var games = {}, items = [], more = false, school = q.get("school") || "";
+  var games = photoGames(), items = [], more = false, school = q.get("school") || "";
   function gname(id) { var g = games[id]; return g ? ((lang === "en" && g.en) || g.ko).short : id; }
   function when(at) { return new Date(at).toLocaleString(lang === "en" ? "en-US" : "ko-KR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); }
 
@@ -181,7 +192,7 @@
       Object.keys(games).sort(function (a, b) { return gname(a).localeCompare(gname(b), lang); }).forEach(function (id) { sel.append(new Option(gname(id), id)); });
       sel.value = school;
     }
-    document.querySelectorAll('a[data-pp="title"],a[data-pp="seeAll"],a[data-pp="back"]').forEach(function (a) {
+    document.querySelectorAll('a[data-pp="title"],a[data-pp="seeAll"],a[data-pp="back"],a[data-pp="armyShots"],a[data-pp="wildShots"]').forEach(function (a) {
       var u = new URL(a.href, location.href);
       u.searchParams.set("lang", lang); a.href = u.toString();
     });
@@ -212,7 +223,7 @@
       : fetch("games.json").then(function (r) { if (!r.ok) throw new Error("games"); return r.json(); });
     gamesReady.then(function (j) {
       if (!j) return;
-      (j.games || []).forEach(function (g) { games[g.id] = g; });
+      games = photoGames(j.games);
       translate();
     }).catch(function () {});
     var det = !full && grid.closest ? grid.closest("details") : null;
