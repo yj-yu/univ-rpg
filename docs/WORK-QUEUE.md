@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 10개 공용 대학 PC/모바일 QA PASS, 서울과기대·시립대 main 이식 후 QA/Pages 확인. 최신 안정화 12/30 추정, 잔여 18개 및 WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 11개 공용 대학 PC/모바일 QA PASS 추정, 시립대 캡처 timeout 재검증. 최신 안정화 12/30 추정, 잔여 18개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -77,3 +77,8 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - 서울과기대 기준 ec984f19, 시립대 d9631425, 열린 PR 각각 0, 이전 Pages 각각 success. 부경대 63d5c430의 123개 의존 파일 SHA 및 경국대 이식 전 46517eec 대조(대상별 117개 동일, 변경 6개만 이전판 일치). 지도상 명시 주차 위치는 시작점과 각각 약 53m/41m(실제 차량 위치 미검증). 기존 avatar/서버/검사 5개 및 독립 QA workflow 1개를 정확히 복사, 새 tree의 6개 blob SHA 모두 일치, 일반 JS 3개 구문 검사 성공. 부경대에서 검증된 claim 검사 수정 6a4e6c39도 포함. 학교 데이터·저장·입력·차량 물리 보존, 정상 fast-forward.
 - 서울과기대 [main 1323b588](https://github.com/yj-yu/seoultech-rpg/commit/1323b58830a98621d382d30ce3ffa6b6fc576734) [QA 47642032878](https://github.com/yj-yu/seoultech-rpg/actions/runs/47642032878) 및 [Pages 47642032827](https://github.com/yj-yu/seoultech-rpg/actions/runs/47642032827) 진행 중. 시립대 [main 381906cf](https://github.com/yj-yu/UOS-rpg/commit/381906cfe04af801166defb3428553d1a071fcad) [QA 47642041662](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041662) 및 [Pages 47642041649](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041649) 대기 중. 실제 새 학교 브라우저 성공 미확인.
 - 지난 전체 인벤토리 및 신규 커밋 기준 12/30 추정, 잔여 18곳. 이번 회차 전체 목록 재조회 미완료. 템플릿 최신 Pages skipped, 최신 옷장 후보 별도 QA 미확인. 다음: 두 학교 QA 확인 후 소규모 확산, 이전 적용 학교의 claim 검사 경합 수정 필요 여부와 학교별 주차 접근성 확인. 실제 화면 직접 열람, 두 클라이언트 실접속, 점프/주행 결합 및 실기기 FPS, WORLD 호환 미완료.
+
+## 2026-12-06 RIG-004 — 서울과기대 검증, 시립대 캡처 시간 초과 재검증
+- 서울과기대 main 9ffaa3a1 [QA 47644835262](https://github.com/yj-yu/seoultech-rpg/actions/runs/47644835262), [Pages 47644835275](https://github.com/yj-yu/seoultech-rpg/actions/runs/47644835275) 모두 success. 다른 작업의 정문 초기 역할 도착 대기 수정 후 실제 avatar/wardrobe 및 PC/mobile 승하차, 서버 회귀 전부 통과.
+- 시립대 main 381906cf [QA 47642041662](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041662) 실패: server 38/38 및 실제 PC/mobile E/터치 승하차 성공, avatar-browser.js:205:296 screenshot 30000ms timeout(폰트 로딩 완료, 캡처 실패). [Pages 47642041649](https://github.com/yj-yu/UOS-rpg/actions/runs/47642041649) 성공. 일시적 캡처 지연 여부 확인을 위해 동일 SHA의 실패 job만 한 번 재실행 요청 성공. 검사/시간 제한/게임 코드 변경 없음. 반복 실패 시 렌더 성능 및 캡처 원인 진단 우선. 새 결과 미확인.
+- KAIST main 4645df34 [Pages 47643818888](https://github.com/yj-yu/kaist-rpg/actions/runs/47643818888), MMU main 14b1181b [Pages 47644454166](https://github.com/yj-yu/mmu-rpg/actions/runs/47644454166) success. 순천대 및 UNIST main과 열린 PR(0) 확인, 시립대 검증 전 이식 보류. 이전 인벤토리 기준 12/30 이식, 11/30 브라우저 검증 추정. 전체 blob 재조회는 도구 호출 한도로 미완료. 실제 화면 직접 열람/실기기 FPS/두 클라이언트/주행·점프 결합 및 WORLD 호환 미검증. 다음: 시립대 동일 검사 결과 확인 후 안전한 소규모 이식 또는 캡처 실패 원인 해결.
