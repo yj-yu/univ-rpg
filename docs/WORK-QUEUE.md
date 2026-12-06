@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 대학 30개 모듈 존재 확인, MMU 안정화 패치 반영. MMU/경북대 PC/모바일 PASS, 부산대·전남대 새 QA 확인 후 나머지 26개 및 WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 대학 30개 모듈 존재 확인, MMU 안정화 패치 반영. MMU/경북대/부산대/전남대 PC/모바일 PASS, 강원대·경국대 main 이식 후 QA/Pages 확인, 나머지 24개 재조회 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -53,3 +53,9 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - 부산대 기준 168b766c, 전남대 기준 e18124e3, 열린 PR 각각 0. 경북대에서 통과한 avatar/서버/테스트 5개 파일 및 학교명 중립화한 독립 QA workflow만 fast-forward main 이식. 86 GLB를 포함한 98개 의존 파일 동일 SHA 대조, 기존 avatar의 실패 재시도 단언 실패 재현, 새 실제 함수 168개 모의 단언 및 JS 구문 통과. 학교 지도, 저장키, 학교 콘텐츠, 차량 물리 보존. 부산대 [main 2f5a2e65](https://github.com/yj-yu/pnu-rpg/commit/2f5a2e651a351b43a86860358ada83c048ec9efd) [Pages 47621289980](https://github.com/yj-yu/pnu-rpg/actions/runs/47621289980) 성공, [QA 47621290000](https://github.com/yj-yu/pnu-rpg/actions/runs/47621290000) 진행 중. 전남대 [main cbd14b1e](https://github.com/yj-yu/chonnam-rpg/commit/cbd14b1e9d24976870f3126293a52b36088b6550) [Pages 47621248133](https://github.com/yj-yu/chonnam-rpg/actions/runs/47621248133) 성공, [QA 47621248168](https://github.com/yj-yu/chonnam-rpg/actions/runs/47621248168) 진행 중. 독립 QA와 배포 성공을 동일시하지 않는다.
 - games.json 34개 전부 main의 campus-avatar.js blob 재조회 완료. 공용 30개 중 4개(MMU, 경북대, 부산대, 전남대) 최신 8edd23a5. 26개 이전 1d8a391e: kangwon, gknu, gnu, kongju, kunsan, kumoh, dgist, mokpo, pknu, seoultech, UOS, sunchon, unist, inu, jbnu, jejunu, gist, changwon, chungnam, cbnu, hknu, knue, ut, knsu, kmou, hanbat. KAIST 별도 33102d96. 관악/UW/POSTECH 루트 경로 없음(별도 구현 부재를 뜻하지 않음). WORLD 별도 어댑터 및 시대별 의상 검증 여전히 필요.
 - 다음: 부산대/전남대 학교별 실제 QA 확인 및 실패 진단. 통과하면 미적용 26개 중 소규모 배치 확대. 로컬 GitHub DNS 제한으로 실제 화면 직접 열람, 두 클라이언트 실접속, 점프/주행 결합, 실기기 FPS 미검증. 전체 완료 아님.
+
+
+## 2026-12-06 RIG-004 — 부산대·전남대 검증 및 강원대·경국대 이식
+- 부산대 [QA 47621290000](https://github.com/yj-yu/pnu-rpg/actions/runs/47621290000), 전남대 [QA 47621248168](https://github.com/yj-yu/chonnam-rpg/actions/runs/47621248168) 각각 bundled server regression, actual avatar/wardrobe, keyboard/touch boarding 모든 단계 success 확인. 최신 main 부산대 85707e53 Pages 47623920105, 전남대 4b8e0df3 Pages 47623850674 성공; 현재 두 학교의 관련 105개 파일 SHA 동일. KAIST 06a9fd05 Pages 47623885774, MMU 1ac46180 Pages 47623911156 성공.
+- 강원대 기준 345bdb2e, 경국대 기준 46517eec, 열린 PR 각각 0. 부산대와 두 대상의 105개 관련 경로 SHA 비교: 100개 동일(89개 avatar-assets 파일 포함), 나머지 5개는 기존 패치 미적용 파일. 검증된 부산대 동일 5개 파일 및 독립 QA workflow 1개를 Git tree에 넣고 6개 blob SHA 일치 확인 후 정상 fast-forward main 반영. 강원대 [40140b30](https://github.com/yj-yu/kangwon-rpg/commit/40140b30e60227f0642c0347dbe4b4a9ee59b1b2) [QA 47626227759](https://github.com/yj-yu/kangwon-rpg/actions/runs/47626227759) 및 [Pages 47626227751](https://github.com/yj-yu/kangwon-rpg/actions/runs/47626227751) 진행 중. 경국대 [31cb3717](https://github.com/yj-yu/gknu-rpg/commit/31cb3717671fbc2697ac3a1b6afb1185f32f8896) [QA 47626235604](https://github.com/yj-yu/gknu-rpg/actions/runs/47626235604) 및 [Pages 47626235574](https://github.com/yj-yu/gknu-rpg/actions/runs/47626235574) 대기 중. 학교별 지도/콘텐츠/차량/저장 및 기존 workflow 보존. 새 대상의 실브라우저 성공은 아직 미확인.
+- 이전 전체 인벤토리 기준 최신 패치 6/30, 잔여 추정 24개. 이번 회차에는 전체 재조회 도구 호출 한도 때문에 미완료, 현재 확인한 대상과 이전 목록을 구분. 실제 캡처 직접 열람, 두 클라이언트, 실기기 FPS 및 점프/주행 결합 검사 미실행. 다음: 두 대상 QA/Pages 결과 확인 후 소규모 확산, 실패하면 원인 해결 우선. WORLD 미변경.
