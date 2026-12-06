@@ -43,3 +43,15 @@ console.log("PASS gallery world registry: existing campuses, ARMY/WILD, missing 
   await assert.rejects(P.fetchPhotoList(url, async (u, o) => ({ ok: true, json: () => stalled(u, o) }), 5), /aborted/);
   console.log("PASS photo list request timeout, recovery and timer cleanup");
 })().catch(e => { console.error(e); process.exitCode = 1; });
+
+// Actual developer QA thumbnails are kept separate from player uploads.
+{
+ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+ const root=path.resolve(__dirname,".."),html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+ assert(html.indexOf('id="development-scenes"')<html.indexOf('id="worlds"'));
+ for(const [file,sha,run] of [["army-futsal-20261206.webp","e52193e249da9085c65fd048ba38b4da089b5065","47615738277"],["wild-market-20261206.webp","e6bd41106b2f4d9329a5e0fafaee088f999859bb","47620953385"]]){
+  const data=fs.readFileSync(path.join(root,"screenshots",file));
+  assert.equal(crypto.createHash("sha1").update("blob "+data.length+"\\0".replace("\\0","\0")).update(data).digest("hex"),sha);
+  assert(html.includes('screenshots/'+file)&&html.includes('/actions/runs/'+run));
+ }
+}

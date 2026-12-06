@@ -67,7 +67,7 @@
     fail: ["사진을 불러오지 못했어요.", "Couldn't load photos."], del: ["🗑 내 사진 지우기", "🗑 Delete my photo"], report: ["🚩 신고", "🚩 Report"],
     actionSending: ["처리 중…", "Sending…"], actionFail: ["처리하지 못했어요. 다시 시도해 주세요.", "Action failed. Please try again."],
     reported: ["신고했어요. 여러 사람이 신고하면 숨겨져요.", "Reported. Photos reported by several people get hidden."], close: ["닫기", "Close"],
-    play: ["이 세계 플레이", "Play this world"], seeAll: ["사진 전체 보기 →", "See all photos →"], armyShots: ["군대 RPG 사진", "ARMY RPG photos"], wildShots: ["야인시대 RPG 사진", "WILD RPG photos"], back: ["← 에타버스", "← ETAVERSE"],
+    play: ["이 세계 플레이", "Play this world"], seeAll: ["사진 전체 보기 →", "See all photos →"], devScenes: ["오늘의 게임 장면", "Today in our worlds"], devScenesNote: ["2026.12.06 개발판에서 직접 촬영한 실제 브라우저 테스트 화면입니다.", "Actual browser QA captures from the December 6, 2026 builds."], armyMoment: ["군대 RPG — 연병장 풋살", "ARMY RPG — Futsal on the field"], armyMomentDesc: ["직접 공을 몰고 슛하는 3D 풋살 도전.", "Dribble and shoot in a 3D futsal challenge."], wildMoment: ["야인시대 RPG — 동대문시장", "WILD RPG — Dongdaemun market"], wildMomentDesc: ["시대극 속 시장 주민과 거리의 생활 콘텐츠.", "Meet residents in the fictional period market."], devEvidence: ["촬영 및 검증 출처", "Capture and QA source"], armyShots: ["군대 RPG 사진", "ARMY RPG photos"], wildShots: ["야인시대 RPG 사진", "WILD RPG photos"], back: ["← 에타버스", "← ETAVERSE"],
     rules: ["얼굴이나 개인정보가 보이는 사진, 불쾌한 사진은 신고해 주세요.", "Please report photos that show faces, personal info, or anything offensive."]
   };
   function t(k) { return T[k][lang === "en" ? 1 : 0]; }
