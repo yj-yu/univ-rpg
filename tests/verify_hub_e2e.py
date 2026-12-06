@@ -4,7 +4,8 @@
 Verifies desktop (1280x720) and mobile (390x844) viewports, expands hidden
 <details> disclosures (#campusCollection, #communityDetails), confirms all 70
 hub screenshots (68 campus .webp + 2 world .jpg) and all rendered <img> elements
-load with naturalWidth > 0, and asserts ERRORS: 0.
+load with naturalWidth > 0, checks initial and expanded horizontal overflow,
+and asserts ERRORS: 0.
 
 Example usage:
     flock -w 300 /tmp/teamwork_swiftshader.lock \\
@@ -113,6 +114,15 @@ def _make_offline_route(port: int):
     return handle
 
 
+def _check_horizontal_overflow(page: Any, name: str, phase: str, errors: list[str]) -> int:
+    overflow = page.evaluate(
+        "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
+    )
+    if overflow > 0:
+        errors.append(f"[{name}] {phase} horizontal overflow: {overflow}px")
+    return overflow
+
+
 def _verify_viewport(
     browser: Any,
     *,
@@ -141,6 +151,8 @@ def _verify_viewport(
             "() => document.querySelectorAll('#worldGrid .world-card').length > 0",
             timeout=timeout_ms,
         )
+
+        initial_overflow = _check_horizontal_overflow(page, name, "initial", errors)
 
         # Save initial above-the-fold screenshot before expanding disclosures.
         shot_file = None
@@ -227,9 +239,7 @@ def _verify_viewport(
         )
 
         # Check horizontal overflow on mobile/desktop.
-        overflow = page.evaluate(
-            "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
-        )
+        overflow = _check_horizontal_overflow(page, name, "expanded", errors)
 
         if dom_img_report["broken"]:
             errors.append(f"[{name}] broken DOM images: {dom_img_report['broken'][:10]}")
@@ -242,6 +252,7 @@ def _verify_viewport(
             "domBroken": len(dom_img_report["broken"]),
             "allScreenshots": all_shots_report["total"],
             "allScreenshotsLoaded": all_shots_report["loaded"],
+            "initialOverflowPx": initial_overflow,
             "overflowPx": overflow,
             "screenshot": str(shot_file) if shot_file else None,
             "errors": errors,
@@ -295,7 +306,7 @@ def main(argv: list[str] | None = None) -> int:
                         f"[{name:7s} {rep['viewport']}] "
                         f"domImgs={rep['domImages']} (broken={rep['domBroken']}) | "
                         f"shots={rep['allScreenshotsLoaded']}/{rep['allScreenshots']} | "
-                        f"overflow={rep['overflowPx']}px | "
+                        f"overflow={rep['initialOverflowPx']}/{rep['overflowPx']}px (initial/expanded) | "
                         f"err={len(rep['errors'])}",
                         flush=True,
                     )
