@@ -267,3 +267,6 @@ Pages #140의 실제 배포 JS로 응답이 멈춘 사진 목록이 13초 후에
 - 상세는 [docs/GWANAK-CITY-REVIEW.md](docs/GWANAK-CITY-REVIEW.md). 기존 캠퍼스와 용암동 항목, 저장 계약은 바꾸지 않았다.
 
 English: Gwanak-gu (`gwanak-city`) is listed as a second independent city preview, pinned to `53b82f3335800b04814f8a404b227b5b17b1d461` with a partial review. Pages run 47614166164 succeeded for that SHA and desktop WebGL play on the public URL confirmed loading, walking, driving and flying. Mobile and low-end devices are unverified.
+
+## 2026-12-06 QA-001 / PHOTO-001 / RIG-004 검증 체크포인트
+허브 [Pages #143](https://github.com/yj-yu/univ-rpg/actions/runs/47614411823) 기준 `cf42afbd4992ec465258d0e540a2974b9f4f63f9`의 실제 회귀 로그, 배포 및 artifact 검증 성공(15 JS 문법, 72 이미지 디코딩). PHOTO-001의 신규 시간 제한 회귀가 포함됨. 관악구 도시 preview의 두 배포 이미지를 직접 열람하고 city 고정 SHA의 원본 blob과 byte 동일성을 Git 해시로 확인했다. MMU [QA #1](https://github.com/yj-yu/mmu-rpg/actions/runs/47611555528) starter-entry 실패(411.63m), [QA #2](https://github.com/yj-yu/mmu-rpg/actions/runs/47614480535) PC/mobile avatar 및 starter-entry 실제 로그 성공, [Pages #198](https://github.com/yj-yu/mmu-rpg/actions/runs/47614480579) 성공. 두 SHA의 변경을 확인하여 차량 주차 위치 수정, 테스트 코드는 동일함을 확인했다. MMU 12개 캡처의 관절 관찰은 일부 구조물 가림과 의상 전환 팔 자세 때문에 제한적이다. 연속 동작 및 실기기 검증 전 일괄 전파하지 않는다. 허브 실제 두 탭/공개 API 재검사는 DNS 및 Chromium URL 이동 제한으로 미완료. 이번 회차는 검증 문서만 변경하며 새 게임/워크플로/다른 저장소 미변경. 변경 SHA는 이 문서의 Git 이력 참조.
