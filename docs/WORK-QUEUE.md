@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 12개 공용 대학 PC/모바일 QA PASS 추정, 시립대 동일 SHA 재검증 성공. UNIST 추가 이식으로 최신 안정화 13/30 추정, 잔여 17개 및 WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 13개 공용 대학 PC/모바일 QA PASS 추정. GIST 추가 이식으로 최신 안정화 14/30 추정, 잔여 16개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -88,3 +88,10 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - UNIST 기준 3c436f8e, 열린 PR 0, 이전 Pages 47623929992 success. 시립대의 패치 전 117개 관련 의존 경로(avatar-assets 포함)와 전부 동일 SHA 확인, 변경 6개 파일을 검증된 시립대 버전으로 이식. 일반 JS 3개 구문 검사 통과, 전체 tree diff가 지정 6개 경로 및 동일 blob SHA임을 검증한 후 정상 fast-forward [main 063c376b](https://github.com/yj-yu/unist-rpg/commit/063c376b307ccbd86e209cd9c1d11fa0234b6423). [QA 47653224290](https://github.com/yj-yu/unist-rpg/actions/runs/47653224290), [Pages 47653224255](https://github.com/yj-yu/unist-rpg/actions/runs/47653224255) 진행 중. 학교 지도, 저장, 교통, 기존 입력 보존.
 - 학교별 기존 명시 주차 좌표와 시작점 직선거리 확인: UNIST 93.2m, 순천대 340.9m, 인천대 633.2m, GIST 77.7m, 창원대 54.9m. 순천대/인천대는 거리 회귀 위험으로 이식 보류. GIST/창원대는 다음 후보(전체 호환 확인 필요). 직선거리는 실제 엔진의 차량 위치나 도보 접근 보장이 아님. 전북대/제주대 해당 파일 조회 404로 별도 확인 필요.
 - 이전 전체 인벤토리 및 신규 커밋 기준 13/30 이식, 12/30 브라우저 검증 추정. 전체 재조회 도구 호출 한도로 미완료. 로컬 GitHub DNS 불가로 실제 화면 직접 열람, 실기기 FPS, 두 클라이언트 실접속 및 주행/점프 결합 검증 미수행. WORLD 미변경. 다음: UNIST 실제 QA/Pages 확인 후 GIST/창원대 소규모 이식 또는 실패 원인 해결.
+
+
+## 2026-12-06 RIG-004 — UNIST 검증 및 GIST 이식
+- UNIST main 063c376b [QA 47653224290](https://github.com/yj-yu/unist-rpg/actions/runs/47653224290) 서버 회귀, 실제 Chromium PC/mobile avatar/wardrobe, E/터치 승하차, artifact 업로드 전부 success. [Pages 47653224255](https://github.com/yj-yu/unist-rpg/actions/runs/47653224255) success. KAIST 최신 e8463367 [Pages 47655046000](https://github.com/yj-yu/kaist-rpg/actions/runs/47655046000) 실제 avatar browser smoke/deploy success, 통합 QA 47655045891 success. MMU 최신 14b1181b [Pages 47644454166](https://github.com/yj-yu/mmu-rpg/actions/runs/47644454166) success.
+- GIST 기준 0b1f0c52, 열린 PR 0, 이전 Pages 47623859461 success. UNIST 이식 전 tree와 비교해 496개 blob 동일, 6개 변경 경로의 기존 상태 일치, index.html의 script 목록/순서 동일. 통과한 UNIST의 6개 파일만 이식하고 새 tree blob SHA 전부 일치 및 6개 경로만 변경 확인 후 정상 fast-forward [main a1faca79](https://github.com/yj-yu/gist-rpg/commit/a1faca79cc26cc5b9f59bd475ab9f721b90824a5). 새 push workflow 최초 조회 아직 0개, [Actions](https://github.com/yj-yu/gist-rpg/actions)에서 확인 필요. 로컬 검사 신규 실행 없음(GitHub DNS 제한), 대상 학교 실제 브라우저 검증 미완료. 지역 데이터 보존.
+- 창원대 기준 402822dc, 열린 PR 0, 이전 Pages 47623847622 success, UNIST 이식 전 tree와 494개 blob 동일 및 변경 대상 6개 경로/스크립트 순서 호환 확인. 도구 호출 한도로 main 변경하지 않음. 다음 후보로 유지.
+- 이전 전체 인벤토리와 신규 커밋 기준 14/30 이식, 13/30 브라우저 통과 추정. 전체 목록 재조회 미완료. 직접 화면 열람, 실기기 FPS, 실제 두 클라이언트, 주행/점프 결합 및 WORLD 호환 미검증. 다음: GIST 실제 QA/Pages 확인, 성공 시 창원대 이식. 신규 템플릿 후보와 WORLD 별도 검증 필요.
