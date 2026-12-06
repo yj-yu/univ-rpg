@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T15:25:46.560Z",
+ "generated": "2026-12-06T00:59:15.474Z",
  "weekStart": "2026-11-29T15:00:00.000Z",
  "repos": {
   "kangwon-rpg": {
@@ -10,46 +10,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7560,
-   "pushed": "2026-12-05T14:51:24Z",
+   "size": 5997,
+   "pushed": "2026-12-06T00:49:26Z",
    "created": "2026-12-03T01:00:37Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 174,
    "last": {
-    "sha": "9751d84ad351c2e10fc7386c066ae9a4386fa27c",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:22Z"
+    "sha": "4fa115ba786a7220b7914509f1fbbed2bb4eb142",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "9751d84ad351c2e10fc7386c066ae9a4386fa27c",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:22Z"
+     "sha": "4fa115ba786a7220b7914509f1fbbed2bb4eb142",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "1728b717e34cf914781181d903e0831f34329fc5",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "3fde9d77a7fe451df1be41427b47a26282b61c9a",
+     "msg": "M3: calibrate 51 KNU Chuncheon buildings and add Yeonjeokji/plaza landmarks",
+     "date": "2026-12-06T00:06:58Z"
     },
     {
-     "sha": "57a0bd3128b28bb057164c89984ee40dcf88a7a1",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "a5437aaf269cd6f8e2758d8d069c17688b9fc1c8",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:39Z"
     }
    ],
-   "week": 162,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:17Z",
-    "url": "https://github.com/yj-yu/kangwon-rpg/actions/runs/47532867304",
-    "revision": "9751d84ad351c2e10fc7386c066ae9a4386fa27c"
+    "date": "2026-12-06T00:50:05Z",
+    "url": "https://github.com/yj-yu/kangwon-rpg/actions/runs/47589813255",
+    "revision": "4fa115ba786a7220b7914509f1fbbed2bb4eb142"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:48.440Z",
+   "checkedAt": "2026-12-06T00:59:17.682Z",
    "collectionState": "complete"
   },
   "gknu-rpg": {
@@ -60,46 +60,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7878,
-   "pushed": "2026-12-05T14:51:10Z",
+   "size": 6193,
+   "pushed": "2026-12-06T00:49:12Z",
    "created": "2026-12-03T06:15:53Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "ebc1ab2e246ea19bc32ea65752538b5e2a53e8b3",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:08Z"
+    "sha": "44b29f023b793dd52795107ed881effe82ae3134",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "ebc1ab2e246ea19bc32ea65752538b5e2a53e8b3",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:08Z"
+     "sha": "44b29f023b793dd52795107ed881effe82ae3134",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "68b5ad3d190e34fee4243ca2e537b5492781a9d5",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "7d0b14f1ea9e6f739ccb394e694014c631e5e10e",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:26Z"
     },
     {
-     "sha": "7ba5939f5c0a52869b4b34dd83f7abcabe8ea733",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "e2fee17f14e28d6a0847898b0f11e5b4839174b0",
+     "msg": "facts 보강 26→36: 연혁 단계, 학과 수, 자매결연, 박물관 소장품(머리카락 미투리, 출토 복식), 석사자",
+     "date": "2026-12-05T23:34:33Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:45Z",
-    "url": "https://github.com/yj-yu/gknu-rpg/actions/runs/47532845400",
-    "revision": "ebc1ab2e246ea19bc32ea65752538b5e2a53e8b3"
+    "date": "2026-12-06T00:49:43Z",
+    "url": "https://github.com/yj-yu/gknu-rpg/actions/runs/47589791945",
+    "revision": "44b29f023b793dd52795107ed881effe82ae3134"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:48.524Z",
+   "checkedAt": "2026-12-06T00:59:17.606Z",
    "collectionState": "complete"
   },
   "kyungpook-rpg": {
@@ -110,46 +110,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6022,
-   "pushed": "2026-12-05T14:51:39Z",
+   "size": 7054,
+   "pushed": "2026-12-06T00:49:41Z",
    "created": "2026-12-03T01:00:18Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 174,
    "last": {
-    "sha": "ea45e23d92c6dd967ce650ecf8c93cd29407b0ff",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:37Z"
+    "sha": "72617ce69ce5da9b74bcf2d6db4f516380b11dbf",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "ea45e23d92c6dd967ce650ecf8c93cd29407b0ff",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:37Z"
+     "sha": "72617ce69ce5da9b74bcf2d6db4f516380b11dbf",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "abb5841c7aeb5afca4bf09a056932e371187ff32",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "275438138640f80a0ea4911058908d04585356e5",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:52Z"
     },
     {
-     "sha": "7c7227f1fa92495ee60fbf20bf9ac89cf2b362c1",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "83f7ab049c4c7a68fad95b30912edac98f062c0e",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:41Z"
     }
    ],
-   "week": 162,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:24Z",
-    "url": "https://github.com/yj-yu/kyungpook-rpg/actions/runs/47532888476",
-    "revision": "ea45e23d92c6dd967ce650ecf8c93cd29407b0ff"
+    "date": "2026-12-06T00:50:29Z",
+    "url": "https://github.com/yj-yu/kyungpook-rpg/actions/runs/47589836061",
+    "revision": "72617ce69ce5da9b74bcf2d6db4f516380b11dbf"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:48.484Z",
+   "checkedAt": "2026-12-06T00:59:17.702Z",
    "collectionState": "complete"
   },
   "gnu-rpg": {
@@ -160,46 +160,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 5921,
-   "pushed": "2026-12-05T14:51:12Z",
+   "size": 6713,
+   "pushed": "2026-12-06T00:49:14Z",
    "created": "2026-12-03T01:00:41Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "4e90b5a8a4f0db5581cb408ac76342b2a72ccb3c",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:10Z"
+    "sha": "3a92d11449713f2a9e3cee274446fdd642fc3f8b",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "4e90b5a8a4f0db5581cb408ac76342b2a72ccb3c",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:10Z"
+     "sha": "3a92d11449713f2a9e3cee274446fdd642fc3f8b",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "6abd8beb99c6b9a670e7bb278c5b94f0d4441492",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "143c78b61310a89d97a25882629bf314d76d1224",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:27Z"
     },
     {
-     "sha": "942c2f842fc6d3adf27a3132151e06b5135c8770",
-     "msg": "경상국립대에 진주샛 초소형 위성 이야기 길 더함",
-     "date": "2026-12-05T12:37:07Z"
+     "sha": "9cfcbd4f1bd9091916e7a7dae9f5c33c7e7a1891",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:06Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:17Z",
-    "url": "https://github.com/yj-yu/gnu-rpg/actions/runs/47532848860",
-    "revision": "4e90b5a8a4f0db5581cb408ac76342b2a72ccb3c"
+    "date": "2026-12-06T00:49:43Z",
+    "url": "https://github.com/yj-yu/gnu-rpg/actions/runs/47589795202",
+    "revision": "3a92d11449713f2a9e3cee274446fdd642fc3f8b"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:50.116Z",
+   "checkedAt": "2026-12-06T00:59:19.355Z",
    "collectionState": "complete"
   },
   "kongju-rpg": {
@@ -210,46 +210,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6370,
-   "pushed": "2026-12-05T14:51:32Z",
+   "size": 7269,
+   "pushed": "2026-12-06T00:49:35Z",
    "created": "2026-12-03T06:15:11Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 174,
    "last": {
-    "sha": "603ad0c3dea9a4b6b45052af1ee3e65d110c7bcf",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:31Z"
+    "sha": "e28894f169352625525d7d74eb384d68bc43be5e",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:33Z"
    },
    "recent": [
     {
-     "sha": "603ad0c3dea9a4b6b45052af1ee3e65d110c7bcf",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:31Z"
+     "sha": "e28894f169352625525d7d74eb384d68bc43be5e",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:33Z"
     },
     {
-     "sha": "913a8b265f4b07e7fdd83808c2d61fa2ed910f2a",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "aaf4a67d2ad29cc913058c25c4f46a57c0561031",
+     "msg": "facts 31→38: 역사박물관과 백제문화연구소",
+     "date": "2026-12-06T00:36:27Z"
     },
     {
-     "sha": "cde24073ff8ab5cb3dde0f9e300ee215d54dc432",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "82bb8034f623a5aab173312b480916716bdce3d8",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:47Z"
     }
    ],
-   "week": 163,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:12Z",
-    "url": "https://github.com/yj-yu/kongju-rpg/actions/runs/47532879458",
-    "revision": "603ad0c3dea9a4b6b45052af1ee3e65d110c7bcf"
+    "date": "2026-12-06T00:50:41Z",
+    "url": "https://github.com/yj-yu/kongju-rpg/actions/runs/47589827175",
+    "revision": "e28894f169352625525d7d74eb384d68bc43be5e"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:50.400Z",
+   "checkedAt": "2026-12-06T00:59:19.480Z",
    "collectionState": "complete"
   },
   "kunsan-rpg": {
@@ -260,46 +260,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7510,
-   "pushed": "2026-12-05T14:51:37Z",
+   "size": 6051,
+   "pushed": "2026-12-06T00:49:39Z",
    "created": "2026-12-03T06:16:03Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 171,
    "last": {
-    "sha": "6d4ff7469610c73348956a373ceea5a89fb210f7",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:35Z"
+    "sha": "8e71a650063c1c6002debbb4e73f0c87529a55c1",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "6d4ff7469610c73348956a373ceea5a89fb210f7",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:35Z"
+     "sha": "8e71a650063c1c6002debbb4e73f0c87529a55c1",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "4b9ade4901f75c8ff7db7065abb84abeb465992b",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "a883f6cec41dc78f562b943ace6c6784eb65e18c",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:50Z"
     },
     {
-     "sha": "6987631c740fb59fabee044c52414136f791cec3",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "734498fd88d0d6b15fa2630ae6065c954f52e51d",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:38Z"
     }
    ],
-   "week": 162,
+   "week": 171,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:17Z",
-    "url": "https://github.com/yj-yu/kunsan-rpg/actions/runs/47532885952",
-    "revision": "6d4ff7469610c73348956a373ceea5a89fb210f7"
+    "date": "2026-12-06T00:50:12Z",
+    "url": "https://github.com/yj-yu/kunsan-rpg/actions/runs/47589832972",
+    "revision": "8e71a650063c1c6002debbb4e73f0c87529a55c1"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:50.156Z",
+   "checkedAt": "2026-12-06T00:59:19.564Z",
    "collectionState": "complete"
   },
   "kumoh-rpg": {
@@ -310,46 +310,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6182,
-   "pushed": "2026-12-05T14:51:35Z",
+   "size": 6945,
+   "pushed": "2026-12-06T00:49:37Z",
    "created": "2026-12-03T06:15:31Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 172,
    "last": {
-    "sha": "0bd73caab8bb8e5ca2c9b438421006ddfc37cca6",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:33Z"
+    "sha": "e7edd671fdf93aa734856eb249b219e10a8fd084",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "0bd73caab8bb8e5ca2c9b438421006ddfc37cca6",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:33Z"
+     "sha": "e7edd671fdf93aa734856eb249b219e10a8fd084",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "ab833f7e38c3f3598bee2afd928b0186cdf25ddb",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "869fe7ded2686393b2581d622e4e1d7119ec608d",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:49Z"
     },
     {
-     "sha": "65fe8e5c9e45b0e98eb74124455aae1f2185551e",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "d93e461a517fe0601f94fded516ca19fa47b23d3",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:35Z"
     }
    ],
-   "week": 162,
+   "week": 172,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:36Z",
-    "url": "https://github.com/yj-yu/kumoh-rpg/actions/runs/47532883176",
-    "revision": "0bd73caab8bb8e5ca2c9b438421006ddfc37cca6"
+    "date": "2026-12-06T00:50:21Z",
+    "url": "https://github.com/yj-yu/kumoh-rpg/actions/runs/47589830094",
+    "revision": "e7edd671fdf93aa734856eb249b219e10a8fd084"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:51.784Z",
+   "checkedAt": "2026-12-06T00:59:21.054Z",
    "collectionState": "complete"
   },
   "dgist-rpg": {
@@ -360,46 +360,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7991,
-   "pushed": "2026-12-05T14:51:06Z",
+   "size": 6652,
+   "pushed": "2026-12-06T00:49:07Z",
    "created": "2026-12-03T06:17:26Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "a1cc3263a2162d4a95a720486d00276fed3e8891",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:04Z"
+    "sha": "83857599dd7453da5a2f244092a456b133b04fd2",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "a1cc3263a2162d4a95a720486d00276fed3e8891",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:04Z"
+     "sha": "83857599dd7453da5a2f244092a456b133b04fd2",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "723e46659ffe43bdac735d1659dadea7c6aeb30e",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "c3f79cb2a56b7c225fe51ad1b4222f861ffa75e3",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:22Z"
     },
     {
-     "sha": "0436791a5264436179e700f3f51347a655635d57",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "c5848cca9f840b6c235e9b0f1d1c9bd17350ef97",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:51:58Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:35Z",
-    "url": "https://github.com/yj-yu/dgist-rpg/actions/runs/47532839315",
-    "revision": "a1cc3263a2162d4a95a720486d00276fed3e8891"
+    "date": "2026-12-06T00:49:36Z",
+    "url": "https://github.com/yj-yu/dgist-rpg/actions/runs/47589785849",
+    "revision": "83857599dd7453da5a2f244092a456b133b04fd2"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:51.836Z",
+   "checkedAt": "2026-12-06T00:59:21.274Z",
    "collectionState": "complete"
   },
   "mokpo-rpg": {
@@ -410,46 +410,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6276,
-   "pushed": "2026-12-05T14:51:43Z",
+   "size": 7058,
+   "pushed": "2026-12-06T00:49:46Z",
    "created": "2026-12-03T06:16:11Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "5f6021836f4528cb2c8fbf91470b211ece3ef351",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:41Z"
+    "sha": "679b4b8d82831eae7af6c286da91313c1411dbbd",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "5f6021836f4528cb2c8fbf91470b211ece3ef351",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:41Z"
+     "sha": "679b4b8d82831eae7af6c286da91313c1411dbbd",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "3f96502240e6f61b2be124809980952c6ae1ccea",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "3e9c9c8089cbcdfbe1f6f758aca0342abd5d3223",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:56Z"
     },
     {
-     "sha": "7e533a7db63012024c71ec707a784c9db82cd94c",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "db2e62643983cf69fcfdc76957c605150b2d5ace",
+     "msg": "이야기 길 '일곱 고을 국립대' 더함: 글로컬대학, S등급, 도립대 통합, 의대 정원",
+     "date": "2026-12-05T22:36:46Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:34Z",
-    "url": "https://github.com/yj-yu/mokpo-rpg/actions/runs/47532894778",
-    "revision": "5f6021836f4528cb2c8fbf91470b211ece3ef351"
+    "date": "2026-12-06T00:50:17Z",
+    "url": "https://github.com/yj-yu/mokpo-rpg/actions/runs/47589842521",
+    "revision": "679b4b8d82831eae7af6c286da91313c1411dbbd"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:52.136Z",
+   "checkedAt": "2026-12-06T00:59:21.434Z",
    "collectionState": "complete"
   },
   "mmu-rpg": {
@@ -460,46 +460,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6746,
-   "pushed": "2026-12-05T14:51:41Z",
+   "size": 7488,
+   "pushed": "2026-12-06T00:49:43Z",
    "created": "2026-12-03T06:16:50Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 167,
+   "commits": 177,
    "last": {
-    "sha": "0d12a84f4686a09bee65ed00caae9396d081abe8",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:39Z"
+    "sha": "7da011620a33b1a9cd990fc557e1476f8f856127",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "0d12a84f4686a09bee65ed00caae9396d081abe8",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:39Z"
+     "sha": "7da011620a33b1a9cd990fc557e1476f8f856127",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "ea77f6be6373119801b61d095f895ad20e23afa4",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "232eb950d75e319e6bf074cd65a67c43426b1b04",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:54Z"
     },
     {
-     "sha": "6f9eb03ef2868924473802c121c93939c41373f8",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "be43236d534ca3c5bc2a492f071377429739ea12",
+     "msg": "facts 26→36: 민족문화대백과 학교 항목의 연혁, 시설, 옛 실습선과 학과로 보강",
+     "date": "2026-12-05T22:33:46Z"
     }
    ],
-   "week": 167,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:34Z",
-    "url": "https://github.com/yj-yu/mmu-rpg/actions/runs/47532891529",
-    "revision": "0d12a84f4686a09bee65ed00caae9396d081abe8"
+    "date": "2026-12-06T00:50:17Z",
+    "url": "https://github.com/yj-yu/mmu-rpg/actions/runs/47589839320",
+    "revision": "7da011620a33b1a9cd990fc557e1476f8f856127"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:53.476Z",
+   "checkedAt": "2026-12-06T00:59:22.871Z",
    "collectionState": "complete"
   },
   "pknu-rpg": {
@@ -510,46 +510,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6410,
-   "pushed": "2026-12-05T14:51:45Z",
+   "size": 7404,
+   "pushed": "2026-12-06T00:49:48Z",
    "created": "2026-12-03T06:14:29Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 166,
+   "commits": 177,
    "last": {
-    "sha": "dec112d4208a152df4a1b5b57a92bd4e63a06d72",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:43Z"
+    "sha": "b1a6808cbab74f7df7ecb8b06258298fcdf33359",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "dec112d4208a152df4a1b5b57a92bd4e63a06d72",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:43Z"
+     "sha": "b1a6808cbab74f7df7ecb8b06258298fcdf33359",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "1ce2fca7da939e3563413e5b4e0050abd09159b8",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "84ad858be6b7843d587811fef7b28383d185c88c",
+     "msg": "Improve PKNU Daeyeon Campus real-world building heights, facades, and landmarks",
+     "date": "2026-12-06T00:08:34Z"
     },
     {
-     "sha": "18457be591b41598b2788d0866911586f733e1af",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "9bb1ca8cf8fc3b3c35a0e3078b60ceabcd848b7f",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:58Z"
     }
    ],
-   "week": 166,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:33Z",
-    "url": "https://github.com/yj-yu/pknu-rpg/actions/runs/47532898660",
-    "revision": "dec112d4208a152df4a1b5b57a92bd4e63a06d72"
+    "date": "2026-12-06T00:50:51Z",
+    "url": "https://github.com/yj-yu/pknu-rpg/actions/runs/47589845560",
+    "revision": "b1a6808cbab74f7df7ecb8b06258298fcdf33359"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:53.528Z",
+   "checkedAt": "2026-12-06T00:59:23.058Z",
    "collectionState": "complete"
   },
   "pnu-rpg": {
@@ -560,46 +560,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7800,
-   "pushed": "2026-12-05T14:51:47Z",
+   "size": 6447,
+   "pushed": "2026-12-06T00:49:50Z",
    "created": "2026-12-03T01:00:08Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 165,
+   "commits": 177,
    "last": {
-    "sha": "6a8bb02a4db9e35b5e2ea1649184f4a03afa0da3",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:45Z"
+    "sha": "a0e606954930dc47f64bcb7ae78aab4719753965",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "6a8bb02a4db9e35b5e2ea1649184f4a03afa0da3",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:45Z"
+     "sha": "a0e606954930dc47f64bcb7ae78aab4719753965",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "52e7df081f7b568b414900f523a5af678f42609f",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "4f9a14ba89e2de1a4b5b62860bbb615d917395f3",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:00Z"
     },
     {
-     "sha": "d130ace7308a4b7054bf1f51d2740bd5f913f4a9",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "48325f56e6d59ec8d85083e1d195ce11519af116",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:51Z"
     }
    ],
-   "week": 165,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:35Z",
-    "url": "https://github.com/yj-yu/pnu-rpg/actions/runs/47532900754",
-    "revision": "6a8bb02a4db9e35b5e2ea1649184f4a03afa0da3"
+    "date": "2026-12-06T00:50:43Z",
+    "url": "https://github.com/yj-yu/pnu-rpg/actions/runs/47589848285",
+    "revision": "a0e606954930dc47f64bcb7ae78aab4719753965"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:53.820Z",
+   "checkedAt": "2026-12-06T00:59:23.308Z",
    "collectionState": "complete"
   },
   "seoultech-rpg": {
@@ -610,46 +610,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7641,
-   "pushed": "2026-12-05T14:51:49Z",
+   "size": 6164,
+   "pushed": "2026-12-06T00:49:52Z",
    "created": "2026-12-03T06:14:10Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 175,
    "last": {
-    "sha": "9e8a3bac50044891b9d3b73770d4c74e42057f1a",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:47Z"
+    "sha": "da4c1c8e2ef5f4b7277f87081d82a43338b5d0e0",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "9e8a3bac50044891b9d3b73770d4c74e42057f1a",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:47Z"
+     "sha": "da4c1c8e2ef5f4b7277f87081d82a43338b5d0e0",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "97bc1d5296d8d650ce8133bf7ed8e448cfc82d5e",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "5bf19360bd0ca0d9b684e7a136e0510aa7bd2738",
+     "msg": "fix(landmark): set back:false on off-center bungeobang sign plate",
+     "date": "2026-12-06T00:08:37Z"
     },
     {
-     "sha": "248900eefa3409bee3cbafdf72aa7303befb13af",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "38fd2f753d985f39bde2a678876b08bade50ec7d",
+     "msg": "M4 real-world reconstruction: calibrate all 37 SeoulTech buildings, fix 38m Dasan Hall bug, upgrade Main Gate & add Bungeobang deck",
+     "date": "2026-12-06T00:08:37Z"
     }
    ],
-   "week": 163,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:46Z",
-    "url": "https://github.com/yj-yu/seoultech-rpg/actions/runs/47532906402",
-    "revision": "9e8a3bac50044891b9d3b73770d4c74e42057f1a"
+    "date": "2026-12-06T00:50:33Z",
+    "url": "https://github.com/yj-yu/seoultech-rpg/actions/runs/47589851775",
+    "revision": "da4c1c8e2ef5f4b7277f87081d82a43338b5d0e0"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:55.236Z",
+   "checkedAt": "2026-12-06T00:59:24.647Z",
    "collectionState": "complete"
   },
   "gwanak-rpg": {
@@ -660,43 +660,43 @@
    "forks": 2,
    "watchers": 0,
    "issues": 11,
-   "size": 238644,
-   "pushed": "2026-12-05T02:03:16Z",
+   "size": 238817,
+   "pushed": "2026-12-05T16:07:22Z",
    "created": "2026-11-29T01:48:09Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 940,
+   "commits": 943,
    "last": {
-    "sha": "4aa3b18a96a00ee575c50075bc2ca1ae2c8d2cfa",
-    "msg": "Pages 빌드 배포 분리 및 배포 취소 방지",
-    "date": "2026-12-05T02:03:13Z"
+    "sha": "f1ef1c1279b69762f1bd2ad1b1f91867cdb7c111",
+    "msg": "정문 가로등 셰이더의 반사광 보정을 법선 계산 뒤로 이동",
+    "date": "2026-12-05T16:07:21Z"
    },
    "recent": [
     {
-     "sha": "4aa3b18a96a00ee575c50075bc2ca1ae2c8d2cfa",
-     "msg": "Pages 빌드 배포 분리 및 배포 취소 방지",
-     "date": "2026-12-05T02:03:13Z"
+     "sha": "f1ef1c1279b69762f1bd2ad1b1f91867cdb7c111",
+     "msg": "정문 가로등 셰이더의 반사광 보정을 법선 계산 뒤로 이동",
+     "date": "2026-12-05T16:07:21Z"
     },
     {
-     "sha": "3398a0f8a54fb64c517634d89ce4540edca33bf6",
-     "msg": "게임 시작과 빗방울 지연 로딩 시 현재 날씨 동기화",
-     "date": "2026-12-05T00:46:23Z"
+     "sha": "916fceb97adc95650c49e3f7959c7da6b1565f57",
+     "msg": "Add portable cross-repo lightweight graphics enhancer (gfx-modern.js)",
+     "date": "2026-12-05T15:39:57Z"
     },
     {
-     "sha": "3c4f794be0605ab7da029e70faa433853c29e1d2",
-     "msg": "공대 테니스장 다리 난간을 막고 하부 보행 높이를 분리",
-     "date": "2026-12-04T18:15:28Z"
+     "sha": "2131f4976432712964ed59424b86031637f7f091",
+     "msg": "Upgrade rendering: native AgX all tiers, Dual-Kawase bloom with Karis anti-firefly, HDR-safe CAS, and lightweight DRS",
+     "date": "2026-12-05T15:34:31Z"
     }
    ],
-   "week": 589,
+   "week": 592,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T02:03:46Z",
-    "url": "https://github.com/yj-yu/gwanak-rpg/actions/runs/47465183551",
-    "revision": "4aa3b18a96a00ee575c50075bc2ca1ae2c8d2cfa"
+    "date": "2026-12-05T16:11:13Z",
+    "url": "https://github.com/yj-yu/gwanak-rpg/actions/runs/47540143778",
+    "revision": "f1ef1c1279b69762f1bd2ad1b1f91867cdb7c111"
    },
    "outside": {
     "applied": 4,
@@ -712,7 +712,7 @@
     }
    },
    "contributors": 7,
-   "checkedAt": "2026-12-05T15:25:56.011Z",
+   "checkedAt": "2026-12-06T00:59:25.628Z",
    "collectionState": "complete"
   },
   "UOS-rpg": {
@@ -723,46 +723,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8062,
-   "pushed": "2026-12-05T14:51:56Z",
+   "size": 6536,
+   "pushed": "2026-12-06T00:48:55Z",
    "created": "2026-12-03T00:37:38Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 159,
+   "commits": 170,
    "last": {
-    "sha": "af9ee911f3cb4bfa18e82613c8505bd07ae99368",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:54Z"
+    "sha": "892a4d960a0007154e94844b359b6d5be0cc54d1",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:34Z"
    },
    "recent": [
     {
-     "sha": "af9ee911f3cb4bfa18e82613c8505bd07ae99368",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:54Z"
+     "sha": "892a4d960a0007154e94844b359b6d5be0cc54d1",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:34Z"
     },
     {
-     "sha": "1d10158833e6e328d46d0d409203f616f69538a0",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "bf78dbd81cbf53b8e1e0e9f7f657a3a686c4639a",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:07Z"
     },
     {
-     "sha": "d914f195cdea07f3733a42a2bcdff7ccb963214d",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "7338eda65e8a857b94e34245890647e6b788414d",
+     "msg": "이야기 길 더하기: 임금의 밭, 전농동 이름 따라(전농관, 온실, 과학기술관, 본부)",
+     "date": "2026-12-05T23:36:14Z"
     }
    ],
-   "week": 159,
+   "week": 170,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:37Z",
-    "url": "https://github.com/yj-yu/UOS-rpg/actions/runs/47532915396",
-    "revision": "af9ee911f3cb4bfa18e82613c8505bd07ae99368"
+    "date": "2026-12-06T00:49:31Z",
+    "url": "https://github.com/yj-yu/UOS-rpg/actions/runs/47589767608",
+    "revision": "892a4d960a0007154e94844b359b6d5be0cc54d1"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:55.552Z",
+   "checkedAt": "2026-12-06T00:59:25.214Z",
    "collectionState": "complete"
   },
   "sunchon-rpg": {
@@ -773,46 +773,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8007,
-   "pushed": "2026-12-05T14:51:51Z",
+   "size": 6664,
+   "pushed": "2026-12-06T00:49:54Z",
    "created": "2026-12-03T06:16:22Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 173,
    "last": {
-    "sha": "01f35283116d5d7c8fe5b8997daf282f9734ee23",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:49Z"
+    "sha": "72303dbc920b02245ae6ca733c833ee02efa9f7f",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "01f35283116d5d7c8fe5b8997daf282f9734ee23",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:49Z"
+     "sha": "72303dbc920b02245ae6ca733c833ee02efa9f7f",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "8127dec10d186789981dcdd2a5e114133479a868",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "8f0545e5e1484926c934cd1c5d752693050f94e6",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:04Z"
     },
     {
-     "sha": "6d10d7b2436e7716530ff72417bed2aa729b7095",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "30c79230d0b08f361f8e75131cdd377656057d28",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:55Z"
     }
    ],
-   "week": 163,
+   "week": 173,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:42Z",
-    "url": "https://github.com/yj-yu/sunchon-rpg/actions/runs/47532911035",
-    "revision": "01f35283116d5d7c8fe5b8997daf282f9734ee23"
+    "date": "2026-12-06T00:50:39Z",
+    "url": "https://github.com/yj-yu/sunchon-rpg/actions/runs/47589854399",
+    "revision": "72303dbc920b02245ae6ca733c833ee02efa9f7f"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:57.156Z",
+   "checkedAt": "2026-12-06T00:59:26.457Z",
    "collectionState": "complete"
   },
   "uw-rpg": {
@@ -822,47 +822,47 @@
    "stars": 0,
    "forks": 0,
    "watchers": 0,
-   "issues": 61,
-   "size": 64618,
-   "pushed": "2026-12-05T15:24:29Z",
+   "issues": 63,
+   "size": 64042,
+   "pushed": "2026-12-06T00:59:13Z",
    "created": "2026-12-01T12:33:33Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 615,
+   "commits": 845,
    "last": {
-    "sha": "1cdf866c2b8fbc482ae30a94301742a78fc52d7b",
-    "msg": "Merge pull request #153 from yj-yu/integration/uw-service-width-parity-20261205",
-    "date": "2026-12-05T14:59:39Z"
+    "sha": "705733e28130f75e81cafa9c075ce5353d3b4851",
+    "msg": "Merge pull request #166 from yj-yu/integration/uw-roundabout-ribbon-seams-20261206",
+    "date": "2026-12-06T00:59:13Z"
    },
    "recent": [
     {
-     "sha": "1cdf866c2b8fbc482ae30a94301742a78fc52d7b",
-     "msg": "Merge pull request #153 from yj-yu/integration/uw-service-width-parity-20261205",
-     "date": "2026-12-05T14:59:39Z"
+     "sha": "705733e28130f75e81cafa9c075ce5353d3b4851",
+     "msg": "Merge pull request #166 from yj-yu/integration/uw-roundabout-ribbon-seams-20261206",
+     "date": "2026-12-06T00:59:13Z"
     },
     {
-     "sha": "cc81e5dc89c5ddd89874130ccd5c973853ecceec",
-     "msg": "Verify service widths against rendered strips and Seattle OSM records",
-     "date": "2026-12-05T14:02:03Z"
+     "sha": "c174d64e015bb28357a3a963248a4198bcc91762",
+     "msg": "Verify closed junction surface continuity and Seattle OSM ring preservation",
+     "date": "2026-12-06T00:00:29Z"
     },
     {
-     "sha": "1aeb3cc5abeaab589f17d0fa7ccf955abe20d9c9",
-     "msg": "Reuse KAIST visual service-road width defaults for Seattle",
-     "date": "2026-12-05T14:02:01Z"
+     "sha": "93a99b3717fd8eed5eac37020f9ac327a1075c2c",
+     "msg": "Close mapped circular junction pavement seams using existing terrain fan",
+     "date": "2026-12-06T00:00:26Z"
     }
    ],
-   "week": 615,
+   "week": 845,
    "deploy": {
-    "status": "completed",
-    "conclusion": "success",
-    "date": "2026-12-05T15:00:22Z",
-    "url": "https://github.com/yj-yu/uw-rpg/actions/runs/47533601797",
-    "revision": "1cdf866c2b8fbc482ae30a94301742a78fc52d7b"
+    "status": "in_progress",
+    "conclusion": null,
+    "date": "2026-12-06T00:59:20Z",
+    "url": "https://github.com/yj-yu/uw-rpg/actions/runs/47590683758",
+    "revision": "705733e28130f75e81cafa9c075ce5353d3b4851"
    },
    "contributors": 3,
-   "checkedAt": "2026-12-05T15:25:57.615Z",
+   "checkedAt": "2026-12-06T00:59:27.189Z",
    "collectionState": "complete"
   },
   "unist-rpg": {
@@ -873,46 +873,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 5991,
-   "pushed": "2026-12-05T14:51:54Z",
+   "size": 6704,
+   "pushed": "2026-12-06T00:49:56Z",
    "created": "2026-12-03T06:17:36Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "902e9da35eb43d7c9b2e61456c2fb2c25b5f62f2",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:52Z"
+    "sha": "f303a81c406580ebcb4e775b0251fd070e7be04a",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "902e9da35eb43d7c9b2e61456c2fb2c25b5f62f2",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:52Z"
+     "sha": "f303a81c406580ebcb4e775b0251fd070e7be04a",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "a1c3aac2124ef91f8d30e5acf0033e83361245c1",
-     "msg": "UNIST facts 21개에서 33개로: 슈퍼컴퓨팅센터, 첫 졸업, 배터리센터, 산학융합캠퍼스, 트랙, IBS 연구단, 반구천 암각화 세계유산과 사연댐",
-     "date": "2026-12-05T13:33:46Z"
+     "sha": "077c312cd340f5432cc599411065a31d598cee76",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:05Z"
     },
     {
-     "sha": "70a32dea4d49f5e41e5d0e9c9590b2a5dab762b3",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "51cf4cc927e6b007dfadf1c791b6e7a6c9e342d0",
+     "msg": "이야기 길 '바닷물 전지와 잠기는 고래' 더함: 해수자원화기술연구센터에서 사연호까지",
+     "date": "2026-12-05T22:36:43Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:42Z",
-    "url": "https://github.com/yj-yu/unist-rpg/actions/runs/47532911719",
-    "revision": "902e9da35eb43d7c9b2e61456c2fb2c25b5f62f2"
+    "date": "2026-12-06T00:50:44Z",
+    "url": "https://github.com/yj-yu/unist-rpg/actions/runs/47589857489",
+    "revision": "f303a81c406580ebcb4e775b0251fd070e7be04a"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:57.625Z",
+   "checkedAt": "2026-12-06T00:59:27.395Z",
    "collectionState": "complete"
   },
   "inu-rpg": {
@@ -923,46 +923,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7589,
-   "pushed": "2026-12-05T14:51:18Z",
+   "size": 5953,
+   "pushed": "2026-12-06T00:49:20Z",
    "created": "2026-12-03T06:14:50Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 172,
    "last": {
-    "sha": "d03ecaee8855827291ad973f369ee227c0a98ff3",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:16Z"
+    "sha": "877d9a37b5a30ecceb9902650f0416fb61029b50",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "d03ecaee8855827291ad973f369ee227c0a98ff3",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:16Z"
+     "sha": "877d9a37b5a30ecceb9902650f0416fb61029b50",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "9dde14ceb1b5efdb8aa79f963052ece27eebdb9e",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "fb737a25e52e1d5ae56945f8c6a23f7ee338bb42",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:34Z"
     },
     {
-     "sha": "a9d9acf213c2a89d181b33d453fd4d8e5677f67a",
-     "msg": "인천대 facts 21개에서 33개로 보강",
-     "date": "2026-12-05T12:37:50Z"
+     "sha": "4dff0a556621bd7c2665ab2d3c998981a1ffdfc2",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:14Z"
     }
    ],
-   "week": 163,
+   "week": 172,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:51Z",
-    "url": "https://github.com/yj-yu/inu-rpg/actions/runs/47532858794",
-    "revision": "d03ecaee8855827291ad973f369ee227c0a98ff3"
+    "date": "2026-12-06T00:49:49Z",
+    "url": "https://github.com/yj-yu/inu-rpg/actions/runs/47589804167",
+    "revision": "877d9a37b5a30ecceb9902650f0416fb61029b50"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:58.736Z",
+   "checkedAt": "2026-12-06T00:59:28.279Z",
    "collectionState": "complete"
   },
   "chonnam-rpg": {
@@ -973,46 +973,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6444,
-   "pushed": "2026-12-05T14:51:01Z",
+   "size": 7538,
+   "pushed": "2026-12-06T00:49:03Z",
    "created": "2026-12-03T01:00:23Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 176,
    "last": {
-    "sha": "02002305f33386dbc83e8337b7b19e93d706acc8",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:50:59Z"
+    "sha": "1df1303cc53917470bce4364f8fd3148d4732c53",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:01Z"
    },
    "recent": [
     {
-     "sha": "02002305f33386dbc83e8337b7b19e93d706acc8",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:50:59Z"
+     "sha": "1df1303cc53917470bce4364f8fd3148d4732c53",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:01Z"
     },
     {
-     "sha": "bfdccc93ee4b193e5a2519873a9a1d8c3860cb11",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "58d5a79fb8ff857f16e4127d802ec9d107a96c73",
+     "msg": "이야기 길 '사라진 산, 태봉산' 추가",
+     "date": "2026-12-06T00:35:18Z"
     },
     {
-     "sha": "f03b32dd1393deb4ecfad03a92ad8096bccbc878",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "dccfca15bcbc78addf5db4f4fe85924486697586",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:18Z"
     }
    ],
-   "week": 164,
+   "week": 176,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:37Z",
-    "url": "https://github.com/yj-yu/chonnam-rpg/actions/runs/47532832164",
-    "revision": "02002305f33386dbc83e8337b7b19e93d706acc8"
+    "date": "2026-12-06T00:49:34Z",
+    "url": "https://github.com/yj-yu/chonnam-rpg/actions/runs/47589779431",
+    "revision": "1df1303cc53917470bce4364f8fd3148d4732c53"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:59.294Z",
+   "checkedAt": "2026-12-06T00:59:29.088Z",
    "collectionState": "complete"
   },
   "jbnu-rpg": {
@@ -1023,46 +1023,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7677,
-   "pushed": "2026-12-05T14:51:20Z",
+   "size": 6460,
+   "pushed": "2026-12-06T00:49:22Z",
    "created": "2026-12-03T01:00:28Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 174,
    "last": {
-    "sha": "a2c407bd4db8252fa4cb63fbeeb17b06358b7d4a",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:18Z"
+    "sha": "16e6935421f608dd0b3320f53e3d54fafe1f24fc",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "a2c407bd4db8252fa4cb63fbeeb17b06358b7d4a",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:18Z"
+     "sha": "16e6935421f608dd0b3320f53e3d54fafe1f24fc",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "a4b79b5b74f89cb6c9217b37711fbec2ba05a137",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "89a0e3c12e3092f7911ba855c62a86e48108db54",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:35Z"
     },
     {
-     "sha": "a4d0798648d5278cf9da396b80b359769aa91623",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "9b1471f6bb3a64ddeb1e6371c35fad18601fa2a2",
+     "msg": "Real-world reconstruction: calibrate JBNU building heights, Hanok roofs, and landmarks",
+     "date": "2026-12-05T22:42:10Z"
     }
    ],
-   "week": 163,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:24Z",
-    "url": "https://github.com/yj-yu/jbnu-rpg/actions/runs/47532861191",
-    "revision": "a2c407bd4db8252fa4cb63fbeeb17b06358b7d4a"
+    "date": "2026-12-06T00:50:05Z",
+    "url": "https://github.com/yj-yu/jbnu-rpg/actions/runs/47589806941",
+    "revision": "16e6935421f608dd0b3320f53e3d54fafe1f24fc"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:59.311Z",
+   "checkedAt": "2026-12-06T00:59:29.188Z",
    "collectionState": "complete"
   },
   "jejunu-rpg": {
@@ -1073,46 +1073,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6107,
-   "pushed": "2026-12-05T14:51:22Z",
+   "size": 6980,
+   "pushed": "2026-12-06T00:49:24Z",
    "created": "2026-12-03T01:00:49Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 166,
+   "commits": 179,
    "last": {
-    "sha": "a283d89340556dcb185e03e1748b739c35899fc4",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:20Z"
+    "sha": "63e07f32d7e4f32a749089731c44edbbfce3b70a",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:22Z"
    },
    "recent": [
     {
-     "sha": "a283d89340556dcb185e03e1748b739c35899fc4",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:20Z"
+     "sha": "63e07f32d7e4f32a749089731c44edbbfce3b70a",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:22Z"
     },
     {
-     "sha": "57a6aa50859b6fbaed7f3459010d61fc2266600f",
-     "msg": "이야기 길 '귤밭 옆 인터넷 마을': 2004년 애월 펜션 실험에서 첨단과학기술단지까지",
-     "date": "2026-12-05T14:39:01Z"
+     "sha": "0bf8e8b4c2d94cd3268c4082f1fb7bb798f2b866",
+     "msg": "facts 32→38: 탐라문화연구소 연혁과 사업",
+     "date": "2026-12-06T00:37:10Z"
     },
     {
-     "sha": "096a332adf4ad717010dfff4c36bb28c47d1a5a4",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "16b1209bee07ebf8efa9031bb43ac1c075d14492",
+     "msg": "Sync 사범대학2호관 override (4F, 16.4m, ribbon) in campus.json & tools/site.json",
+     "date": "2026-12-06T00:07:00Z"
     }
    ],
-   "week": 166,
+   "week": 179,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:54Z",
-    "url": "https://github.com/yj-yu/jejunu-rpg/actions/runs/47532863783",
-    "revision": "a283d89340556dcb185e03e1748b739c35899fc4"
+    "date": "2026-12-06T00:49:53Z",
+    "url": "https://github.com/yj-yu/jejunu-rpg/actions/runs/47589810414",
+    "revision": "63e07f32d7e4f32a749089731c44edbbfce3b70a"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:00.383Z",
+   "checkedAt": "2026-12-06T00:59:30.064Z",
    "collectionState": "complete"
   },
   "gist-rpg": {
@@ -1123,46 +1123,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8083,
-   "pushed": "2026-12-05T14:51:08Z",
+   "size": 6499,
+   "pushed": "2026-12-06T00:49:10Z",
    "created": "2026-12-03T06:17:16Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 172,
    "last": {
-    "sha": "8cbdb8bc8008e5d184f8d629194d045102caaa50",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:06Z"
+    "sha": "852b7cdd3132a92be1393aa81269b1e3c40fcda3",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:08Z"
    },
    "recent": [
     {
-     "sha": "8cbdb8bc8008e5d184f8d629194d045102caaa50",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:06Z"
+     "sha": "852b7cdd3132a92be1393aa81269b1e3c40fcda3",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:08Z"
     },
     {
-     "sha": "52a3d2e15b185631aa88f45f3d14a628bab373c6",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "ab28d8ada997968c203df0569bc1e4dcfbbfbba6",
+     "msg": "facts 32→38: 1993년 설립 계획(터, 규모, 첫 학부 계획)",
+     "date": "2026-12-06T00:37:07Z"
     },
     {
-     "sha": "1f55bdca00ee4c9fad6137876b16ed3d511709fa",
-     "msg": "GIST에 오룡동 이름과 사이언스밸리 이야기 길, facts 11개 보강",
-     "date": "2026-12-05T12:35:20Z"
+     "sha": "0467ccd8bfd840a55ded6d2fe121b9a5cc5d0ec0",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:24Z"
     }
    ],
-   "week": 162,
+   "week": 172,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:44Z",
-    "url": "https://github.com/yj-yu/gist-rpg/actions/runs/47532842463",
-    "revision": "8cbdb8bc8008e5d184f8d629194d045102caaa50"
+    "date": "2026-12-06T00:49:34Z",
+    "url": "https://github.com/yj-yu/gist-rpg/actions/runs/47589789517",
+    "revision": "852b7cdd3132a92be1393aa81269b1e3c40fcda3"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:01.000Z",
+   "checkedAt": "2026-12-06T00:59:30.852Z",
    "collectionState": "complete"
   },
   "changwon-rpg": {
@@ -1173,46 +1173,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6286,
-   "pushed": "2026-12-05T14:50:59Z",
+   "size": 7053,
+   "pushed": "2026-12-06T00:49:00Z",
    "created": "2026-12-03T06:15:21Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "afacebf63f6259180ed43cdbcaf8aa0d8815c5ee",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:50:57Z"
+    "sha": "0d0323f83eee0e447878313a2e38d2faab7e18de",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:48:58Z"
    },
    "recent": [
     {
-     "sha": "afacebf63f6259180ed43cdbcaf8aa0d8815c5ee",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:50:57Z"
+     "sha": "0d0323f83eee0e447878313a2e38d2faab7e18de",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:48:58Z"
     },
     {
-     "sha": "d926b3693cd5c4c2f373732a857001d5dda7a18f",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "cb3a4ed913f747c81c48f4d31a7fc2556501ae9a",
+     "msg": "이야기 길 '도심 사격장 옆 캠퍼스' 추가",
+     "date": "2026-12-06T00:35:15Z"
     },
     {
-     "sha": "d9c0be1d1711383e733b1c707f48a22e79c1ca63",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "43567f06f8c29a5bb98ef7e5d5bfb4a9e5c68c7f",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:16Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:32Z",
-    "url": "https://github.com/yj-yu/changwon-rpg/actions/runs/47532828797",
-    "revision": "afacebf63f6259180ed43cdbcaf8aa0d8815c5ee"
+    "date": "2026-12-06T00:49:25Z",
+    "url": "https://github.com/yj-yu/changwon-rpg/actions/runs/47589775096",
+    "revision": "0d0323f83eee0e447878313a2e38d2faab7e18de"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:01.018Z",
+   "checkedAt": "2026-12-06T00:59:31.032Z",
    "collectionState": "complete"
   },
   "chungnam-rpg": {
@@ -1223,46 +1223,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8139,
-   "pushed": "2026-12-05T14:51:04Z",
+   "size": 6839,
+   "pushed": "2026-12-06T00:49:05Z",
    "created": "2026-12-03T01:00:33Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 165,
+   "commits": 176,
    "last": {
-    "sha": "7938ef3536993715a26162ced453d64f81a136f4",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:02Z"
+    "sha": "abf6e8e4a8c6f6fb7621d70742d111c7af616fe9",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "7938ef3536993715a26162ced453d64f81a136f4",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:02Z"
+     "sha": "abf6e8e4a8c6f6fb7621d70742d111c7af616fe9",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "2c8c9b32193aedfee990181706330bca30b23207",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "120b78c3e431ed7cc1e85ff4149ef81de01b1b5c",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:20Z"
     },
     {
-     "sha": "904159abcad2557fe69345c666a120469765937a",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "7ab1e0e912dd22d30241d6533f1a4e675f61afbb",
+     "msg": "Real-world reconstruction: CNU Daedeok overrides, Baekma statue, Yeongtapji fountain, spawn sightline",
+     "date": "2026-12-05T22:42:05Z"
     }
    ],
-   "week": 165,
+   "week": 176,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:30Z",
-    "url": "https://github.com/yj-yu/chungnam-rpg/actions/runs/47532836008",
-    "revision": "7938ef3536993715a26162ced453d64f81a136f4"
+    "date": "2026-12-06T00:49:30Z",
+    "url": "https://github.com/yj-yu/chungnam-rpg/actions/runs/47589782708",
+    "revision": "abf6e8e4a8c6f6fb7621d70742d111c7af616fe9"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:02.119Z",
+   "checkedAt": "2026-12-06T00:59:31.893Z",
    "collectionState": "complete"
   },
   "cbnu-rpg": {
@@ -1273,46 +1273,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7673,
-   "pushed": "2026-12-05T14:50:57Z",
+   "size": 5976,
+   "pushed": "2026-12-06T00:48:57Z",
    "created": "2026-12-03T01:00:45Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 165,
+   "commits": 177,
    "last": {
-    "sha": "f2e4e30863f91a1770965cd6157f396a4f12405e",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:50:55Z"
+    "sha": "886eb58e52664d665352b6ba335b967342d20195",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:48:55Z"
    },
    "recent": [
     {
-     "sha": "f2e4e30863f91a1770965cd6157f396a4f12405e",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:50:55Z"
+     "sha": "886eb58e52664d665352b6ba335b967342d20195",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:48:55Z"
     },
     {
-     "sha": "0b7ad8c8beb6fe261295bb861c19f4852a93e5ca",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "587f0257d79d15aeb25457eccf875e536124123e",
+     "msg": "facts 31→38: 국립 개편, 대학원, 단과대학 연혁, 현황",
+     "date": "2026-12-06T00:36:25Z"
     },
     {
-     "sha": "9a7a9e1a265518ab9ec1688d18ff22acdaa56041",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "ccf2fa72c1979050e7bfe05ec775d1e8d330e16b",
+     "msg": "feat(cbnu): real-world building height overrides (24) & landmark expansion (2→7)",
+     "date": "2026-12-06T00:07:03Z"
     }
    ],
-   "week": 165,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:32Z",
-    "url": "https://github.com/yj-yu/cbnu-rpg/actions/runs/47532825359",
-    "revision": "f2e4e30863f91a1770965cd6157f396a4f12405e"
+    "date": "2026-12-06T00:49:27Z",
+    "url": "https://github.com/yj-yu/cbnu-rpg/actions/runs/47589770678",
+    "revision": "886eb58e52664d665352b6ba335b967342d20195"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:02.702Z",
+   "checkedAt": "2026-12-06T00:59:32.568Z",
    "collectionState": "complete"
   },
   "kaist-rpg": {
@@ -1323,43 +1323,43 @@
    "forks": 1,
    "watchers": 0,
    "issues": 11,
-   "size": 424603,
-   "pushed": "2026-12-05T15:22:11Z",
+   "size": 425046,
+   "pushed": "2026-12-06T00:25:09Z",
    "created": "2026-11-30T13:03:52Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 343,
+   "commits": 352,
    "last": {
-    "sha": "a70777f1585969d93a54b14492ccfb4be0530f47",
-    "msg": "캐릭터 머리 묶음과 배지 교체 시 전용 GPU 자원 해제",
-    "date": "2026-12-05T15:22:09Z"
+    "sha": "09b1a4aa04a557a05d09ecafbd0f88065d086a6f",
+    "msg": "직접 접속 실패 시 실제 방과 서버를 복구 입력에 표시",
+    "date": "2026-12-06T00:25:07Z"
    },
    "recent": [
     {
-     "sha": "a70777f1585969d93a54b14492ccfb4be0530f47",
-     "msg": "캐릭터 머리 묶음과 배지 교체 시 전용 GPU 자원 해제",
-     "date": "2026-12-05T15:22:09Z"
+     "sha": "09b1a4aa04a557a05d09ecafbd0f88065d086a6f",
+     "msg": "직접 접속 실패 시 실제 방과 서버를 복구 입력에 표시",
+     "date": "2026-12-06T00:25:07Z"
     },
     {
-     "sha": "05600b270ba4d84b70a7baacda4f8f2229627a7a",
-     "msg": "캐릭터 유휴 리그 풀 전체 상한으로 장시간 플레이 메모리 부담 제한",
-     "date": "2026-12-05T14:23:44Z"
+     "sha": "542ba3cc72e82e35f6746e657dfa9e903d6caa19",
+     "msg": "멀티플레이 접속 실패 시 복구 설정 표시",
+     "date": "2026-12-05T23:48:34Z"
     },
     {
-     "sha": "80cc54511be0e6bedcc7052d9e793c6971070702",
-     "msg": "캐릭터 재사용 시 그림자 예산 복구",
-     "date": "2026-12-05T13:26:16Z"
+     "sha": "7570400e3c6e3a86860fa7457a198a9811f0d9fc",
+     "msg": "멀티플레이 서버 입력이 숨겨지는 문제 수정",
+     "date": "2026-12-05T22:21:10Z"
     }
    ],
-   "week": 343,
+   "week": 352,
    "deploy": {
-    "status": "queued",
-    "conclusion": null,
-    "date": "2026-12-05T15:22:13Z",
-    "url": "https://github.com/yj-yu/kaist-rpg/actions/runs/47535803223",
-    "revision": "a70777f1585969d93a54b14492ccfb4be0530f47"
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-06T00:28:55Z",
+    "url": "https://github.com/yj-yu/kaist-rpg/actions/runs/47587645389",
+    "revision": "09b1a4aa04a557a05d09ecafbd0f88065d086a6f"
    },
    "outside": {
     "applied": 14,
@@ -1375,7 +1375,7 @@
     }
    },
    "contributors": 5,
-   "checkedAt": "2026-12-05T15:26:02.918Z",
+   "checkedAt": "2026-12-06T00:59:33.020Z",
    "collectionState": "complete"
   },
   "postech-rpg": {
@@ -1386,46 +1386,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 2,
-   "size": 2764,
-   "pushed": "2026-12-05T15:19:54Z",
+   "size": 2893,
+   "pushed": "2026-12-06T00:42:51Z",
    "created": "2026-12-01T11:31:12Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 744,
+   "commits": 795,
    "last": {
-    "sha": "e67d1555e4dd7ea9d256a6763362d9d789bc9342",
-    "msg": "Merge PR #201: campus rumor collection notebook",
-    "date": "2026-12-05T14:45:35Z"
+    "sha": "c6f3db414b9b3407b7dbbc46d8dd3f55ca8e26a3",
+    "msg": "Merge PR #214: port Gwanak panel layout lock",
+    "date": "2026-12-06T00:19:09Z"
    },
    "recent": [
     {
-     "sha": "e67d1555e4dd7ea9d256a6763362d9d789bc9342",
-     "msg": "Merge PR #201: campus rumor collection notebook",
-     "date": "2026-12-05T14:45:35Z"
+     "sha": "c6f3db414b9b3407b7dbbc46d8dd3f55ca8e26a3",
+     "msg": "Merge PR #214: port Gwanak panel layout lock",
+     "date": "2026-12-06T00:19:09Z"
     },
     {
-     "sha": "87427bf6eb9e29578b79e541c2d68f5528aabafe",
-     "msg": "Merge PR #199: extended real terrain traffic audit",
-     "date": "2026-12-05T14:29:30Z"
+     "sha": "ae287aee6f8928e14fc6f360520d2e11d3c11f4e",
+     "msg": "Merge #217: stage terrain-gated student union stone arrival preview",
+     "date": "2026-12-06T00:15:28Z"
     },
     {
-     "sha": "a5e9ec8e463be586f6ce599ca828af776ee41be2",
-     "msg": "Campus rumor notebook: tests/pages-smoke.cjs",
-     "date": "2026-12-05T13:43:27Z"
+     "sha": "59ef6c36b4247f2b7c31929f37b52c77421d2d20",
+     "msg": "Merge GPU practice stale-action regression fix (#216)",
+     "date": "2026-12-05T23:41:12Z"
     }
    ],
-   "week": 744,
+   "week": 795,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T15:16:47Z",
-    "url": "https://github.com/yj-yu/postech-rpg/actions/runs/47532334695",
-    "revision": "e67d1555e4dd7ea9d256a6763362d9d789bc9342"
+    "date": "2026-12-06T00:49:03Z",
+    "url": "https://github.com/yj-yu/postech-rpg/actions/runs/47587108999",
+    "revision": "c6f3db414b9b3407b7dbbc46d8dd3f55ca8e26a3"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:04.062Z",
+   "checkedAt": "2026-12-06T00:59:34.213Z",
    "collectionState": "complete"
   },
   "hknu-rpg": {
@@ -1436,46 +1436,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6207,
-   "pushed": "2026-12-05T14:51:16Z",
+   "size": 6906,
+   "pushed": "2026-12-06T00:49:18Z",
    "created": "2026-12-03T06:16:39Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "1f8480bdf258af26a9296ec08226282be589c01c",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:14Z"
+    "sha": "81596f8768e996a6cbff3283489f3dd0a76af638",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "1f8480bdf258af26a9296ec08226282be589c01c",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:14Z"
+     "sha": "81596f8768e996a6cbff3283489f3dd0a76af638",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "10a36b869ebaf18ea5c5f105a167807edddf5c42",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "65c9eaf299db18c36c844f93e667c99510afed01",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:32Z"
     },
     {
-     "sha": "0df5557fcfa0fdc5e9985cec33735ec3675db33a",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "3277f67b4b1b47cfdac92d3d537f50da74199368",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:12Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:22Z",
-    "url": "https://github.com/yj-yu/hknu-rpg/actions/runs/47532855493",
-    "revision": "1f8480bdf258af26a9296ec08226282be589c01c"
+    "date": "2026-12-06T00:49:44Z",
+    "url": "https://github.com/yj-yu/hknu-rpg/actions/runs/47589801818",
+    "revision": "81596f8768e996a6cbff3283489f3dd0a76af638"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:04.327Z",
+   "checkedAt": "2026-12-06T00:59:34.263Z",
    "collectionState": "complete"
   },
   "knue-rpg": {
@@ -1486,46 +1486,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 5888,
-   "pushed": "2026-12-05T14:51:30Z",
+   "size": 6651,
+   "pushed": "2026-12-06T00:49:32Z",
    "created": "2026-12-03T06:16:58Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 161,
+   "commits": 171,
    "last": {
-    "sha": "9f59fb0833007d6d457499f3ef6bc7ed254a1aee",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:29Z"
+    "sha": "6b9d08c86154718bb6039d6cd72f5b6a0a660d6b",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "9f59fb0833007d6d457499f3ef6bc7ed254a1aee",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:29Z"
+     "sha": "6b9d08c86154718bb6039d6cd72f5b6a0a660d6b",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "0a6d877bfe61095bba8d667f7c0a1f4f0c9d726b",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "2adfae82f8f0326f41e5a2f7eb7f7cfc7b7575f2",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:45Z"
     },
     {
-     "sha": "e62259bf2dda1e1449a8e795e023986a1d2d71da",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "c13233d5f52ca95d89cd4e4f695405dbc01dacc7",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:30Z"
     }
    ],
-   "week": 161,
+   "week": 171,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:19Z",
-    "url": "https://github.com/yj-yu/knue-rpg/actions/runs/47532876262",
-    "revision": "9f59fb0833007d6d457499f3ef6bc7ed254a1aee"
+    "date": "2026-12-06T00:50:28Z",
+    "url": "https://github.com/yj-yu/knue-rpg/actions/runs/47589822270",
+    "revision": "6b9d08c86154718bb6039d6cd72f5b6a0a660d6b"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:04.771Z",
+   "checkedAt": "2026-12-06T00:59:34.801Z",
    "collectionState": "complete"
   },
   "ut-rpg": {
@@ -1536,46 +1536,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8113,
-   "pushed": "2026-12-05T14:51:58Z",
+   "size": 6688,
+   "pushed": "2026-12-06T00:49:57Z",
    "created": "2026-12-03T06:16:31Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "0e287da00ca981dab562aa9288cf92cf6f5729ab",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:56Z"
+    "sha": "1e9400466d74840ecb0bd43a0abcda3d98c5cf61",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "0e287da00ca981dab562aa9288cf92cf6f5729ab",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:56Z"
+     "sha": "1e9400466d74840ecb0bd43a0abcda3d98c5cf61",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "5b588cb574e345e71a0be8f95dc542c619ed4c81",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "28ddddc81afec557de4dd85aefa4a23cb57e7a51",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:09Z"
     },
     {
-     "sha": "7f848b35010a89b803989d2266e68d9dc548cfec",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "eeb68b063cd2423e2ece3e1086728f2ccab26310",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:53:03Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:47Z",
-    "url": "https://github.com/yj-yu/ut-rpg/actions/runs/47532918174",
-    "revision": "0e287da00ca981dab562aa9288cf92cf6f5729ab"
+    "date": "2026-12-06T00:50:52Z",
+    "url": "https://github.com/yj-yu/ut-rpg/actions/runs/47589859945",
+    "revision": "1e9400466d74840ecb0bd43a0abcda3d98c5cf61"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:05.672Z",
+   "checkedAt": "2026-12-06T00:59:36.245Z",
    "collectionState": "complete"
   },
   "knsu-rpg": {
@@ -1586,46 +1586,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7433,
-   "pushed": "2026-12-05T14:51:28Z",
+   "size": 6076,
+   "pushed": "2026-12-06T00:49:30Z",
    "created": "2026-12-03T06:17:06Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 173,
    "last": {
-    "sha": "99c07342763e171ee6815849917d7f601ae00c6b",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:27Z"
+    "sha": "2f80e11f256f71bbf6043204ae7a14aafba19164",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "99c07342763e171ee6815849917d7f601ae00c6b",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:27Z"
+     "sha": "2f80e11f256f71bbf6043204ae7a14aafba19164",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "edb25bb2dbc81d4efb2aaf5652a25b5023dd7536",
-     "msg": "이야기 길 '옆 공원 흙성 한 바퀴': 성내천 해자, 1983~1989 올림픽 발굴, 목책, 판축",
-     "date": "2026-12-05T14:40:18Z"
+     "sha": "540c91c28d130cf9f25a025afba2a6ba626ce9ca",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:43Z"
     },
     {
-     "sha": "be0c84b610d5551f631cbeeeb989c851c23de756",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "f61cdbfe8d4ddf562d55c8512dd18f07a7525f13",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:27Z"
     }
    ],
-   "week": 163,
+   "week": 173,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:10Z",
-    "url": "https://github.com/yj-yu/knsu-rpg/actions/runs/47532873560",
-    "revision": "99c07342763e171ee6815849917d7f601ae00c6b"
+    "date": "2026-12-06T00:50:09Z",
+    "url": "https://github.com/yj-yu/knsu-rpg/actions/runs/47589818971",
+    "revision": "2f80e11f256f71bbf6043204ae7a14aafba19164"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:05.924Z",
+   "checkedAt": "2026-12-06T00:59:36.036Z",
    "collectionState": "complete"
   },
   "kmou-rpg": {
@@ -1636,46 +1636,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8505,
-   "pushed": "2026-12-05T14:51:26Z",
+   "size": 6817,
+   "pushed": "2026-12-06T00:49:28Z",
    "created": "2026-12-03T06:15:02Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "07d9fe3b657b5299553337a20b8f6ecad8845998",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:25Z"
+    "sha": "cff3f01fa50890f27b5ab7c7fc113a9dc2c0aaa5",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "07d9fe3b657b5299553337a20b8f6ecad8845998",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:25Z"
+     "sha": "cff3f01fa50890f27b5ab7c7fc113a9dc2c0aaa5",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "3bfa867f2ad26e16705665d2345319a7dd80ba14",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "1bdf868f8c4ac5283354a12192c997ccc9935a19",
+     "msg": "Real-world reconstruction: verified KMOU heights (29/37), Hyecho Hall fix, coastal landmarks & facades",
+     "date": "2026-12-06T00:08:39Z"
     },
     {
-     "sha": "0a686266ef09688c6ecb4fb48f14661f27140621",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "a3da444472a263175eeb3a599c285bb48ba4b693",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:41Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:56Z",
-    "url": "https://github.com/yj-yu/kmou-rpg/actions/runs/47532870500",
-    "revision": "07d9fe3b657b5299553337a20b8f6ecad8845998"
+    "date": "2026-12-06T00:50:03Z",
+    "url": "https://github.com/yj-yu/kmou-rpg/actions/runs/47589816138",
+    "revision": "cff3f01fa50890f27b5ab7c7fc113a9dc2c0aaa5"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:06.492Z",
+   "checkedAt": "2026-12-06T00:59:36.579Z",
    "collectionState": "complete"
   },
   "hanbat-rpg": {
@@ -1686,46 +1686,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7620,
-   "pushed": "2026-12-05T14:51:14Z",
+   "size": 6073,
+   "pushed": "2026-12-06T00:49:16Z",
    "created": "2026-12-03T06:15:42Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 173,
    "last": {
-    "sha": "829203dd25b08c211109bc09b3718e9c7b361758",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:12Z"
+    "sha": "56b0b5dc023aadc3acb108d8d061db967f4326b5",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "829203dd25b08c211109bc09b3718e9c7b361758",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:12Z"
+     "sha": "56b0b5dc023aadc3acb108d8d061db967f4326b5",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "d75f5b332d84ec30b935e81a49bdf4d0d1ecb60c",
-     "msg": "한밭대에 '한밭이 대전이 되기까지' 이야기 길: 학교 이름이 도시 옛 이름이라는 데서 출발해 동국여지승람 첫 기록, 1935년 대전부와 학교 이전, 광역시와 2001년 교명을 잇는다. 명물 옛 지리책, 지명 답사 동아리 학생",
-     "date": "2026-12-05T13:34:51Z"
+     "sha": "527a078e5447dfef661a6496ad4898174ed73a15",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:30Z"
     },
     {
-     "sha": "60f6b2ab738bba862058527741f1aedde325deab",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "db695a0fc8cd12374b2cbe009f5f33d4a32d2a65",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:09Z"
     }
    ],
-   "week": 163,
+   "week": 173,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:42Z",
-    "url": "https://github.com/yj-yu/hanbat-rpg/actions/runs/47532852027",
-    "revision": "829203dd25b08c211109bc09b3718e9c7b361758"
+    "date": "2026-12-06T00:49:44Z",
+    "url": "https://github.com/yj-yu/hanbat-rpg/actions/runs/47589798693",
+    "revision": "56b0b5dc023aadc3acb108d8d061db967f4326b5"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:07.288Z",
+   "checkedAt": "2026-12-06T00:59:37.878Z",
    "collectionState": "complete"
   }
  },
@@ -1738,46 +1738,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7560,
-   "pushed": "2026-12-05T14:51:24Z",
+   "size": 5997,
+   "pushed": "2026-12-06T00:49:26Z",
    "created": "2026-12-03T01:00:37Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 174,
    "last": {
-    "sha": "9751d84ad351c2e10fc7386c066ae9a4386fa27c",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:22Z"
+    "sha": "4fa115ba786a7220b7914509f1fbbed2bb4eb142",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "9751d84ad351c2e10fc7386c066ae9a4386fa27c",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:22Z"
+     "sha": "4fa115ba786a7220b7914509f1fbbed2bb4eb142",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "1728b717e34cf914781181d903e0831f34329fc5",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "3fde9d77a7fe451df1be41427b47a26282b61c9a",
+     "msg": "M3: calibrate 51 KNU Chuncheon buildings and add Yeonjeokji/plaza landmarks",
+     "date": "2026-12-06T00:06:58Z"
     },
     {
-     "sha": "57a0bd3128b28bb057164c89984ee40dcf88a7a1",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "a5437aaf269cd6f8e2758d8d069c17688b9fc1c8",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:39Z"
     }
    ],
-   "week": 162,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:17Z",
-    "url": "https://github.com/yj-yu/kangwon-rpg/actions/runs/47532867304",
-    "revision": "9751d84ad351c2e10fc7386c066ae9a4386fa27c"
+    "date": "2026-12-06T00:50:05Z",
+    "url": "https://github.com/yj-yu/kangwon-rpg/actions/runs/47589813255",
+    "revision": "4fa115ba786a7220b7914509f1fbbed2bb4eb142"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:48.440Z",
+   "checkedAt": "2026-12-06T00:59:17.682Z",
    "collectionState": "complete"
   },
   "yj-yu/gknu-rpg": {
@@ -1788,46 +1788,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7878,
-   "pushed": "2026-12-05T14:51:10Z",
+   "size": 6193,
+   "pushed": "2026-12-06T00:49:12Z",
    "created": "2026-12-03T06:15:53Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "ebc1ab2e246ea19bc32ea65752538b5e2a53e8b3",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:08Z"
+    "sha": "44b29f023b793dd52795107ed881effe82ae3134",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "ebc1ab2e246ea19bc32ea65752538b5e2a53e8b3",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:08Z"
+     "sha": "44b29f023b793dd52795107ed881effe82ae3134",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "68b5ad3d190e34fee4243ca2e537b5492781a9d5",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "7d0b14f1ea9e6f739ccb394e694014c631e5e10e",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:26Z"
     },
     {
-     "sha": "7ba5939f5c0a52869b4b34dd83f7abcabe8ea733",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "e2fee17f14e28d6a0847898b0f11e5b4839174b0",
+     "msg": "facts 보강 26→36: 연혁 단계, 학과 수, 자매결연, 박물관 소장품(머리카락 미투리, 출토 복식), 석사자",
+     "date": "2026-12-05T23:34:33Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:45Z",
-    "url": "https://github.com/yj-yu/gknu-rpg/actions/runs/47532845400",
-    "revision": "ebc1ab2e246ea19bc32ea65752538b5e2a53e8b3"
+    "date": "2026-12-06T00:49:43Z",
+    "url": "https://github.com/yj-yu/gknu-rpg/actions/runs/47589791945",
+    "revision": "44b29f023b793dd52795107ed881effe82ae3134"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:48.524Z",
+   "checkedAt": "2026-12-06T00:59:17.606Z",
    "collectionState": "complete"
   },
   "yj-yu/kyungpook-rpg": {
@@ -1838,46 +1838,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6022,
-   "pushed": "2026-12-05T14:51:39Z",
+   "size": 7054,
+   "pushed": "2026-12-06T00:49:41Z",
    "created": "2026-12-03T01:00:18Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 174,
    "last": {
-    "sha": "ea45e23d92c6dd967ce650ecf8c93cd29407b0ff",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:37Z"
+    "sha": "72617ce69ce5da9b74bcf2d6db4f516380b11dbf",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "ea45e23d92c6dd967ce650ecf8c93cd29407b0ff",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:37Z"
+     "sha": "72617ce69ce5da9b74bcf2d6db4f516380b11dbf",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "abb5841c7aeb5afca4bf09a056932e371187ff32",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "275438138640f80a0ea4911058908d04585356e5",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:52Z"
     },
     {
-     "sha": "7c7227f1fa92495ee60fbf20bf9ac89cf2b362c1",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "83f7ab049c4c7a68fad95b30912edac98f062c0e",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:41Z"
     }
    ],
-   "week": 162,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:24Z",
-    "url": "https://github.com/yj-yu/kyungpook-rpg/actions/runs/47532888476",
-    "revision": "ea45e23d92c6dd967ce650ecf8c93cd29407b0ff"
+    "date": "2026-12-06T00:50:29Z",
+    "url": "https://github.com/yj-yu/kyungpook-rpg/actions/runs/47589836061",
+    "revision": "72617ce69ce5da9b74bcf2d6db4f516380b11dbf"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:48.484Z",
+   "checkedAt": "2026-12-06T00:59:17.702Z",
    "collectionState": "complete"
   },
   "yj-yu/gnu-rpg": {
@@ -1888,46 +1888,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 5921,
-   "pushed": "2026-12-05T14:51:12Z",
+   "size": 6713,
+   "pushed": "2026-12-06T00:49:14Z",
    "created": "2026-12-03T01:00:41Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "4e90b5a8a4f0db5581cb408ac76342b2a72ccb3c",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:10Z"
+    "sha": "3a92d11449713f2a9e3cee274446fdd642fc3f8b",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "4e90b5a8a4f0db5581cb408ac76342b2a72ccb3c",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:10Z"
+     "sha": "3a92d11449713f2a9e3cee274446fdd642fc3f8b",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "6abd8beb99c6b9a670e7bb278c5b94f0d4441492",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "143c78b61310a89d97a25882629bf314d76d1224",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:27Z"
     },
     {
-     "sha": "942c2f842fc6d3adf27a3132151e06b5135c8770",
-     "msg": "경상국립대에 진주샛 초소형 위성 이야기 길 더함",
-     "date": "2026-12-05T12:37:07Z"
+     "sha": "9cfcbd4f1bd9091916e7a7dae9f5c33c7e7a1891",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:06Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:17Z",
-    "url": "https://github.com/yj-yu/gnu-rpg/actions/runs/47532848860",
-    "revision": "4e90b5a8a4f0db5581cb408ac76342b2a72ccb3c"
+    "date": "2026-12-06T00:49:43Z",
+    "url": "https://github.com/yj-yu/gnu-rpg/actions/runs/47589795202",
+    "revision": "3a92d11449713f2a9e3cee274446fdd642fc3f8b"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:50.116Z",
+   "checkedAt": "2026-12-06T00:59:19.355Z",
    "collectionState": "complete"
   },
   "yj-yu/kongju-rpg": {
@@ -1938,46 +1938,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6370,
-   "pushed": "2026-12-05T14:51:32Z",
+   "size": 7269,
+   "pushed": "2026-12-06T00:49:35Z",
    "created": "2026-12-03T06:15:11Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 174,
    "last": {
-    "sha": "603ad0c3dea9a4b6b45052af1ee3e65d110c7bcf",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:31Z"
+    "sha": "e28894f169352625525d7d74eb384d68bc43be5e",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:33Z"
    },
    "recent": [
     {
-     "sha": "603ad0c3dea9a4b6b45052af1ee3e65d110c7bcf",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:31Z"
+     "sha": "e28894f169352625525d7d74eb384d68bc43be5e",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:33Z"
     },
     {
-     "sha": "913a8b265f4b07e7fdd83808c2d61fa2ed910f2a",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "aaf4a67d2ad29cc913058c25c4f46a57c0561031",
+     "msg": "facts 31→38: 역사박물관과 백제문화연구소",
+     "date": "2026-12-06T00:36:27Z"
     },
     {
-     "sha": "cde24073ff8ab5cb3dde0f9e300ee215d54dc432",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "82bb8034f623a5aab173312b480916716bdce3d8",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:47Z"
     }
    ],
-   "week": 163,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:12Z",
-    "url": "https://github.com/yj-yu/kongju-rpg/actions/runs/47532879458",
-    "revision": "603ad0c3dea9a4b6b45052af1ee3e65d110c7bcf"
+    "date": "2026-12-06T00:50:41Z",
+    "url": "https://github.com/yj-yu/kongju-rpg/actions/runs/47589827175",
+    "revision": "e28894f169352625525d7d74eb384d68bc43be5e"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:50.400Z",
+   "checkedAt": "2026-12-06T00:59:19.480Z",
    "collectionState": "complete"
   },
   "yj-yu/kunsan-rpg": {
@@ -1988,46 +1988,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7510,
-   "pushed": "2026-12-05T14:51:37Z",
+   "size": 6051,
+   "pushed": "2026-12-06T00:49:39Z",
    "created": "2026-12-03T06:16:03Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 171,
    "last": {
-    "sha": "6d4ff7469610c73348956a373ceea5a89fb210f7",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:35Z"
+    "sha": "8e71a650063c1c6002debbb4e73f0c87529a55c1",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "6d4ff7469610c73348956a373ceea5a89fb210f7",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:35Z"
+     "sha": "8e71a650063c1c6002debbb4e73f0c87529a55c1",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "4b9ade4901f75c8ff7db7065abb84abeb465992b",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "a883f6cec41dc78f562b943ace6c6784eb65e18c",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:50Z"
     },
     {
-     "sha": "6987631c740fb59fabee044c52414136f791cec3",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "734498fd88d0d6b15fa2630ae6065c954f52e51d",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:38Z"
     }
    ],
-   "week": 162,
+   "week": 171,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:17Z",
-    "url": "https://github.com/yj-yu/kunsan-rpg/actions/runs/47532885952",
-    "revision": "6d4ff7469610c73348956a373ceea5a89fb210f7"
+    "date": "2026-12-06T00:50:12Z",
+    "url": "https://github.com/yj-yu/kunsan-rpg/actions/runs/47589832972",
+    "revision": "8e71a650063c1c6002debbb4e73f0c87529a55c1"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:50.156Z",
+   "checkedAt": "2026-12-06T00:59:19.564Z",
    "collectionState": "complete"
   },
   "yj-yu/kumoh-rpg": {
@@ -2038,46 +2038,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6182,
-   "pushed": "2026-12-05T14:51:35Z",
+   "size": 6945,
+   "pushed": "2026-12-06T00:49:37Z",
    "created": "2026-12-03T06:15:31Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 172,
    "last": {
-    "sha": "0bd73caab8bb8e5ca2c9b438421006ddfc37cca6",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:33Z"
+    "sha": "e7edd671fdf93aa734856eb249b219e10a8fd084",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "0bd73caab8bb8e5ca2c9b438421006ddfc37cca6",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:33Z"
+     "sha": "e7edd671fdf93aa734856eb249b219e10a8fd084",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "ab833f7e38c3f3598bee2afd928b0186cdf25ddb",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "869fe7ded2686393b2581d622e4e1d7119ec608d",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:49Z"
     },
     {
-     "sha": "65fe8e5c9e45b0e98eb74124455aae1f2185551e",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "d93e461a517fe0601f94fded516ca19fa47b23d3",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:35Z"
     }
    ],
-   "week": 162,
+   "week": 172,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:36Z",
-    "url": "https://github.com/yj-yu/kumoh-rpg/actions/runs/47532883176",
-    "revision": "0bd73caab8bb8e5ca2c9b438421006ddfc37cca6"
+    "date": "2026-12-06T00:50:21Z",
+    "url": "https://github.com/yj-yu/kumoh-rpg/actions/runs/47589830094",
+    "revision": "e7edd671fdf93aa734856eb249b219e10a8fd084"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:51.784Z",
+   "checkedAt": "2026-12-06T00:59:21.054Z",
    "collectionState": "complete"
   },
   "yj-yu/dgist-rpg": {
@@ -2088,46 +2088,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7991,
-   "pushed": "2026-12-05T14:51:06Z",
+   "size": 6652,
+   "pushed": "2026-12-06T00:49:07Z",
    "created": "2026-12-03T06:17:26Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "a1cc3263a2162d4a95a720486d00276fed3e8891",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:04Z"
+    "sha": "83857599dd7453da5a2f244092a456b133b04fd2",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "a1cc3263a2162d4a95a720486d00276fed3e8891",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:04Z"
+     "sha": "83857599dd7453da5a2f244092a456b133b04fd2",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "723e46659ffe43bdac735d1659dadea7c6aeb30e",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "c3f79cb2a56b7c225fe51ad1b4222f861ffa75e3",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:22Z"
     },
     {
-     "sha": "0436791a5264436179e700f3f51347a655635d57",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "c5848cca9f840b6c235e9b0f1d1c9bd17350ef97",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:51:58Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:35Z",
-    "url": "https://github.com/yj-yu/dgist-rpg/actions/runs/47532839315",
-    "revision": "a1cc3263a2162d4a95a720486d00276fed3e8891"
+    "date": "2026-12-06T00:49:36Z",
+    "url": "https://github.com/yj-yu/dgist-rpg/actions/runs/47589785849",
+    "revision": "83857599dd7453da5a2f244092a456b133b04fd2"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:51.836Z",
+   "checkedAt": "2026-12-06T00:59:21.274Z",
    "collectionState": "complete"
   },
   "yj-yu/mokpo-rpg": {
@@ -2138,46 +2138,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6276,
-   "pushed": "2026-12-05T14:51:43Z",
+   "size": 7058,
+   "pushed": "2026-12-06T00:49:46Z",
    "created": "2026-12-03T06:16:11Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "5f6021836f4528cb2c8fbf91470b211ece3ef351",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:41Z"
+    "sha": "679b4b8d82831eae7af6c286da91313c1411dbbd",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "5f6021836f4528cb2c8fbf91470b211ece3ef351",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:41Z"
+     "sha": "679b4b8d82831eae7af6c286da91313c1411dbbd",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "3f96502240e6f61b2be124809980952c6ae1ccea",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "3e9c9c8089cbcdfbe1f6f758aca0342abd5d3223",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:56Z"
     },
     {
-     "sha": "7e533a7db63012024c71ec707a784c9db82cd94c",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "db2e62643983cf69fcfdc76957c605150b2d5ace",
+     "msg": "이야기 길 '일곱 고을 국립대' 더함: 글로컬대학, S등급, 도립대 통합, 의대 정원",
+     "date": "2026-12-05T22:36:46Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:34Z",
-    "url": "https://github.com/yj-yu/mokpo-rpg/actions/runs/47532894778",
-    "revision": "5f6021836f4528cb2c8fbf91470b211ece3ef351"
+    "date": "2026-12-06T00:50:17Z",
+    "url": "https://github.com/yj-yu/mokpo-rpg/actions/runs/47589842521",
+    "revision": "679b4b8d82831eae7af6c286da91313c1411dbbd"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:52.136Z",
+   "checkedAt": "2026-12-06T00:59:21.434Z",
    "collectionState": "complete"
   },
   "yj-yu/mmu-rpg": {
@@ -2188,46 +2188,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6746,
-   "pushed": "2026-12-05T14:51:41Z",
+   "size": 7488,
+   "pushed": "2026-12-06T00:49:43Z",
    "created": "2026-12-03T06:16:50Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 167,
+   "commits": 177,
    "last": {
-    "sha": "0d12a84f4686a09bee65ed00caae9396d081abe8",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:39Z"
+    "sha": "7da011620a33b1a9cd990fc557e1476f8f856127",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "0d12a84f4686a09bee65ed00caae9396d081abe8",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:39Z"
+     "sha": "7da011620a33b1a9cd990fc557e1476f8f856127",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "ea77f6be6373119801b61d095f895ad20e23afa4",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "232eb950d75e319e6bf074cd65a67c43426b1b04",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:54Z"
     },
     {
-     "sha": "6f9eb03ef2868924473802c121c93939c41373f8",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "be43236d534ca3c5bc2a492f071377429739ea12",
+     "msg": "facts 26→36: 민족문화대백과 학교 항목의 연혁, 시설, 옛 실습선과 학과로 보강",
+     "date": "2026-12-05T22:33:46Z"
     }
    ],
-   "week": 167,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:34Z",
-    "url": "https://github.com/yj-yu/mmu-rpg/actions/runs/47532891529",
-    "revision": "0d12a84f4686a09bee65ed00caae9396d081abe8"
+    "date": "2026-12-06T00:50:17Z",
+    "url": "https://github.com/yj-yu/mmu-rpg/actions/runs/47589839320",
+    "revision": "7da011620a33b1a9cd990fc557e1476f8f856127"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:53.476Z",
+   "checkedAt": "2026-12-06T00:59:22.871Z",
    "collectionState": "complete"
   },
   "yj-yu/pknu-rpg": {
@@ -2238,46 +2238,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6410,
-   "pushed": "2026-12-05T14:51:45Z",
+   "size": 7404,
+   "pushed": "2026-12-06T00:49:48Z",
    "created": "2026-12-03T06:14:29Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 166,
+   "commits": 177,
    "last": {
-    "sha": "dec112d4208a152df4a1b5b57a92bd4e63a06d72",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:43Z"
+    "sha": "b1a6808cbab74f7df7ecb8b06258298fcdf33359",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "dec112d4208a152df4a1b5b57a92bd4e63a06d72",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:43Z"
+     "sha": "b1a6808cbab74f7df7ecb8b06258298fcdf33359",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "1ce2fca7da939e3563413e5b4e0050abd09159b8",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "84ad858be6b7843d587811fef7b28383d185c88c",
+     "msg": "Improve PKNU Daeyeon Campus real-world building heights, facades, and landmarks",
+     "date": "2026-12-06T00:08:34Z"
     },
     {
-     "sha": "18457be591b41598b2788d0866911586f733e1af",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "9bb1ca8cf8fc3b3c35a0e3078b60ceabcd848b7f",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:58Z"
     }
    ],
-   "week": 166,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:33Z",
-    "url": "https://github.com/yj-yu/pknu-rpg/actions/runs/47532898660",
-    "revision": "dec112d4208a152df4a1b5b57a92bd4e63a06d72"
+    "date": "2026-12-06T00:50:51Z",
+    "url": "https://github.com/yj-yu/pknu-rpg/actions/runs/47589845560",
+    "revision": "b1a6808cbab74f7df7ecb8b06258298fcdf33359"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:53.528Z",
+   "checkedAt": "2026-12-06T00:59:23.058Z",
    "collectionState": "complete"
   },
   "yj-yu/pnu-rpg": {
@@ -2288,46 +2288,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7800,
-   "pushed": "2026-12-05T14:51:47Z",
+   "size": 6447,
+   "pushed": "2026-12-06T00:49:50Z",
    "created": "2026-12-03T01:00:08Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 165,
+   "commits": 177,
    "last": {
-    "sha": "6a8bb02a4db9e35b5e2ea1649184f4a03afa0da3",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:45Z"
+    "sha": "a0e606954930dc47f64bcb7ae78aab4719753965",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "6a8bb02a4db9e35b5e2ea1649184f4a03afa0da3",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:45Z"
+     "sha": "a0e606954930dc47f64bcb7ae78aab4719753965",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "52e7df081f7b568b414900f523a5af678f42609f",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "4f9a14ba89e2de1a4b5b62860bbb615d917395f3",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:00Z"
     },
     {
-     "sha": "d130ace7308a4b7054bf1f51d2740bd5f913f4a9",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "48325f56e6d59ec8d85083e1d195ce11519af116",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:51Z"
     }
    ],
-   "week": 165,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:35Z",
-    "url": "https://github.com/yj-yu/pnu-rpg/actions/runs/47532900754",
-    "revision": "6a8bb02a4db9e35b5e2ea1649184f4a03afa0da3"
+    "date": "2026-12-06T00:50:43Z",
+    "url": "https://github.com/yj-yu/pnu-rpg/actions/runs/47589848285",
+    "revision": "a0e606954930dc47f64bcb7ae78aab4719753965"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:53.820Z",
+   "checkedAt": "2026-12-06T00:59:23.308Z",
    "collectionState": "complete"
   },
   "yj-yu/seoultech-rpg": {
@@ -2338,46 +2338,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7641,
-   "pushed": "2026-12-05T14:51:49Z",
+   "size": 6164,
+   "pushed": "2026-12-06T00:49:52Z",
    "created": "2026-12-03T06:14:10Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 175,
    "last": {
-    "sha": "9e8a3bac50044891b9d3b73770d4c74e42057f1a",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:47Z"
+    "sha": "da4c1c8e2ef5f4b7277f87081d82a43338b5d0e0",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "9e8a3bac50044891b9d3b73770d4c74e42057f1a",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:47Z"
+     "sha": "da4c1c8e2ef5f4b7277f87081d82a43338b5d0e0",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "97bc1d5296d8d650ce8133bf7ed8e448cfc82d5e",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "5bf19360bd0ca0d9b684e7a136e0510aa7bd2738",
+     "msg": "fix(landmark): set back:false on off-center bungeobang sign plate",
+     "date": "2026-12-06T00:08:37Z"
     },
     {
-     "sha": "248900eefa3409bee3cbafdf72aa7303befb13af",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "38fd2f753d985f39bde2a678876b08bade50ec7d",
+     "msg": "M4 real-world reconstruction: calibrate all 37 SeoulTech buildings, fix 38m Dasan Hall bug, upgrade Main Gate & add Bungeobang deck",
+     "date": "2026-12-06T00:08:37Z"
     }
    ],
-   "week": 163,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:46Z",
-    "url": "https://github.com/yj-yu/seoultech-rpg/actions/runs/47532906402",
-    "revision": "9e8a3bac50044891b9d3b73770d4c74e42057f1a"
+    "date": "2026-12-06T00:50:33Z",
+    "url": "https://github.com/yj-yu/seoultech-rpg/actions/runs/47589851775",
+    "revision": "da4c1c8e2ef5f4b7277f87081d82a43338b5d0e0"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:55.236Z",
+   "checkedAt": "2026-12-06T00:59:24.647Z",
    "collectionState": "complete"
   },
   "yj-yu/gwanak-rpg": {
@@ -2388,43 +2388,43 @@
    "forks": 2,
    "watchers": 0,
    "issues": 11,
-   "size": 238644,
-   "pushed": "2026-12-05T02:03:16Z",
+   "size": 238817,
+   "pushed": "2026-12-05T16:07:22Z",
    "created": "2026-11-29T01:48:09Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 940,
+   "commits": 943,
    "last": {
-    "sha": "4aa3b18a96a00ee575c50075bc2ca1ae2c8d2cfa",
-    "msg": "Pages 빌드 배포 분리 및 배포 취소 방지",
-    "date": "2026-12-05T02:03:13Z"
+    "sha": "f1ef1c1279b69762f1bd2ad1b1f91867cdb7c111",
+    "msg": "정문 가로등 셰이더의 반사광 보정을 법선 계산 뒤로 이동",
+    "date": "2026-12-05T16:07:21Z"
    },
    "recent": [
     {
-     "sha": "4aa3b18a96a00ee575c50075bc2ca1ae2c8d2cfa",
-     "msg": "Pages 빌드 배포 분리 및 배포 취소 방지",
-     "date": "2026-12-05T02:03:13Z"
+     "sha": "f1ef1c1279b69762f1bd2ad1b1f91867cdb7c111",
+     "msg": "정문 가로등 셰이더의 반사광 보정을 법선 계산 뒤로 이동",
+     "date": "2026-12-05T16:07:21Z"
     },
     {
-     "sha": "3398a0f8a54fb64c517634d89ce4540edca33bf6",
-     "msg": "게임 시작과 빗방울 지연 로딩 시 현재 날씨 동기화",
-     "date": "2026-12-05T00:46:23Z"
+     "sha": "916fceb97adc95650c49e3f7959c7da6b1565f57",
+     "msg": "Add portable cross-repo lightweight graphics enhancer (gfx-modern.js)",
+     "date": "2026-12-05T15:39:57Z"
     },
     {
-     "sha": "3c4f794be0605ab7da029e70faa433853c29e1d2",
-     "msg": "공대 테니스장 다리 난간을 막고 하부 보행 높이를 분리",
-     "date": "2026-12-04T18:15:28Z"
+     "sha": "2131f4976432712964ed59424b86031637f7f091",
+     "msg": "Upgrade rendering: native AgX all tiers, Dual-Kawase bloom with Karis anti-firefly, HDR-safe CAS, and lightweight DRS",
+     "date": "2026-12-05T15:34:31Z"
     }
    ],
-   "week": 589,
+   "week": 592,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T02:03:46Z",
-    "url": "https://github.com/yj-yu/gwanak-rpg/actions/runs/47465183551",
-    "revision": "4aa3b18a96a00ee575c50075bc2ca1ae2c8d2cfa"
+    "date": "2026-12-05T16:11:13Z",
+    "url": "https://github.com/yj-yu/gwanak-rpg/actions/runs/47540143778",
+    "revision": "f1ef1c1279b69762f1bd2ad1b1f91867cdb7c111"
    },
    "outside": {
     "applied": 4,
@@ -2440,7 +2440,7 @@
     }
    },
    "contributors": 7,
-   "checkedAt": "2026-12-05T15:25:56.011Z",
+   "checkedAt": "2026-12-06T00:59:25.628Z",
    "collectionState": "complete"
   },
   "yj-yu/uos-rpg": {
@@ -2451,46 +2451,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8062,
-   "pushed": "2026-12-05T14:51:56Z",
+   "size": 6536,
+   "pushed": "2026-12-06T00:48:55Z",
    "created": "2026-12-03T00:37:38Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 159,
+   "commits": 170,
    "last": {
-    "sha": "af9ee911f3cb4bfa18e82613c8505bd07ae99368",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:54Z"
+    "sha": "892a4d960a0007154e94844b359b6d5be0cc54d1",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:34Z"
    },
    "recent": [
     {
-     "sha": "af9ee911f3cb4bfa18e82613c8505bd07ae99368",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:54Z"
+     "sha": "892a4d960a0007154e94844b359b6d5be0cc54d1",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:34Z"
     },
     {
-     "sha": "1d10158833e6e328d46d0d409203f616f69538a0",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "bf78dbd81cbf53b8e1e0e9f7f657a3a686c4639a",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:07Z"
     },
     {
-     "sha": "d914f195cdea07f3733a42a2bcdff7ccb963214d",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "7338eda65e8a857b94e34245890647e6b788414d",
+     "msg": "이야기 길 더하기: 임금의 밭, 전농동 이름 따라(전농관, 온실, 과학기술관, 본부)",
+     "date": "2026-12-05T23:36:14Z"
     }
    ],
-   "week": 159,
+   "week": 170,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:37Z",
-    "url": "https://github.com/yj-yu/UOS-rpg/actions/runs/47532915396",
-    "revision": "af9ee911f3cb4bfa18e82613c8505bd07ae99368"
+    "date": "2026-12-06T00:49:31Z",
+    "url": "https://github.com/yj-yu/UOS-rpg/actions/runs/47589767608",
+    "revision": "892a4d960a0007154e94844b359b6d5be0cc54d1"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:55.552Z",
+   "checkedAt": "2026-12-06T00:59:25.214Z",
    "collectionState": "complete"
   },
   "yj-yu/sunchon-rpg": {
@@ -2501,46 +2501,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8007,
-   "pushed": "2026-12-05T14:51:51Z",
+   "size": 6664,
+   "pushed": "2026-12-06T00:49:54Z",
    "created": "2026-12-03T06:16:22Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 173,
    "last": {
-    "sha": "01f35283116d5d7c8fe5b8997daf282f9734ee23",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:49Z"
+    "sha": "72303dbc920b02245ae6ca733c833ee02efa9f7f",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "01f35283116d5d7c8fe5b8997daf282f9734ee23",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:49Z"
+     "sha": "72303dbc920b02245ae6ca733c833ee02efa9f7f",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "8127dec10d186789981dcdd2a5e114133479a868",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "8f0545e5e1484926c934cd1c5d752693050f94e6",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:04Z"
     },
     {
-     "sha": "6d10d7b2436e7716530ff72417bed2aa729b7095",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "30c79230d0b08f361f8e75131cdd377656057d28",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:55Z"
     }
    ],
-   "week": 163,
+   "week": 173,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:42Z",
-    "url": "https://github.com/yj-yu/sunchon-rpg/actions/runs/47532911035",
-    "revision": "01f35283116d5d7c8fe5b8997daf282f9734ee23"
+    "date": "2026-12-06T00:50:39Z",
+    "url": "https://github.com/yj-yu/sunchon-rpg/actions/runs/47589854399",
+    "revision": "72303dbc920b02245ae6ca733c833ee02efa9f7f"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:57.156Z",
+   "checkedAt": "2026-12-06T00:59:26.457Z",
    "collectionState": "complete"
   },
   "yj-yu/uw-rpg": {
@@ -2550,47 +2550,47 @@
    "stars": 0,
    "forks": 0,
    "watchers": 0,
-   "issues": 61,
-   "size": 64618,
-   "pushed": "2026-12-05T15:24:29Z",
+   "issues": 63,
+   "size": 64042,
+   "pushed": "2026-12-06T00:59:13Z",
    "created": "2026-12-01T12:33:33Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 615,
+   "commits": 845,
    "last": {
-    "sha": "1cdf866c2b8fbc482ae30a94301742a78fc52d7b",
-    "msg": "Merge pull request #153 from yj-yu/integration/uw-service-width-parity-20261205",
-    "date": "2026-12-05T14:59:39Z"
+    "sha": "705733e28130f75e81cafa9c075ce5353d3b4851",
+    "msg": "Merge pull request #166 from yj-yu/integration/uw-roundabout-ribbon-seams-20261206",
+    "date": "2026-12-06T00:59:13Z"
    },
    "recent": [
     {
-     "sha": "1cdf866c2b8fbc482ae30a94301742a78fc52d7b",
-     "msg": "Merge pull request #153 from yj-yu/integration/uw-service-width-parity-20261205",
-     "date": "2026-12-05T14:59:39Z"
+     "sha": "705733e28130f75e81cafa9c075ce5353d3b4851",
+     "msg": "Merge pull request #166 from yj-yu/integration/uw-roundabout-ribbon-seams-20261206",
+     "date": "2026-12-06T00:59:13Z"
     },
     {
-     "sha": "cc81e5dc89c5ddd89874130ccd5c973853ecceec",
-     "msg": "Verify service widths against rendered strips and Seattle OSM records",
-     "date": "2026-12-05T14:02:03Z"
+     "sha": "c174d64e015bb28357a3a963248a4198bcc91762",
+     "msg": "Verify closed junction surface continuity and Seattle OSM ring preservation",
+     "date": "2026-12-06T00:00:29Z"
     },
     {
-     "sha": "1aeb3cc5abeaab589f17d0fa7ccf955abe20d9c9",
-     "msg": "Reuse KAIST visual service-road width defaults for Seattle",
-     "date": "2026-12-05T14:02:01Z"
+     "sha": "93a99b3717fd8eed5eac37020f9ac327a1075c2c",
+     "msg": "Close mapped circular junction pavement seams using existing terrain fan",
+     "date": "2026-12-06T00:00:26Z"
     }
    ],
-   "week": 615,
+   "week": 845,
    "deploy": {
-    "status": "completed",
-    "conclusion": "success",
-    "date": "2026-12-05T15:00:22Z",
-    "url": "https://github.com/yj-yu/uw-rpg/actions/runs/47533601797",
-    "revision": "1cdf866c2b8fbc482ae30a94301742a78fc52d7b"
+    "status": "in_progress",
+    "conclusion": null,
+    "date": "2026-12-06T00:59:20Z",
+    "url": "https://github.com/yj-yu/uw-rpg/actions/runs/47590683758",
+    "revision": "705733e28130f75e81cafa9c075ce5353d3b4851"
    },
    "contributors": 3,
-   "checkedAt": "2026-12-05T15:25:57.615Z",
+   "checkedAt": "2026-12-06T00:59:27.189Z",
    "collectionState": "complete"
   },
   "yj-yu/unist-rpg": {
@@ -2601,46 +2601,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 5991,
-   "pushed": "2026-12-05T14:51:54Z",
+   "size": 6704,
+   "pushed": "2026-12-06T00:49:56Z",
    "created": "2026-12-03T06:17:36Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "902e9da35eb43d7c9b2e61456c2fb2c25b5f62f2",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:52Z"
+    "sha": "f303a81c406580ebcb4e775b0251fd070e7be04a",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "902e9da35eb43d7c9b2e61456c2fb2c25b5f62f2",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:52Z"
+     "sha": "f303a81c406580ebcb4e775b0251fd070e7be04a",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "a1c3aac2124ef91f8d30e5acf0033e83361245c1",
-     "msg": "UNIST facts 21개에서 33개로: 슈퍼컴퓨팅센터, 첫 졸업, 배터리센터, 산학융합캠퍼스, 트랙, IBS 연구단, 반구천 암각화 세계유산과 사연댐",
-     "date": "2026-12-05T13:33:46Z"
+     "sha": "077c312cd340f5432cc599411065a31d598cee76",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:05Z"
     },
     {
-     "sha": "70a32dea4d49f5e41e5d0e9c9590b2a5dab762b3",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "51cf4cc927e6b007dfadf1c791b6e7a6c9e342d0",
+     "msg": "이야기 길 '바닷물 전지와 잠기는 고래' 더함: 해수자원화기술연구센터에서 사연호까지",
+     "date": "2026-12-05T22:36:43Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:42Z",
-    "url": "https://github.com/yj-yu/unist-rpg/actions/runs/47532911719",
-    "revision": "902e9da35eb43d7c9b2e61456c2fb2c25b5f62f2"
+    "date": "2026-12-06T00:50:44Z",
+    "url": "https://github.com/yj-yu/unist-rpg/actions/runs/47589857489",
+    "revision": "f303a81c406580ebcb4e775b0251fd070e7be04a"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:57.625Z",
+   "checkedAt": "2026-12-06T00:59:27.395Z",
    "collectionState": "complete"
   },
   "yj-yu/inu-rpg": {
@@ -2651,46 +2651,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7589,
-   "pushed": "2026-12-05T14:51:18Z",
+   "size": 5953,
+   "pushed": "2026-12-06T00:49:20Z",
    "created": "2026-12-03T06:14:50Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 172,
    "last": {
-    "sha": "d03ecaee8855827291ad973f369ee227c0a98ff3",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:16Z"
+    "sha": "877d9a37b5a30ecceb9902650f0416fb61029b50",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "d03ecaee8855827291ad973f369ee227c0a98ff3",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:16Z"
+     "sha": "877d9a37b5a30ecceb9902650f0416fb61029b50",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "9dde14ceb1b5efdb8aa79f963052ece27eebdb9e",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "fb737a25e52e1d5ae56945f8c6a23f7ee338bb42",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:34Z"
     },
     {
-     "sha": "a9d9acf213c2a89d181b33d453fd4d8e5677f67a",
-     "msg": "인천대 facts 21개에서 33개로 보강",
-     "date": "2026-12-05T12:37:50Z"
+     "sha": "4dff0a556621bd7c2665ab2d3c998981a1ffdfc2",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:14Z"
     }
    ],
-   "week": 163,
+   "week": 172,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:51Z",
-    "url": "https://github.com/yj-yu/inu-rpg/actions/runs/47532858794",
-    "revision": "d03ecaee8855827291ad973f369ee227c0a98ff3"
+    "date": "2026-12-06T00:49:49Z",
+    "url": "https://github.com/yj-yu/inu-rpg/actions/runs/47589804167",
+    "revision": "877d9a37b5a30ecceb9902650f0416fb61029b50"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:58.736Z",
+   "checkedAt": "2026-12-06T00:59:28.279Z",
    "collectionState": "complete"
   },
   "yj-yu/chonnam-rpg": {
@@ -2701,46 +2701,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6444,
-   "pushed": "2026-12-05T14:51:01Z",
+   "size": 7538,
+   "pushed": "2026-12-06T00:49:03Z",
    "created": "2026-12-03T01:00:23Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 176,
    "last": {
-    "sha": "02002305f33386dbc83e8337b7b19e93d706acc8",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:50:59Z"
+    "sha": "1df1303cc53917470bce4364f8fd3148d4732c53",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:01Z"
    },
    "recent": [
     {
-     "sha": "02002305f33386dbc83e8337b7b19e93d706acc8",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:50:59Z"
+     "sha": "1df1303cc53917470bce4364f8fd3148d4732c53",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:01Z"
     },
     {
-     "sha": "bfdccc93ee4b193e5a2519873a9a1d8c3860cb11",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "58d5a79fb8ff857f16e4127d802ec9d107a96c73",
+     "msg": "이야기 길 '사라진 산, 태봉산' 추가",
+     "date": "2026-12-06T00:35:18Z"
     },
     {
-     "sha": "f03b32dd1393deb4ecfad03a92ad8096bccbc878",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "dccfca15bcbc78addf5db4f4fe85924486697586",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:18Z"
     }
    ],
-   "week": 164,
+   "week": 176,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:37Z",
-    "url": "https://github.com/yj-yu/chonnam-rpg/actions/runs/47532832164",
-    "revision": "02002305f33386dbc83e8337b7b19e93d706acc8"
+    "date": "2026-12-06T00:49:34Z",
+    "url": "https://github.com/yj-yu/chonnam-rpg/actions/runs/47589779431",
+    "revision": "1df1303cc53917470bce4364f8fd3148d4732c53"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:59.294Z",
+   "checkedAt": "2026-12-06T00:59:29.088Z",
    "collectionState": "complete"
   },
   "yj-yu/jbnu-rpg": {
@@ -2751,46 +2751,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7677,
-   "pushed": "2026-12-05T14:51:20Z",
+   "size": 6460,
+   "pushed": "2026-12-06T00:49:22Z",
    "created": "2026-12-03T01:00:28Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 174,
    "last": {
-    "sha": "a2c407bd4db8252fa4cb63fbeeb17b06358b7d4a",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:18Z"
+    "sha": "16e6935421f608dd0b3320f53e3d54fafe1f24fc",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "a2c407bd4db8252fa4cb63fbeeb17b06358b7d4a",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:18Z"
+     "sha": "16e6935421f608dd0b3320f53e3d54fafe1f24fc",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "a4b79b5b74f89cb6c9217b37711fbec2ba05a137",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "89a0e3c12e3092f7911ba855c62a86e48108db54",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:35Z"
     },
     {
-     "sha": "a4d0798648d5278cf9da396b80b359769aa91623",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "9b1471f6bb3a64ddeb1e6371c35fad18601fa2a2",
+     "msg": "Real-world reconstruction: calibrate JBNU building heights, Hanok roofs, and landmarks",
+     "date": "2026-12-05T22:42:10Z"
     }
    ],
-   "week": 163,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:24Z",
-    "url": "https://github.com/yj-yu/jbnu-rpg/actions/runs/47532861191",
-    "revision": "a2c407bd4db8252fa4cb63fbeeb17b06358b7d4a"
+    "date": "2026-12-06T00:50:05Z",
+    "url": "https://github.com/yj-yu/jbnu-rpg/actions/runs/47589806941",
+    "revision": "16e6935421f608dd0b3320f53e3d54fafe1f24fc"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:25:59.311Z",
+   "checkedAt": "2026-12-06T00:59:29.188Z",
    "collectionState": "complete"
   },
   "yj-yu/jejunu-rpg": {
@@ -2801,46 +2801,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6107,
-   "pushed": "2026-12-05T14:51:22Z",
+   "size": 6980,
+   "pushed": "2026-12-06T00:49:24Z",
    "created": "2026-12-03T01:00:49Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 166,
+   "commits": 179,
    "last": {
-    "sha": "a283d89340556dcb185e03e1748b739c35899fc4",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:20Z"
+    "sha": "63e07f32d7e4f32a749089731c44edbbfce3b70a",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:22Z"
    },
    "recent": [
     {
-     "sha": "a283d89340556dcb185e03e1748b739c35899fc4",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:20Z"
+     "sha": "63e07f32d7e4f32a749089731c44edbbfce3b70a",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:22Z"
     },
     {
-     "sha": "57a6aa50859b6fbaed7f3459010d61fc2266600f",
-     "msg": "이야기 길 '귤밭 옆 인터넷 마을': 2004년 애월 펜션 실험에서 첨단과학기술단지까지",
-     "date": "2026-12-05T14:39:01Z"
+     "sha": "0bf8e8b4c2d94cd3268c4082f1fb7bb798f2b866",
+     "msg": "facts 32→38: 탐라문화연구소 연혁과 사업",
+     "date": "2026-12-06T00:37:10Z"
     },
     {
-     "sha": "096a332adf4ad717010dfff4c36bb28c47d1a5a4",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "16b1209bee07ebf8efa9031bb43ac1c075d14492",
+     "msg": "Sync 사범대학2호관 override (4F, 16.4m, ribbon) in campus.json & tools/site.json",
+     "date": "2026-12-06T00:07:00Z"
     }
    ],
-   "week": 166,
+   "week": 179,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:54Z",
-    "url": "https://github.com/yj-yu/jejunu-rpg/actions/runs/47532863783",
-    "revision": "a283d89340556dcb185e03e1748b739c35899fc4"
+    "date": "2026-12-06T00:49:53Z",
+    "url": "https://github.com/yj-yu/jejunu-rpg/actions/runs/47589810414",
+    "revision": "63e07f32d7e4f32a749089731c44edbbfce3b70a"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:00.383Z",
+   "checkedAt": "2026-12-06T00:59:30.064Z",
    "collectionState": "complete"
   },
   "yj-yu/gist-rpg": {
@@ -2851,46 +2851,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8083,
-   "pushed": "2026-12-05T14:51:08Z",
+   "size": 6499,
+   "pushed": "2026-12-06T00:49:10Z",
    "created": "2026-12-03T06:17:16Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 162,
+   "commits": 172,
    "last": {
-    "sha": "8cbdb8bc8008e5d184f8d629194d045102caaa50",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:06Z"
+    "sha": "852b7cdd3132a92be1393aa81269b1e3c40fcda3",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:49:08Z"
    },
    "recent": [
     {
-     "sha": "8cbdb8bc8008e5d184f8d629194d045102caaa50",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:06Z"
+     "sha": "852b7cdd3132a92be1393aa81269b1e3c40fcda3",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:49:08Z"
     },
     {
-     "sha": "52a3d2e15b185631aa88f45f3d14a628bab373c6",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "ab28d8ada997968c203df0569bc1e4dcfbbfbba6",
+     "msg": "facts 32→38: 1993년 설립 계획(터, 규모, 첫 학부 계획)",
+     "date": "2026-12-06T00:37:07Z"
     },
     {
-     "sha": "1f55bdca00ee4c9fad6137876b16ed3d511709fa",
-     "msg": "GIST에 오룡동 이름과 사이언스밸리 이야기 길, facts 11개 보강",
-     "date": "2026-12-05T12:35:20Z"
+     "sha": "0467ccd8bfd840a55ded6d2fe121b9a5cc5d0ec0",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:24Z"
     }
    ],
-   "week": 162,
+   "week": 172,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:44Z",
-    "url": "https://github.com/yj-yu/gist-rpg/actions/runs/47532842463",
-    "revision": "8cbdb8bc8008e5d184f8d629194d045102caaa50"
+    "date": "2026-12-06T00:49:34Z",
+    "url": "https://github.com/yj-yu/gist-rpg/actions/runs/47589789517",
+    "revision": "852b7cdd3132a92be1393aa81269b1e3c40fcda3"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:01.000Z",
+   "checkedAt": "2026-12-06T00:59:30.852Z",
    "collectionState": "complete"
   },
   "yj-yu/changwon-rpg": {
@@ -2901,46 +2901,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6286,
-   "pushed": "2026-12-05T14:50:59Z",
+   "size": 7053,
+   "pushed": "2026-12-06T00:49:00Z",
    "created": "2026-12-03T06:15:21Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "afacebf63f6259180ed43cdbcaf8aa0d8815c5ee",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:50:57Z"
+    "sha": "0d0323f83eee0e447878313a2e38d2faab7e18de",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:48:58Z"
    },
    "recent": [
     {
-     "sha": "afacebf63f6259180ed43cdbcaf8aa0d8815c5ee",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:50:57Z"
+     "sha": "0d0323f83eee0e447878313a2e38d2faab7e18de",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:48:58Z"
     },
     {
-     "sha": "d926b3693cd5c4c2f373732a857001d5dda7a18f",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "cb3a4ed913f747c81c48f4d31a7fc2556501ae9a",
+     "msg": "이야기 길 '도심 사격장 옆 캠퍼스' 추가",
+     "date": "2026-12-06T00:35:15Z"
     },
     {
-     "sha": "d9c0be1d1711383e733b1c707f48a22e79c1ca63",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "43567f06f8c29a5bb98ef7e5d5bfb4a9e5c68c7f",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:16Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:32Z",
-    "url": "https://github.com/yj-yu/changwon-rpg/actions/runs/47532828797",
-    "revision": "afacebf63f6259180ed43cdbcaf8aa0d8815c5ee"
+    "date": "2026-12-06T00:49:25Z",
+    "url": "https://github.com/yj-yu/changwon-rpg/actions/runs/47589775096",
+    "revision": "0d0323f83eee0e447878313a2e38d2faab7e18de"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:01.018Z",
+   "checkedAt": "2026-12-06T00:59:31.032Z",
    "collectionState": "complete"
   },
   "yj-yu/chungnam-rpg": {
@@ -2951,46 +2951,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8139,
-   "pushed": "2026-12-05T14:51:04Z",
+   "size": 6839,
+   "pushed": "2026-12-06T00:49:05Z",
    "created": "2026-12-03T01:00:33Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 165,
+   "commits": 176,
    "last": {
-    "sha": "7938ef3536993715a26162ced453d64f81a136f4",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:02Z"
+    "sha": "abf6e8e4a8c6f6fb7621d70742d111c7af616fe9",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "7938ef3536993715a26162ced453d64f81a136f4",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:02Z"
+     "sha": "abf6e8e4a8c6f6fb7621d70742d111c7af616fe9",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "2c8c9b32193aedfee990181706330bca30b23207",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "120b78c3e431ed7cc1e85ff4149ef81de01b1b5c",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:20Z"
     },
     {
-     "sha": "904159abcad2557fe69345c666a120469765937a",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "7ab1e0e912dd22d30241d6533f1a4e675f61afbb",
+     "msg": "Real-world reconstruction: CNU Daedeok overrides, Baekma statue, Yeongtapji fountain, spawn sightline",
+     "date": "2026-12-05T22:42:05Z"
     }
    ],
-   "week": 165,
+   "week": 176,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:30Z",
-    "url": "https://github.com/yj-yu/chungnam-rpg/actions/runs/47532836008",
-    "revision": "7938ef3536993715a26162ced453d64f81a136f4"
+    "date": "2026-12-06T00:49:30Z",
+    "url": "https://github.com/yj-yu/chungnam-rpg/actions/runs/47589782708",
+    "revision": "abf6e8e4a8c6f6fb7621d70742d111c7af616fe9"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:02.119Z",
+   "checkedAt": "2026-12-06T00:59:31.893Z",
    "collectionState": "complete"
   },
   "yj-yu/cbnu-rpg": {
@@ -3001,46 +3001,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7673,
-   "pushed": "2026-12-05T14:50:57Z",
+   "size": 5976,
+   "pushed": "2026-12-06T00:48:57Z",
    "created": "2026-12-03T01:00:45Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 165,
+   "commits": 177,
    "last": {
-    "sha": "f2e4e30863f91a1770965cd6157f396a4f12405e",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:50:55Z"
+    "sha": "886eb58e52664d665352b6ba335b967342d20195",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:48:55Z"
    },
    "recent": [
     {
-     "sha": "f2e4e30863f91a1770965cd6157f396a4f12405e",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:50:55Z"
+     "sha": "886eb58e52664d665352b6ba335b967342d20195",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:48:55Z"
     },
     {
-     "sha": "0b7ad8c8beb6fe261295bb861c19f4852a93e5ca",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "587f0257d79d15aeb25457eccf875e536124123e",
+     "msg": "facts 31→38: 국립 개편, 대학원, 단과대학 연혁, 현황",
+     "date": "2026-12-06T00:36:25Z"
     },
     {
-     "sha": "9a7a9e1a265518ab9ec1688d18ff22acdaa56041",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "ccf2fa72c1979050e7bfe05ec775d1e8d330e16b",
+     "msg": "feat(cbnu): real-world building height overrides (24) & landmark expansion (2→7)",
+     "date": "2026-12-06T00:07:03Z"
     }
    ],
-   "week": 165,
+   "week": 177,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:32Z",
-    "url": "https://github.com/yj-yu/cbnu-rpg/actions/runs/47532825359",
-    "revision": "f2e4e30863f91a1770965cd6157f396a4f12405e"
+    "date": "2026-12-06T00:49:27Z",
+    "url": "https://github.com/yj-yu/cbnu-rpg/actions/runs/47589770678",
+    "revision": "886eb58e52664d665352b6ba335b967342d20195"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:02.702Z",
+   "checkedAt": "2026-12-06T00:59:32.568Z",
    "collectionState": "complete"
   },
   "yj-yu/kaist-rpg": {
@@ -3051,43 +3051,43 @@
    "forks": 1,
    "watchers": 0,
    "issues": 11,
-   "size": 424603,
-   "pushed": "2026-12-05T15:22:11Z",
+   "size": 425046,
+   "pushed": "2026-12-06T00:25:09Z",
    "created": "2026-11-30T13:03:52Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 343,
+   "commits": 352,
    "last": {
-    "sha": "a70777f1585969d93a54b14492ccfb4be0530f47",
-    "msg": "캐릭터 머리 묶음과 배지 교체 시 전용 GPU 자원 해제",
-    "date": "2026-12-05T15:22:09Z"
+    "sha": "09b1a4aa04a557a05d09ecafbd0f88065d086a6f",
+    "msg": "직접 접속 실패 시 실제 방과 서버를 복구 입력에 표시",
+    "date": "2026-12-06T00:25:07Z"
    },
    "recent": [
     {
-     "sha": "a70777f1585969d93a54b14492ccfb4be0530f47",
-     "msg": "캐릭터 머리 묶음과 배지 교체 시 전용 GPU 자원 해제",
-     "date": "2026-12-05T15:22:09Z"
+     "sha": "09b1a4aa04a557a05d09ecafbd0f88065d086a6f",
+     "msg": "직접 접속 실패 시 실제 방과 서버를 복구 입력에 표시",
+     "date": "2026-12-06T00:25:07Z"
     },
     {
-     "sha": "05600b270ba4d84b70a7baacda4f8f2229627a7a",
-     "msg": "캐릭터 유휴 리그 풀 전체 상한으로 장시간 플레이 메모리 부담 제한",
-     "date": "2026-12-05T14:23:44Z"
+     "sha": "542ba3cc72e82e35f6746e657dfa9e903d6caa19",
+     "msg": "멀티플레이 접속 실패 시 복구 설정 표시",
+     "date": "2026-12-05T23:48:34Z"
     },
     {
-     "sha": "80cc54511be0e6bedcc7052d9e793c6971070702",
-     "msg": "캐릭터 재사용 시 그림자 예산 복구",
-     "date": "2026-12-05T13:26:16Z"
+     "sha": "7570400e3c6e3a86860fa7457a198a9811f0d9fc",
+     "msg": "멀티플레이 서버 입력이 숨겨지는 문제 수정",
+     "date": "2026-12-05T22:21:10Z"
     }
    ],
-   "week": 343,
+   "week": 352,
    "deploy": {
-    "status": "queued",
-    "conclusion": null,
-    "date": "2026-12-05T15:22:13Z",
-    "url": "https://github.com/yj-yu/kaist-rpg/actions/runs/47535803223",
-    "revision": "a70777f1585969d93a54b14492ccfb4be0530f47"
+    "status": "completed",
+    "conclusion": "success",
+    "date": "2026-12-06T00:28:55Z",
+    "url": "https://github.com/yj-yu/kaist-rpg/actions/runs/47587645389",
+    "revision": "09b1a4aa04a557a05d09ecafbd0f88065d086a6f"
    },
    "outside": {
     "applied": 14,
@@ -3103,7 +3103,7 @@
     }
    },
    "contributors": 5,
-   "checkedAt": "2026-12-05T15:26:02.918Z",
+   "checkedAt": "2026-12-06T00:59:33.020Z",
    "collectionState": "complete"
   },
   "yj-yu/postech-rpg": {
@@ -3114,46 +3114,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 2,
-   "size": 2764,
-   "pushed": "2026-12-05T15:19:54Z",
+   "size": 2893,
+   "pushed": "2026-12-06T00:42:51Z",
    "created": "2026-12-01T11:31:12Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 744,
+   "commits": 795,
    "last": {
-    "sha": "e67d1555e4dd7ea9d256a6763362d9d789bc9342",
-    "msg": "Merge PR #201: campus rumor collection notebook",
-    "date": "2026-12-05T14:45:35Z"
+    "sha": "c6f3db414b9b3407b7dbbc46d8dd3f55ca8e26a3",
+    "msg": "Merge PR #214: port Gwanak panel layout lock",
+    "date": "2026-12-06T00:19:09Z"
    },
    "recent": [
     {
-     "sha": "e67d1555e4dd7ea9d256a6763362d9d789bc9342",
-     "msg": "Merge PR #201: campus rumor collection notebook",
-     "date": "2026-12-05T14:45:35Z"
+     "sha": "c6f3db414b9b3407b7dbbc46d8dd3f55ca8e26a3",
+     "msg": "Merge PR #214: port Gwanak panel layout lock",
+     "date": "2026-12-06T00:19:09Z"
     },
     {
-     "sha": "87427bf6eb9e29578b79e541c2d68f5528aabafe",
-     "msg": "Merge PR #199: extended real terrain traffic audit",
-     "date": "2026-12-05T14:29:30Z"
+     "sha": "ae287aee6f8928e14fc6f360520d2e11d3c11f4e",
+     "msg": "Merge #217: stage terrain-gated student union stone arrival preview",
+     "date": "2026-12-06T00:15:28Z"
     },
     {
-     "sha": "a5e9ec8e463be586f6ce599ca828af776ee41be2",
-     "msg": "Campus rumor notebook: tests/pages-smoke.cjs",
-     "date": "2026-12-05T13:43:27Z"
+     "sha": "59ef6c36b4247f2b7c31929f37b52c77421d2d20",
+     "msg": "Merge GPU practice stale-action regression fix (#216)",
+     "date": "2026-12-05T23:41:12Z"
     }
    ],
-   "week": 744,
+   "week": 795,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T15:16:47Z",
-    "url": "https://github.com/yj-yu/postech-rpg/actions/runs/47532334695",
-    "revision": "e67d1555e4dd7ea9d256a6763362d9d789bc9342"
+    "date": "2026-12-06T00:49:03Z",
+    "url": "https://github.com/yj-yu/postech-rpg/actions/runs/47587108999",
+    "revision": "c6f3db414b9b3407b7dbbc46d8dd3f55ca8e26a3"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:04.062Z",
+   "checkedAt": "2026-12-06T00:59:34.213Z",
    "collectionState": "complete"
   },
   "yj-yu/hknu-rpg": {
@@ -3164,46 +3164,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 6207,
-   "pushed": "2026-12-05T14:51:16Z",
+   "size": 6906,
+   "pushed": "2026-12-06T00:49:18Z",
    "created": "2026-12-03T06:16:39Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "1f8480bdf258af26a9296ec08226282be589c01c",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:14Z"
+    "sha": "81596f8768e996a6cbff3283489f3dd0a76af638",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "1f8480bdf258af26a9296ec08226282be589c01c",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:14Z"
+     "sha": "81596f8768e996a6cbff3283489f3dd0a76af638",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "10a36b869ebaf18ea5c5f105a167807edddf5c42",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "65c9eaf299db18c36c844f93e667c99510afed01",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:32Z"
     },
     {
-     "sha": "0df5557fcfa0fdc5e9985cec33735ec3675db33a",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "3277f67b4b1b47cfdac92d3d537f50da74199368",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:12Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:22Z",
-    "url": "https://github.com/yj-yu/hknu-rpg/actions/runs/47532855493",
-    "revision": "1f8480bdf258af26a9296ec08226282be589c01c"
+    "date": "2026-12-06T00:49:44Z",
+    "url": "https://github.com/yj-yu/hknu-rpg/actions/runs/47589801818",
+    "revision": "81596f8768e996a6cbff3283489f3dd0a76af638"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:04.327Z",
+   "checkedAt": "2026-12-06T00:59:34.263Z",
    "collectionState": "complete"
   },
   "yj-yu/knue-rpg": {
@@ -3214,46 +3214,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 5888,
-   "pushed": "2026-12-05T14:51:30Z",
+   "size": 6651,
+   "pushed": "2026-12-06T00:49:32Z",
    "created": "2026-12-03T06:16:58Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 161,
+   "commits": 171,
    "last": {
-    "sha": "9f59fb0833007d6d457499f3ef6bc7ed254a1aee",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:29Z"
+    "sha": "6b9d08c86154718bb6039d6cd72f5b6a0a660d6b",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "9f59fb0833007d6d457499f3ef6bc7ed254a1aee",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:29Z"
+     "sha": "6b9d08c86154718bb6039d6cd72f5b6a0a660d6b",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "0a6d877bfe61095bba8d667f7c0a1f4f0c9d726b",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "2adfae82f8f0326f41e5a2f7eb7f7cfc7b7575f2",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:45Z"
     },
     {
-     "sha": "e62259bf2dda1e1449a8e795e023986a1d2d71da",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "c13233d5f52ca95d89cd4e4f695405dbc01dacc7",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:30Z"
     }
    ],
-   "week": 161,
+   "week": 171,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:19Z",
-    "url": "https://github.com/yj-yu/knue-rpg/actions/runs/47532876262",
-    "revision": "9f59fb0833007d6d457499f3ef6bc7ed254a1aee"
+    "date": "2026-12-06T00:50:28Z",
+    "url": "https://github.com/yj-yu/knue-rpg/actions/runs/47589822270",
+    "revision": "6b9d08c86154718bb6039d6cd72f5b6a0a660d6b"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:04.771Z",
+   "checkedAt": "2026-12-06T00:59:34.801Z",
    "collectionState": "complete"
   },
   "yj-yu/ut-rpg": {
@@ -3264,46 +3264,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8113,
-   "pushed": "2026-12-05T14:51:58Z",
+   "size": 6688,
+   "pushed": "2026-12-06T00:49:57Z",
    "created": "2026-12-03T06:16:31Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 174,
    "last": {
-    "sha": "0e287da00ca981dab562aa9288cf92cf6f5729ab",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:56Z"
+    "sha": "1e9400466d74840ecb0bd43a0abcda3d98c5cf61",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:36Z"
    },
    "recent": [
     {
-     "sha": "0e287da00ca981dab562aa9288cf92cf6f5729ab",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:56Z"
+     "sha": "1e9400466d74840ecb0bd43a0abcda3d98c5cf61",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:36Z"
     },
     {
-     "sha": "5b588cb574e345e71a0be8f95dc542c619ed4c81",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "28ddddc81afec557de4dd85aefa4a23cb57e7a51",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:52:09Z"
     },
     {
-     "sha": "7f848b35010a89b803989d2266e68d9dc548cfec",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "eeb68b063cd2423e2ece3e1086728f2ccab26310",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:53:03Z"
     }
    ],
-   "week": 164,
+   "week": 174,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:47Z",
-    "url": "https://github.com/yj-yu/ut-rpg/actions/runs/47532918174",
-    "revision": "0e287da00ca981dab562aa9288cf92cf6f5729ab"
+    "date": "2026-12-06T00:50:52Z",
+    "url": "https://github.com/yj-yu/ut-rpg/actions/runs/47589859945",
+    "revision": "1e9400466d74840ecb0bd43a0abcda3d98c5cf61"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:05.672Z",
+   "checkedAt": "2026-12-06T00:59:36.245Z",
    "collectionState": "complete"
   },
   "yj-yu/knsu-rpg": {
@@ -3314,46 +3314,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7433,
-   "pushed": "2026-12-05T14:51:28Z",
+   "size": 6076,
+   "pushed": "2026-12-06T00:49:30Z",
    "created": "2026-12-03T06:17:06Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 173,
    "last": {
-    "sha": "99c07342763e171ee6815849917d7f601ae00c6b",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:27Z"
+    "sha": "2f80e11f256f71bbf6043204ae7a14aafba19164",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "99c07342763e171ee6815849917d7f601ae00c6b",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:27Z"
+     "sha": "2f80e11f256f71bbf6043204ae7a14aafba19164",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "edb25bb2dbc81d4efb2aaf5652a25b5023dd7536",
-     "msg": "이야기 길 '옆 공원 흙성 한 바퀴': 성내천 해자, 1983~1989 올림픽 발굴, 목책, 판축",
-     "date": "2026-12-05T14:40:18Z"
+     "sha": "540c91c28d130cf9f25a025afba2a6ba626ce9ca",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:43Z"
     },
     {
-     "sha": "be0c84b610d5551f631cbeeeb989c851c23de756",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "f61cdbfe8d4ddf562d55c8512dd18f07a7525f13",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:27Z"
     }
    ],
-   "week": 163,
+   "week": 173,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:52:10Z",
-    "url": "https://github.com/yj-yu/knsu-rpg/actions/runs/47532873560",
-    "revision": "99c07342763e171ee6815849917d7f601ae00c6b"
+    "date": "2026-12-06T00:50:09Z",
+    "url": "https://github.com/yj-yu/knsu-rpg/actions/runs/47589818971",
+    "revision": "2f80e11f256f71bbf6043204ae7a14aafba19164"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:05.924Z",
+   "checkedAt": "2026-12-06T00:59:36.036Z",
    "collectionState": "complete"
   },
   "yj-yu/kmou-rpg": {
@@ -3364,46 +3364,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 8505,
-   "pushed": "2026-12-05T14:51:26Z",
+   "size": 6817,
+   "pushed": "2026-12-06T00:49:28Z",
    "created": "2026-12-03T06:15:02Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 164,
+   "commits": 175,
    "last": {
-    "sha": "07d9fe3b657b5299553337a20b8f6ecad8845998",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:25Z"
+    "sha": "cff3f01fa50890f27b5ab7c7fc113a9dc2c0aaa5",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "07d9fe3b657b5299553337a20b8f6ecad8845998",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:25Z"
+     "sha": "cff3f01fa50890f27b5ab7c7fc113a9dc2c0aaa5",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "3bfa867f2ad26e16705665d2345319a7dd80ba14",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "1bdf868f8c4ac5283354a12192c997ccc9935a19",
+     "msg": "Real-world reconstruction: verified KMOU heights (29/37), Hyecho Hall fix, coastal landmarks & facades",
+     "date": "2026-12-06T00:08:39Z"
     },
     {
-     "sha": "0a686266ef09688c6ecb4fb48f14661f27140621",
-     "msg": "엔진 sync: 정문이 차도 위에 서지 않게 길 따라 자리 맞춤(campus-gatefit.js)",
-     "date": "2026-12-05T11:54:36Z"
+     "sha": "a3da444472a263175eeb3a599c285bb48ba4b693",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:41Z"
     }
    ],
-   "week": 164,
+   "week": 175,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:56Z",
-    "url": "https://github.com/yj-yu/kmou-rpg/actions/runs/47532870500",
-    "revision": "07d9fe3b657b5299553337a20b8f6ecad8845998"
+    "date": "2026-12-06T00:50:03Z",
+    "url": "https://github.com/yj-yu/kmou-rpg/actions/runs/47589816138",
+    "revision": "cff3f01fa50890f27b5ab7c7fc113a9dc2c0aaa5"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:06.492Z",
+   "checkedAt": "2026-12-06T00:59:36.579Z",
    "collectionState": "complete"
   },
   "yj-yu/hanbat-rpg": {
@@ -3414,46 +3414,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 0,
-   "size": 7620,
-   "pushed": "2026-12-05T14:51:14Z",
+   "size": 6073,
+   "pushed": "2026-12-06T00:49:16Z",
    "created": "2026-12-03T06:15:42Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 163,
+   "commits": 173,
    "last": {
-    "sha": "829203dd25b08c211109bc09b3718e9c7b361758",
-    "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-    "date": "2026-12-05T14:51:12Z"
+    "sha": "56b0b5dc023aadc3acb108d8d061db967f4326b5",
+    "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+    "date": "2026-12-06T00:27:35Z"
    },
    "recent": [
     {
-     "sha": "829203dd25b08c211109bc09b3718e9c7b361758",
-     "msg": "엔진 sync: 작은 생물, 날씨 효과 29개를 첫 화면 뒤에 받기(campus-fxlazy.js), 공용 캐릭터 고침",
-     "date": "2026-12-05T14:51:12Z"
+     "sha": "56b0b5dc023aadc3acb108d8d061db967f4326b5",
+     "msg": "Sync univ-rpg-template@ff1445c (Wave 2 P1-P5 graphics & perf upgrades)",
+     "date": "2026-12-06T00:27:35Z"
     },
     {
-     "sha": "d75f5b332d84ec30b935e81a49bdf4d0d1ecb60c",
-     "msg": "한밭대에 '한밭이 대전이 되기까지' 이야기 길: 학교 이름이 도시 옛 이름이라는 데서 출발해 동국여지승람 첫 기록, 1935년 대전부와 학교 이전, 광역시와 2001년 교명을 잇는다. 명물 옛 지리책, 지명 답사 동아리 학생",
-     "date": "2026-12-05T13:34:51Z"
+     "sha": "527a078e5447dfef661a6496ad4898174ed73a15",
+     "msg": "엔진 sync: 거리 소품 화분 덤불 20면, rpg 보상 복구 시험(템플릿)",
+     "date": "2026-12-05T23:51:30Z"
     },
     {
-     "sha": "60f6b2ab738bba862058527741f1aedde325deab",
-     "msg": "엔진 맞춤: 캐릭터 부품 한 메시로 굽기, 먼 사람 새 캐릭터, 창 놀이 늦게 받기, 영어 툴팁",
-     "date": "2026-12-05T13:04:14Z"
+     "sha": "db695a0fc8cd12374b2cbe009f5f33d4a32d2a65",
+     "msg": "엔진 sync: 거리 소품 안 보이는 면 빼기(랄프 #16), 옷장 키보드 초점 복원(다른 스레드)",
+     "date": "2026-12-05T21:52:09Z"
     }
    ],
-   "week": 163,
+   "week": 173,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:51:42Z",
-    "url": "https://github.com/yj-yu/hanbat-rpg/actions/runs/47532852027",
-    "revision": "829203dd25b08c211109bc09b3718e9c7b361758"
+    "date": "2026-12-06T00:49:44Z",
+    "url": "https://github.com/yj-yu/hanbat-rpg/actions/runs/47589798693",
+    "revision": "56b0b5dc023aadc3acb108d8d061db967f4326b5"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:07.288Z",
+   "checkedAt": "2026-12-06T00:59:37.878Z",
    "collectionState": "complete"
   },
   "yj-yu/yongam-rpg": {
@@ -3509,7 +3509,7 @@
     "revision": "621716f0c6d7dbacfa7c84d5882b9e5333799f53"
    },
    "contributors": 2,
-   "checkedAt": "2026-12-05T15:26:07.757Z",
+   "checkedAt": "2026-12-06T00:59:37.951Z",
    "collectionState": "complete"
   },
   "yj-yu/univ-rpg": {
@@ -3520,46 +3520,46 @@
    "forks": 0,
    "watchers": 0,
    "issues": 1,
-   "size": 15214,
-   "pushed": "2026-12-05T14:56:26Z",
+   "size": 15476,
+   "pushed": "2026-12-05T23:53:26Z",
    "created": "2026-12-03T06:02:23Z",
    "lang": "JavaScript",
    "license": null,
    "topics": [],
    "homepage": null,
-   "commits": 92,
+   "commits": 103,
    "last": {
-    "sha": "15feb95125148711ae705fe4c8a267cdc219043d",
-    "msg": "여행 목록 배포 성공과 실제 산출물 검증 기록",
-    "date": "2026-12-05T14:56:26Z"
+    "sha": "133a949af8d8158c841aa972a5db56523a96ccdc",
+    "msg": "목록 재시도 수정판 배포 검증 기록",
+    "date": "2026-12-05T23:53:26Z"
    },
    "recent": [
     {
-     "sha": "15feb95125148711ae705fe4c8a267cdc219043d",
-     "msg": "여행 목록 배포 성공과 실제 산출물 검증 기록",
-     "date": "2026-12-05T14:56:26Z"
+     "sha": "133a949af8d8158c841aa972a5db56523a96ccdc",
+     "msg": "목록 재시도 수정판 배포 검증 기록",
+     "date": "2026-12-05T23:53:26Z"
     },
     {
-     "sha": "34678447324a027e25011a8d3f6f3a2d204b687c",
-     "msg": "여행 목록 저장 복구 및 탭 간 동기화 안정화",
-     "date": "2026-12-05T13:51:47Z"
+     "sha": "fd3b5048081edd75b585174dd32114c8909d21ca",
+     "msg": "여행 목록 재시도 실패 경고를 유지",
+     "date": "2026-12-05T22:55:44Z"
     },
     {
-     "sha": "bf8659f0c8d8f44e8eefd3e788ecb77c71389e8a",
-     "msg": "실제 배포 캡처와 포스텍 회귀 복구 확인 기록",
-     "date": "2026-12-05T12:52:01Z"
+     "sha": "0f535a5159f0c1c012b32e95458e3b572fdef8e8",
+     "msg": "부분 로딩 수정판 배포와 캐릭터 검증 상태 기록",
+     "date": "2026-12-05T21:48:25Z"
     }
    ],
-   "week": 92,
+   "week": 103,
    "deploy": {
     "status": "completed",
     "conclusion": "success",
-    "date": "2026-12-05T14:57:31Z",
-    "url": "https://github.com/yj-yu/univ-rpg/actions/runs/47533321719",
-    "revision": "15feb95125148711ae705fe4c8a267cdc219043d"
+    "date": "2026-12-05T23:54:32Z",
+    "url": "https://github.com/yj-yu/univ-rpg/actions/runs/47584814491",
+    "revision": "133a949af8d8158c841aa972a5db56523a96ccdc"
    },
    "contributors": 3,
-   "checkedAt": "2026-12-05T15:26:08.213Z",
+   "checkedAt": "2026-12-06T00:59:38.434Z",
    "collectionState": "complete"
   }
  },

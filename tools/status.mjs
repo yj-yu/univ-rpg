@@ -7,7 +7,7 @@ const cfg = JSON.parse(fs.readFileSync(new URL("../games.json", import.meta.url)
 const worlds = JSON.parse(fs.readFileSync(new URL("../worlds.json", import.meta.url)));
 const targets = repositoryTargets(cfg, worlds);
 const generated = new Date().toISOString(), weekStart = weekStartKST(Date.parse(generated));
-const gh = createGitHubReader({token: process.env.GITHUB_TOKEN});
+const gh = createGitHubReader({token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN});
 const rows = await mapLimited(targets, 3, async target => {
   const row = await collectRepository(target, gh, weekStart);
   console.log(target.key, row.collectionState);
