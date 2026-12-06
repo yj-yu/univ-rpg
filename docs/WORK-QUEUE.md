@@ -1,12 +1,12 @@
 # ETAVERSE 현재 작업 큐
 
-갱신 기준: 2026-12-06. 장기 이력은 각 저장소 HANDOFF.md/Git history. 아래는 진행 우선순위이며 자동화별 소유 범위를 바꾸지 않는다.
+갱신 기준: 2026-12-07. 장기 이력은 각 저장소 HANDOFF.md/Git history. 아래는 진행 우선순위이며 자동화별 소유 범위를 바꾸지 않는다.
 
 | ID | 우선 | 상태 | 대상 | 다음 작업 |
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
-| RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST 최신 배포 smoke 실패의 fixture 수정 후 재검증 대기. MMU 이전 QA PASS, 최신 SHA의 점프/승하차 등 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 창원대 QA/Pages 통과, 이전 목록 기준 15/30 안정화 및 브라우저 QA 통과 추정. KAIST 배포 게이트 재검증 후 잔여 15개 및 WORLD 호환 적용. |
+| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST fixture 수정 후 Pages/avatar smoke 재검증 성공. MMU 이전 QA PASS, 최신 SHA의 점프/승하차 및 실제 외관 검증 필요. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 30개 main 전수 재조회 및 한밭대 이식으로 16/30 avatar 안정화 blob 적용 확인, 15/30 이전 QA 통과 집계. 한밭대 QA/Pages 확인 후 잔여 14개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -113,3 +113,9 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - 창원대 main 1b80d7c4 [QA 47671335091](https://github.com/yj-yu/changwon-rpg/actions/runs/47671335091) 서버 회귀, 실제 Chromium PC/mobile avatar/wardrobe, 키보드/터치 승하차, artifact 업로드 단계 success 확인. [Pages 47671335077](https://github.com/yj-yu/changwon-rpg/actions/runs/47671335077) build/deploy success. 이전 인벤토리 기준 15/30 이식 및 브라우저 QA 통과 추정, 잔여 15곳. 전체 재조회는 도구 호출 한도로 미완료.
 - KAIST main 2a4e3fca [Pages 47672634826](https://github.com/yj-yu/kaist-rpg/actions/runs/47672634826) 실제 avatar smoke gate failure, deploy skipped; QUACKIST 47672634861 success. 기존 마지막 확인 정상 Pages 47666042714. HANDOFF/CLAUDE/ACTIVE-WORK 및 열린 PR 0 확인. 새 주 버튼 필터와 기존 checkStickCaptureFailure 모의 이벤트의 button 누락으로 null !== 2 실패 재현. 실제 player.js에 맞게 모의 이벤트에 button:0 한 속성 추가, 기존 단언 전부 보존, 수정 fixture 19개 및 기존 차량 입력 40개 단언과 JS 문법 통과. [main e4f2af69](https://github.com/yj-yu/kaist-rpg/commit/e4f2af69ac80396d8648cac1e7d3f01296109491) 정상 반영, compare ahead 1/behind 0, tests/avatar-browser.js 1줄만 변경. [새 Pages 47677323237](https://github.com/yj-yu/kaist-rpg/actions/runs/47677323237) 대기 확인; 브라우저 재검증 전 완료 판정 금지. 다른 작업의 게임/콘텐츠/그래픽 코드 미변경.
 - MMU main 14b1181b avatar blob 8edd23a5, Pages 47644454166 success, 이전 SHA QA 47614480535 실제 avatar/wardrobe 및 승하차 success 단계 확인. 공용 템플릿 c908a7b7 shared rig 47655496714 success, Pages skipped. WORLD aa55e74b push workflow 없음. 이번 회차 KAIST 실패 우선으로 다른 게임 이식 보류. 실제 화면 직접 열람, 실기기 FPS, 두 클라이언트 실접속, 점프/주행 결합, WORLD 호환 미검증. 다음: KAIST 새 Pages smoke 결과 확인 후 잔여 대학 확산 또는 실패 원인 진단.
+
+
+## 2026-12-07 RIG-004 / RIG-005 — KAIST 재검증 및 한밭대 이식
+- KAIST fixture 수정 [Pages 47677323237](https://github.com/yj-yu/kaist-rpg/actions/runs/47677323237) build/deploy success, 최신 main ee34d231 [Pages 47679070915](https://github.com/yj-yu/kaist-rpg/actions/runs/47679070915) actual browser smoke 및 build/deploy 단계 success, 통합 QA 47679070868 success. MMU main 14b1181b [Pages 47644454166](https://github.com/yj-yu/mmu-rpg/actions/runs/47644454166) success, 최신 SHA의 독립 avatar QA는 미확인. KAIST/MMU 열린 PR 0. 공용 템플릿 c908a7b7 shared rig QA success, WORLD aa55e74b push workflow 없음.
+- 30개 공용 대학 main의 campus-avatar.js 전수 재조회: 이식 전 15개 최신 blob 8edd23a5(mmu, kyungpook, pnu, chonnam, kangwon, gknu, gnu, kongju, kumoh, pknu, seoultech, UOS, unist, gist, changwon), 15개 이전 blob 1d8a391e. 한밭대 기준 952d043e, 열린 PR 0, 이전 Pages 47628729157 success. GIST 이식 전 tree와 494개 blob 동일, 관련 변경 6개 기존 상태 일치, 창원대와 index script 목록/순서 121개 동일. 시작(-300,-70)에서 명시 주차 좌표(-250.7,26.8) 직선 약 108.6m, 실제 접근은 미확인. 검증된 창원대의 6개 blob만 새 tree에 이식하고 전체 diff 6개 및 SHA 일치 검증, compare ahead 1/behind 0, force 없이 [main abd48fab](https://github.com/yj-yu/hanbat-rpg/commit/abd48fab8539a45ec689d048c563b369e8cb6ebb) 반영 및 head 확인. 학교 데이터, 기존 tests/gta.js 및 workflow 보존.
+- 한밭대 [QA 47683705755](https://github.com/yj-yu/hanbat-rpg/actions/runs/47683705755), [Pages 47683705766](https://github.com/yj-yu/hanbat-rpg/actions/runs/47683705766) queued, [차량 회귀 47683705822](https://github.com/yj-yu/hanbat-rpg/actions/runs/47683705822) in progress. 대상 실제 검증 성공 전 완료 판정 금지. 신규 로컬 테스트는 GitHub DNS 제한으로 실행 못함. 16/30 안정화 blob 확인, 이전 브라우저 QA 통과 집계 15/30. 미적용 14개: kunsan, dgist, mokpo, sunchon, inu, jbnu, jejunu, chungnam, cbnu, hknu, knue, ut, knsu, kmou. 다음 한밭대 QA/Pages 확인 후 확대. 실제 화면 직접 열람/실기기 FPS/두 클라이언트 실접속/주행·점프 결합 및 WORLD 호환 미완료.
