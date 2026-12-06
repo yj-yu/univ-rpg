@@ -5,8 +5,8 @@
 | ID | 우선 | 상태 | 대상 | 다음 작업 |
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
-| RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST PC/모바일 브라우저 PASS. MMU 실제 로딩/점프/승하차 및 배포 검증. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | MMU 포함 13개 공용 대학 PC/모바일 QA PASS 추정. GIST PC 승차 전 정문 카드 QA 경합 수정 및 재검증 필요. 최신 안정화 avatar blob 14/30(직전 인벤토리), 잔여 16개 및 WORLD 호환 적용. |
+| RIG-005 | P0 | verify | KAIST / MMU RPG | 모듈형 스켈레탈 부품 및 옷장, KAIST 최신 배포 smoke 실패의 fixture 수정 후 재검증 대기. MMU 이전 QA PASS, 최신 SHA의 점프/승하차 등 검증 필요. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 창원대 QA/Pages 통과, 이전 목록 기준 15/30 안정화 및 브라우저 QA 통과 추정. KAIST 배포 게이트 재검증 후 잔여 15개 및 WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -107,3 +107,9 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - GIST main 1f5207bd [QA 47665231842](https://github.com/yj-yu/gist-rpg/actions/runs/47665231842) 서버 회귀, 실제 PC/mobile avatar/wardrobe 및 E/터치 승하차, artifact 업로드 모두 success. [Pages 47665231775](https://github.com/yj-yu/gist-rpg/actions/runs/47665231775) success. KAIST 최신 602e3de4 [Pages 47666042714](https://github.com/yj-yu/kaist-rpg/actions/runs/47666042714) 실제 avatar smoke 및 deploy success, 통합 QA 47666042753 success. MMU main 14b1181b avatar blob 8edd23a5, Pages 47644454166 success, 실제 QA는 이전 SHA.
 - 창원대 기준 402822dc, 열린 PR 0, 이전 Pages 47623847622 success. GIST 이식 전 tree와 494개 blob 동일, 변경 6개 경로 기존 상태 일치 및 index script 목록/순서 동일. GIST 검증판 6개 파일만 동일 blob SHA 및 전체 tree diff 확인 후 정상 fast-forward [main 1b80d7c4](https://github.com/yj-yu/changwon-rpg/commit/1b80d7c4077cee712edbb33aee0681e8f9f4c9bb). [QA 47671335091](https://github.com/yj-yu/changwon-rpg/actions/runs/47671335091) 대기, 새 Pages 결과 미확인. 학교 데이터 및 기존 워크플로 보존. 대상 학교 실제 테스트 신규 통과 전 완료 처리 금지.
 - 이전 전체 목록 및 신규 변경 기준 15/30 적용, 14/30 브라우저 통과 추정. 전체 재조회 도구 호출 한도로 미완료. 실제 화면 직접 열람, 실기기 FPS, 실서버 두 클라이언트, 주행/점프 결합 및 WORLD 호환 미검증. 다음: 창원대 QA/Pages 결과 확인, 실패 시 원인 해결 우선, 통과 후 잔여 15개 대학 안전한 이식.
+
+
+## 2026-12-07 RIG-005 / RIG-004 — KAIST 배포 게이트 회귀 수정, 창원대 검증
+- 창원대 main 1b80d7c4 [QA 47671335091](https://github.com/yj-yu/changwon-rpg/actions/runs/47671335091) 서버 회귀, 실제 Chromium PC/mobile avatar/wardrobe, 키보드/터치 승하차, artifact 업로드 단계 success 확인. [Pages 47671335077](https://github.com/yj-yu/changwon-rpg/actions/runs/47671335077) build/deploy success. 이전 인벤토리 기준 15/30 이식 및 브라우저 QA 통과 추정, 잔여 15곳. 전체 재조회는 도구 호출 한도로 미완료.
+- KAIST main 2a4e3fca [Pages 47672634826](https://github.com/yj-yu/kaist-rpg/actions/runs/47672634826) 실제 avatar smoke gate failure, deploy skipped; QUACKIST 47672634861 success. 기존 마지막 확인 정상 Pages 47666042714. HANDOFF/CLAUDE/ACTIVE-WORK 및 열린 PR 0 확인. 새 주 버튼 필터와 기존 checkStickCaptureFailure 모의 이벤트의 button 누락으로 null !== 2 실패 재현. 실제 player.js에 맞게 모의 이벤트에 button:0 한 속성 추가, 기존 단언 전부 보존, 수정 fixture 19개 및 기존 차량 입력 40개 단언과 JS 문법 통과. [main e4f2af69](https://github.com/yj-yu/kaist-rpg/commit/e4f2af69ac80396d8648cac1e7d3f01296109491) 정상 반영, compare ahead 1/behind 0, tests/avatar-browser.js 1줄만 변경. [새 Pages 47677323237](https://github.com/yj-yu/kaist-rpg/actions/runs/47677323237) 대기 확인; 브라우저 재검증 전 완료 판정 금지. 다른 작업의 게임/콘텐츠/그래픽 코드 미변경.
+- MMU main 14b1181b avatar blob 8edd23a5, Pages 47644454166 success, 이전 SHA QA 47614480535 실제 avatar/wardrobe 및 승하차 success 단계 확인. 공용 템플릿 c908a7b7 shared rig 47655496714 success, Pages skipped. WORLD aa55e74b push workflow 없음. 이번 회차 KAIST 실패 우선으로 다른 게임 이식 보류. 실제 화면 직접 열람, 실기기 FPS, 두 클라이언트 실접속, 점프/주행 결합, WORLD 호환 미검증. 다음: KAIST 새 Pages smoke 결과 확인 후 잔여 대학 확산 또는 실패 원인 진단.
