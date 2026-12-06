@@ -257,3 +257,13 @@ English: The manual Playwright smoke test now fails on document overflow in both
 
 ## 2026-12-06 PHOTO-001 사진 목록 요청 시간 제한
 Pages #140의 실제 배포 JS로 응답이 멈춘 사진 목록이 13초 후에도 로딩 상태이며 재시도할 수 없는 것을 격리 Chromium에서 재현했다. 목록 읽기와 본문 파싱에 12초 AbortController 제한을 두고 타이머를 정리한다. 기존 실패 안내, 재시도, 세계 필터, 페이지 커서와 이전 카드 보존을 재사용한다. 업로드, 삭제, 신고 요청 및 서버 규격은 변경하지 않는다. 수정 Node 6조건 및 JS 문법 검사, 모바일 영어 최초 요청과 데스크톱 한국어 추가 페이지의 모의 네트워크/시계 Chromium 재시도 성공. 이전 정상 Pages #140의 15 JS 구문 및 70개 캡처 디코딩도 통과. 실제 URL 탐색 및 공개 API는 환경 제한으로 미검증이며 새 Pages는 별도 확인. English: bounded photo list reads to 12 seconds, with timer cleanup and existing bilingual retry UI; controlled Chromium verified timeout and pagination recovery without publishing photos. Live origin, server and deployment still need verification.
+
+## 서울 관악구 도시 연결 (2026-12-06)
+
+- 독립 저장소: [yj-yu/city](https://github.com/yj-yu/city), 검토 및 푸시된 SHA `53b82f3335800b04814f8a404b227b5b17b1d461`.
+- `worlds.json`: ID `gwanak-city`, `city`, `real-place`, `preview`, 검토 결정 `partial`. 새 세계는 용암동과 함께 2개다. 추천 상태로 승격하지 않는다.
+- [Pages 실행 47614166164](https://github.com/yj-yu/city/actions/runs/47614166164)가 위 SHA로 성공했다. 공개 주소에서 데스크톱 Chrome WebGL로 로딩, W 걷기, F 운전, G 비행을 확인했다. 기록 시각은 `2026-12-06T05:41:16Z`다. 모바일과 저사양 기기는 미확인이다.
+- `screenshots/gwanak-city-walk.jpg`, `screenshots/gwanak-city-overview.jpg`는 공개 배포본을 플레이하며 찍은 화면이고, 출처를 같은 SHA의 `docs/images`로 고정했다.
+- 상세는 [docs/GWANAK-CITY-REVIEW.md](docs/GWANAK-CITY-REVIEW.md). 기존 캠퍼스와 용암동 항목, 저장 계약은 바꾸지 않았다.
+
+English: Gwanak-gu (`gwanak-city`) is listed as a second independent city preview, pinned to `53b82f3335800b04814f8a404b227b5b17b1d461` with a partial review. Pages run 47614166164 succeeded for that SHA and desktop WebGL play on the public URL confirmed loading, walking, driving and flying. Mobile and low-end devices are unverified.

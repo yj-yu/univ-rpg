@@ -20,6 +20,12 @@
 
 목록에는 검토 소스 `7d263a483567db835ee7a28bc2ae0bcc76bbed30`를 `preview`, 검토 결정 `partial`로 등록했다. 최종 로컬 CPU 원근 장면의 보행과 모바일 조작을 확인했고 실제 캡처 두 장을 같은 SHA에 고정했다. 이 SHA의 [Pages 실행 47298573807](https://github.com/yj-yu/yongam-rpg/actions/runs/47298573807) 성공을 확인했다. 공개 주소 [용암동](https://yj-yu.github.io/yongam-rpg/)에서 기본 원근 장면, 103동 검색 및 이동, Q 회전과 W 이동을 CPU 렌더러로 확인했다. 실제 WebGL 장치의 렌더링 검증과 허브 자체의 공개 반영은 별도다. 이후 소스가 바뀌면 새 버전의 배포와 실행을 다시 대조한다.
 
+### 서울 관악구 연결 기준
+
+관악구는 행정구 전체를 실제 지도와 고도, 건물 바닥 자료로 세운 도시(`city`) 사례다. 구현 저장소는 `yj-yu/city`로 분리했고, 서울대 관악캠퍼스 안은 같은 저작자의 gwanak-rpg 장면을 실제 자리에 놓았다. [관악구 검토 기록](GWANAK-CITY-REVIEW.md)은 자료 범위, 로드뷰 대조와 공개 배포 확인을 구분한다.
+
+목록에는 검토 소스 `53b82f3335800b04814f8a404b227b5b17b1d461`를 `preview`, 검토 결정 `partial`로 등록했다. 이 SHA의 [Pages 실행 47614166164](https://github.com/yj-yu/city/actions/runs/47614166164) 성공을 확인했고, 공개 주소 [관악구](https://yj-yu.github.io/city/)에서 데스크톱 WebGL로 걷기, 운전, 비행 전환을 확인했다. 건물 높이는 대부분 추정이고 일부 골목은 건물 자료가 모자라며, 모바일 조작은 없다.
+
 ## 파일별 역할
 
 | 파일 | 역할 |
@@ -121,3 +127,5 @@ Maintainers verify location and source rights, inspect the actual virtual place,
 The catalog accepts preview, published and archived states. Deployment observations remain separate. Existing campus coordinates are inherited without inventing new reference evidence or full source hashes. Images retain their verified sources and gameplay-versus-render labels. Save namespaces and the existing campus passport are preserved.
 
 `EtaverseCatalog.create(games, worlds, status)` provides the normalized directory. Invalid metadata fails closed; a UI may show an error and fall back to existing campuses. Run `node tests/catalog.test.cjs`, then verify the browser experience and actual deployment separately. `world.schema.json` is a distinct interchange proposal and cannot grant admission to this directory.
+
+Gwanak-gu, Seoul is a city world that rebuilds the whole district from mapped roads, building footprints and elevation in the independent repository `yj-yu/city`, with the SNU campus scene placed from the same author's gwanak-rpg. The catalog includes a `preview` / `partial` entry pinned to `53b82f3335800b04814f8a404b227b5b17b1d461`. [Pages run 47614166164](https://github.com/yj-yu/city/actions/runs/47614166164) succeeded for that source, and the reviewer played `https://yj-yu.github.io/city/` on desktop WebGL, checking walking, driving and flying. Most building heights are estimated, some alleys lack footprints and there are no touch controls. See the [Gwanak-gu review record](GWANAK-CITY-REVIEW.md).

@@ -99,6 +99,101 @@
         }
       ],
       "color": "#315b49"
+    },
+    {
+      "id": "gwanak-city",
+      "kind": "city",
+      "basis": "real-place",
+      "geography": {
+        "placeName": {
+          "ko": "서울특별시 관악구",
+          "en": "Gwanak-gu, Seoul, South Korea"
+        },
+        "latitude": 37.4784,
+        "longitude": 126.9516,
+        "referenceUrls": [
+          "https://www.openstreetmap.org/#map=13/37.4650/126.9435",
+          "https://www.openstreetmap.org/relation/2414778",
+          "https://www.gwanak.go.kr/"
+        ]
+      },
+      "title": {
+        "ko": "서울 관악구",
+        "en": "Gwanak-gu, Seoul"
+      },
+      "short": {
+        "ko": "관악구",
+        "en": "Gwanak-gu"
+      },
+      "location": {
+        "ko": "서울, 대한민국",
+        "en": "Seoul, South Korea"
+      },
+      "summary": {
+        "ko": "신림역과 서울대입구역 사거리부터 녹두거리, 관악산과 서울대 캠퍼스까지 관악구 전체를 걷고, 차를 몰고, 날아 봅니다. 실제 지도의 길 7,900여 개와 건물 바닥 3만 2천여 채, 고도 자료로 세웠습니다. 건물 높이는 대부분 추정이고, 일부 골목은 건물 자료가 실제보다 적은 미리 보기입니다.",
+        "en": "Walk, drive or fly across all of Gwanak-gu, from the Sillim and Seoul Nat’l Univ. station crossings to Nokdu Street, Gwanaksan and the SNU campus. Built from about 7,900 mapped roads, 32,000 building footprints and elevation data. Most building heights are estimated and some alleys have fewer footprints than reality, so this is a preview."
+      },
+      "stage": "preview",
+      "gameModes": [
+        "exploration"
+      ],
+      "entry": {
+        "url": "https://yj-yu.github.io/city/"
+      },
+      "source": {
+        "repository": "https://github.com/yj-yu/city",
+        "revision": "53b82f3335800b04814f8a404b227b5b17b1d461",
+        "integration": "external-link",
+        "license": {
+          "identifier": "MIT (code/docs); ODbL-1.0 (OSM, Overture map data)",
+          "termsUrl": "https://github.com/yj-yu/city/blob/53b82f3335800b04814f8a404b227b5b17b1d461/LICENSE"
+        }
+      },
+      "review": {
+        "decision": "partial",
+        "checkedAt": "2026-12-06T05:41:16Z",
+        "evidence": [
+          "https://github.com/yj-yu/city/commit/53b82f3335800b04814f8a404b227b5b17b1d461",
+          "https://github.com/yj-yu/city/blob/53b82f3335800b04814f8a404b227b5b17b1d461/README.md",
+          "https://github.com/yj-yu/city/blob/53b82f3335800b04814f8a404b227b5b17b1d461/audit/streetview.md",
+          "https://github.com/yj-yu/city/blob/53b82f3335800b04814f8a404b227b5b17b1d461/audit/conflicts.json",
+          "https://github.com/yj-yu/city/blob/53b82f3335800b04814f8a404b227b5b17b1d461/LICENSE"
+        ]
+      },
+      "deployment": {
+        "state": "success",
+        "evidenceUrl": "https://github.com/yj-yu/city/actions/runs/47614166164",
+        "checkedAt": "2026-12-06T05:41:16Z",
+        "revision": "53b82f3335800b04814f8a404b227b5b17b1d461"
+      },
+      "capabilities": {
+        "multiplayer": false,
+        "editor": false,
+        "passport": false,
+        "saveExport": false
+      },
+      "save": {
+        "namespace": "etaverse.gwanak-city.v1",
+        "version": 1,
+        "migrationPolicy": "preserve-existing"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/gwanak-city-walk.jpg",
+          "source": "https://github.com/yj-yu/city/blob/53b82f3335800b04814f8a404b227b5b17b1d461/docs/images/sillim-walk.jpg",
+          "ko": "신림역 사거리에서 걷는 화면. 공개 배포본에서 직접 플레이하며 찍었습니다.",
+          "en": "Walking at the Sillim Station crossing, captured while playing the public deployment.",
+          "kind": "gameplay"
+        },
+        {
+          "src": "screenshots/gwanak-city-overview.jpg",
+          "source": "https://github.com/yj-yu/city/blob/53b82f3335800b04814f8a404b227b5b17b1d461/docs/images/gwanak-overview.jpg",
+          "ko": "관악산역 위에서 서울대 캠퍼스와 관악산 쪽을 내려다본 비행 화면. 공개 배포본 캡처입니다.",
+          "en": "Flying above Gwanaksan Station toward the SNU campus and Gwanaksan, captured from the public deployment.",
+          "kind": "gameplay"
+        }
+      ],
+      "color": "#3f5f8a"
     }
   ]
 }
