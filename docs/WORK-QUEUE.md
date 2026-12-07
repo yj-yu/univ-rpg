@@ -5,8 +5,8 @@
 | ID | 우선 | 상태 | 대상 | 다음 작업 |
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
-| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 최신 d7528ee9 Pages/avatar smoke 성공. MMU 이전 QA PASS 이후 변경은 문서/사실 데이터뿐이나 최신 SHA의 실제 외관 및 점프/주행 결합 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이전 전수 인벤토리+충남대 최신 blob 확인 기준 20/30 적용, 20/30 누적 QA 통과. 잔여 10개 재조회 및 WORLD 호환 적용. |
+| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 최신 c3121607 Pages/avatar smoke 성공. MMU 이전 QA PASS 이후 변경은 문서/사실 데이터뿐이나 최신 SHA의 실제 외관 및 점프/주행 결합 검증 필요. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이번 전수 인벤토리 기준 21/30 적용, 20/30 누적 QA 통과. 전북대 자체 QA 및 잔여 9개/WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -140,3 +140,8 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 ## 2026-12-07 RIG-004 / RIG-005 — 충남대 검증 및 누락 체크포인트 복구
 - 충남대 [main 95bce47b](https://github.com/yj-yu/chungnam-rpg/commit/95bce47baffa7a0b7debb9a569afc492d0f9b429) 이식판 [QA 47708101851](https://github.com/yj-yu/chungnam-rpg/actions/runs/47708101851) 실제 Chromium avatar/wardrobe, keyboard/touch boarding, bundled server regression 및 artifact 업로드 모두 success, [Pages 47708101832](https://github.com/yj-yu/chungnam-rpg/actions/runs/47708101832) success. 최신 main 3c866ffe [Pages 47710474672](https://github.com/yj-yu/chungnam-rpg/actions/runs/47710474672) success, 이식판 이후 compare ahead 1/behind 0, 변경은 ACTIVE-WORK.md, campus.json, content/lore.json, content/roles.json, tools/site.json뿐. 최신 main의 avatar blob 8edd23a5 동일. 최신 지도/콘텐츠 변경 후 별도 브라우저 QA는 미확인. 충북대 QA 47701423906 및 Pages 47701424051 success.
 - KAIST 최신 cfaeee89 [Pages 47709359421](https://github.com/yj-yu/kaist-rpg/actions/runs/47709359421) 실제 avatar smoke 및 cache version stamping, deploy 단계 success, avatar blob b30a0506. MMU main 14b1181b avatar blob 8edd23a5, Pages 47644454166 success; 이전 실제 브라우저 QA 47614480535 성공 단계 재확인. KAIST/MMU/충북대/충남대 열린 PR 0. 이전 인벤토리+충남대 blob 확인 기준 20/30 적용, 20/30 누적 QA 통과(최신 전체 SHA QA 아님). 미적용 후보 10개: kunsan, dgist, mokpo, sunchon, inu, jbnu, jejunu, hknu, ut, kmou. 이번 회차 호출 한도로 전수 재조회와 추가 이식 보류. 실제 화면 직접 열람, 실기기 FPS, 실서버 두 클라이언트, 점프/주행 결합, WORLD 및 애니메이션 시각 품질 미검증. 다음: 잔여 학교의 starter 접근 및 최신 원본 호환을 재확인한 후 소규모 이식.
+
+## 2026-12-07 RIG-004 / RIG-005 — 전북대 이식
+- KAIST 최신 main c3121607 [Pages 47715735872](https://github.com/yj-yu/kaist-rpg/actions/runs/47715735872) actual avatar browser smoke, cache stamping, build/deploy 모두 success. MMU main 14b1181b [Pages 47644454166](https://github.com/yj-yu/mmu-rpg/actions/runs/47644454166) success, 이전 독립 QA만 확인됨. 최신 실제 외관/실접속은 별도 검증 필요.
+- 전북대 기준 0006929c, 열린 PR 0, 이전 Pages 47623879983 success. 충남대 QA 47708101851의 모든 단계 success 재확인. 이식 전 tree 493개 blob 동일, 대상 6개 기존 상태 일치, index script 120개 순서 동일. 시작(-321,554) 150m 이내 도로 선분 108개(넓은 필터로 센 정적 기하 후보; 실제 차체/경사/충돌/문 조건 미확인). 충남대 검증판 6개 파일만 동일 blob SHA로 이식, 전체 tree diff 6개, compare ahead 1/behind 0 후 정상 fast-forward [main 135b880e](https://github.com/yj-yu/jbnu-rpg/commit/135b880ebb73342a6a8baf54bfa366bd0a58de68), head 확인. 학교 지도/콘텐츠/입력/저장/물리/기존 테스트 보존. [QA 47720156409](https://github.com/yj-yu/jbnu-rpg/actions/runs/47720156409), [Pages 47720156382](https://github.com/yj-yu/jbnu-rpg/actions/runs/47720156382) 최초 조회 진행 중, 별도 차량 회귀 47720156315 skipped. 자체 QA 및 배포 성공 판정 보류.
+- 공용 대학 30개 main campus-avatar.js 전수 재조회: 21개 최신 blob 8edd23a5(mmu, kyungpook, pnu, chonnam, kangwon, gknu, gnu, kongju, kumoh, pknu, seoultech, UOS, unist, gist, changwon, hanbat, knue, knsu, cbnu, chungnam, jbnu), 9개 이전 1d8a391e(kunsan, dgist, mokpo, sunchon, inu, jejunu, hknu, ut, kmou). 이전 누적 20/30 QA 통과 집계(최신 전체 SHA QA 아님). 로컬 GitHub/Pages DNS 조회 실패로 신규 로컬 테스트 및 직접 화면 확인 미실행. 실기기 FPS, 실서버 두 클라이언트, 주행/점프 결합, 애니메이션 시각 품질 및 WORLD 호환 미완료. 다음: 전북대 QA/Pages 확인 후 잔여 학교 소규모 확대 또는 실패 원인 수정.
