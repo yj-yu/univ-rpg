@@ -22,9 +22,27 @@ assert.match(labels.playableArt[1],/DEPLOY RECORD VERIFIED/);
 assert.notDeepEqual(labels.entryArt,labels.playableArt);
 assert.match(labels.entryArt[0],/배포 미확인/);
 assert.match(labels.entryArt[1],/UNVERIFIED/);
-const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");assert(platform.includes('play=entry.entryUrl'));assert(platform.includes('entry.deployment.state==="success"?"published":entry.deployment.state==="failed"?"deployFailed":entry.deployment.state==="pending"?"deployPending":"deployUnknown"'));assert(platform.includes('entryUrl:"https://yj-yu.github.io/army-rpg/"'));
+const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");assert(platform.includes('play=entry.entryUrl'));assert(platform.includes('entry.deployment.state==="success"?"historicalDeploy":entry.deployment.state==="failed"?"deployFailed":entry.deployment.state==="pending"?"deployPending":"deployUnknown"'));assert(platform.includes('entryUrl:"https://yj-yu.github.io/army-rpg/"'));
 
-assert.match(platform,/revision:"1ee3f403d05bf0fac147e46313893997a6b5a69a",source:\{\},deployment:\{state:"success",evidenceUrl:"https:\/\/github.com\/yj-yu\/army-rpg\/actions\/runs\/47383125312"\}/);
+// Render the actual curated cards, preserving entry links and disclosing historical evidence.
+{
+ const code=platform.slice(platform.indexOf("  const esc ="),platform.indexOf("  const primaryCategories"))+platform.slice(platform.indexOf("  const specialEntries="),platform.indexOf("  const allEntries="))+platform.split("\n").find(x=>x.includes("function specialCard("))+";return {specialEntries,specialCard};";
+ const render=new Function("document","saved","failedCaptures","illustration","localizedURL","bookmarkIcon",code);
+ const expected={"army-rpg":["e0c7b3a26404d97ae9ee95aa2da6ed142586dd91","47674052677"],"wild-rpg":["4eb4b622f40657870635e73d44e27bf059134215","47674131066"]};
+ for(const lang of ["ko","en"]){
+   const {specialEntries,specialCard}=render({documentElement:{lang}},new Set(),new Set(),()=>"<svg></svg>",v=>v,"");
+   assert.equal(specialEntries.length,2);
+   for(const entry of specialEntries){const [sha,run]=expected[entry.id];const card=specialCard(entry);
+     assert.equal(entry.revision,sha);assert.equal(entry.deployment.evidenceUrl,entry.sourceUrl+"/actions/runs/"+run);
+     assert(card.includes(entry.entryUrl)&&card.includes(entry.deployment.evidenceUrl)&&card.includes(sha.slice(0,12)));
+     assert(card.includes(lang==="ko"?"현재 접속 및 최신 배포는 미확인":"current access and latest deployment unverified"));
+     assert(card.includes(lang==="ko"?"이전 배포 확인":"Past deploy verified"));
+     assert(card.includes("2026")&&card.includes(lang==="ko"?"12월":"Dec"));
+     assert(card.includes("world-bookmark")&&card.includes(entry.art));
+   }
+ }
+ console.log("PASS curated world historical deployment evidence and bilingual entry cards");
+}
 
 const events=[],scene={dataset:{},dispatchEvent(event){events.push([event.type,event.bubbles]);}};
 for(const id of ["city","army","campus","wild","workshop","kaist"]){
