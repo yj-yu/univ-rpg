@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 최신 c3121607 Pages/avatar smoke 성공. MMU 이전 QA PASS 이후 변경은 문서/사실 데이터뿐이나 최신 SHA의 실제 외관 및 점프/주행 결합 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이전 전수 인벤토리 기준 21/30 적용, 전북대 수정판 검증 후 21/30 누적 QA 통과. 공용 원본의 승하차 카드 수정판 QA 확인 및 잔여 9개/WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이번 전수 인벤토리 기준 21/30 적용, 전북대 수정판 검증 후 21/30 누적 QA 통과. 공용 원본의 승하차 카드 수정판 QA 확인 및 잔여 9개/WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -159,4 +159,4 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 ## 2026-12-07 RIG-004 — 전북대 검증 성공 및 공용 원본 반영
 - 전북대 main 071c5588 [QA 47732968122](https://github.com/yj-yu/jbnu-rpg/actions/runs/47732968122) 실제 Chromium PC/mobile 스켈레탈 10개, attached/hidden=true, wardrobe persisted, E/터치 정차 하차 landed, blocked=false/occupied=false 및 서버 38/38 PASS 로그 확인. [Pages 47732968108](https://github.com/yj-yu/jbnu-rpg/actions/runs/47732968108) success. KAIST main 04aaf5a6 [Pages 47735604725](https://github.com/yj-yu/kaist-rpg/actions/runs/47735604725) 실제 avatar smoke 및 deploy success. MMU main 14b1181b Pages 47644454166 success, 최신 SHA의 실제 브라우저는 미확인. KAIST/MMU/전북대/대학 원본/WORLD 열린 PR 검색 0.
 - 공용 원본 main [1e68200f](https://github.com/yj-yu/univ-rpg-template/commit/1e68200f73bbd7533bf6df8ca3560efc29039881): 전북대에서 통과한 campus-tales.js 동일 blob 4058887a, 기존 vehicle-entry.yml에 변경 경로/실제 테스트용 복사/문법 검사 연결. 기존 검사 기준 유지; JS 구문, guard 모의 24개 통과, compare ahead 1/behind 0 및 2개 경로만 변경, force 없이 반영. 원본 신규 QA/Pages 미확인, 기존 workflow의 continue-on-error 설정 유지하므로 실제 단계와 로그를 별도로 확인해야 함. 학교별 데이터 및 타 학교 미변경.
-- 이전 전수 조사 21/30 적용, 전북대 추가 검증으로 21/30 누적 QA 통과(최신 전체 SHA의 QA 아님). 이번 전체 재조회는 호출 한도로 미완료. GitHub/Pages 로컬 DNS 조회 실패, 실제 화면 직접 열람, 실기기 FPS, 실제 멀티플레이, 주행/점프 및 WORLD 호환 미검증. 다음: 원본 새 차량 QA 단계 및 로그를 확인한 뒤 검증된 수정 확산, 잔여 9개 학교 starter 접근 및 호환 확인.
+- 이번 회차 후속 배치 조회로 공용 대학 30개 main campus-avatar.js 전수 확인 완료: 21개 blob 8edd23a5, 9개 이전 blob 1d8a391e(kunsan, dgist, mokpo, sunchon, inu, jejunu, hknu, ut, kmou). 전북대 추가 검증으로 21/30 누적 QA 통과(최신 전체 SHA의 QA 아님). KAIST 별도 blob b30a0506, MMU 8edd23a5. 원본 main head 1e68200f 재확인, [차량 QA 47740141148](https://github.com/yj-yu/univ-rpg-template/actions/runs/47740141148) 소스 복사/구문/브라우저 설치 success, 실제 E/터치 검사 진행 중, [Pages 47740140994](https://github.com/yj-yu/univ-rpg-template/actions/runs/47740140994) skipped(템플릿). GitHub/Pages 로컬 DNS 조회 실패, 실제 화면 직접 열람, 실기기 FPS, 실제 멀티플레이, 주행/점프 및 WORLD 호환 미검증. 다음: 원본 새 차량 QA 단계 및 로그를 확인한 뒤 검증된 수정 확산, 잔여 9개 학교 starter 접근 및 호환 확인.
