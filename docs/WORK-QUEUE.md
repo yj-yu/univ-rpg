@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 최신 67e2d51d Pages/avatar smoke 성공, MMU 1924232f 실제 avatar/승하차 QA 성공. 외관, 점프/주행 결합 및 실접속 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이번 전수 인벤토리 기준 25/30 적용 추정, 24/30 누적 QA 통과. 목포대 신규 브라우저 검증 및 잔여 5개/WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이번 전수 인벤토리 기준 25/30 적용, 24/30 누적 QA 통과. 목포대 신규 브라우저 검증 및 잔여 5개/WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -186,5 +186,5 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 
 ## 2026-12-07 RIG-004 / RIG-005 — DGIST 검증 및 목포대 시작 차량 개선
 - DGIST [QA 47769122749](https://github.com/yj-yu/dgist-rpg/actions/runs/47769122749) 서버 회귀, 실제 Chromium avatar/wardrobe, PC/mobile keyboard/touch boarding 및 artifact 단계 모두 success. KAIST [Pages 47771672984](https://github.com/yj-yu/kaist-rpg/actions/runs/47771672984) main 67e2d51d의 actual avatar smoke, cache stamp, build/deploy success; MMU [QA 47747170233](https://github.com/yj-yu/mmu-rpg/actions/runs/47747170233) 및 Pages 47747170341 success 재확인. KAIST/MMU/목포대 열린 PR 0.
-- 목포대 기준 6dd8c4eb, 이전 정상 Pages 47639444639. DGIST와 488개 동일 blob, index script 순서 동일, 97개 의존 경로 및 7개 패치의 기존 blob 일치. 시작(-480,233) 대비 고정 주차(-236,-150) 거리 454.12m. 고정 parked 항목만 제거하고 기존 가까운 도로 탐색 사용. 정적 도로 기하 후보 123개(최근접 약 9.7m, 실제 충돌/경사/문/차체 미확인). 나머지 교통 데이터 동일 JSON 확인. DGIST 실제 QA 통과 7개 파일 동일 SHA 및 교통 설정 1개만 [main df6fa958](https://github.com/yj-yu/mokpo-rpg/commit/df6fa95888e42edfc7b701e034b06dd5975f056a) 정상 fast-forward, compare ahead 1/behind 0 및 head 확인. 신규 Pages/자체 QA 미확인. 기존 콘텐츠/그래픽/테스트 기준 보존.
-- 30개 중 첫 20개 최신 blob 8edd23a5 재조회 완료; 나머지는 호출 제한으로 미완료. 이전 전수 집계와 목포대 새 tree 기준 25/30 적용 추정, 24/30 누적 QA 통과. 잔여 후보 sunchon, inu, hknu, ut, kmou. WORLD upstream/player.js 21472abe 유지. 직접 화면 열람, 실기기 FPS, 실서버 두 클라이언트, 점프/주행 시각 품질 및 WORLD 호환 미검증. 다음: 목포대 자체 QA/Pages 확인 후 실패 원인 우선 또는 잔여 대학 소규모 확대.
+- 목포대 기준 6dd8c4eb, 이전 정상 Pages 47639444639. DGIST와 488개 동일 blob, index script 순서 동일, 97개 의존 경로 및 7개 패치의 기존 blob 일치. 시작(-480,233) 대비 고정 주차(-236,-150) 거리 454.12m. 고정 parked 항목만 제거하고 기존 가까운 도로 탐색 사용. 정적 도로 기하 후보 123개(최근접 약 9.7m, 실제 충돌/경사/문/차체 미확인). 나머지 교통 데이터 동일 JSON 확인. DGIST 실제 QA 통과 7개 파일 동일 SHA 및 교통 설정 1개만 [main df6fa958](https://github.com/yj-yu/mokpo-rpg/commit/df6fa95888e42edfc7b701e034b06dd5975f056a) 정상 fast-forward, compare ahead 1/behind 0 및 head 확인. [Pages 47777619178](https://github.com/yj-yu/mokpo-rpg/actions/runs/47777619178) build/deploy success; [QA 47777619117](https://github.com/yj-yu/mokpo-rpg/actions/runs/47777619117) server regression success, avatar 진행 중, 승하차 대기. 기존 콘텐츠/그래픽/테스트 기준 보존.
+- 후속 조회로 30개 전수 main avatar blob 확인: 25개 8edd23a5, 5개 1d8a391e(sunchon, inu, hknu, ut, kmou). 24/30 누적 QA 통과(최신 전체 SHA의 QA와 구분). WORLD upstream/player.js 21472abe 유지. 직접 화면 열람, 실기기 FPS, 실서버 두 클라이언트, 점프/주행 시각 품질 및 WORLD 호환 미검증. 다음: 목포대 자체 QA/Pages 확인 후 실패 원인 우선 또는 잔여 대학 소규모 확대.
