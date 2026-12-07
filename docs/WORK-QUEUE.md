@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
 | RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 최신 c3121607 Pages/avatar smoke 성공. MMU 이전 QA PASS 이후 변경은 문서/사실 데이터뿐이나 최신 SHA의 실제 외관 및 점프/주행 결합 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이번 전수 인벤토리 기준 21/30 적용, 전북대 수정판 검증 후 21/30 누적 QA 통과. 공용 원본의 승하차 카드 수정판 QA 확인 및 잔여 9개/WORLD 호환 적용. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 이번 전수 인벤토리 기준 22/30 적용(이전 전수+제주대 반영), 21/30 누적 QA 통과. 공용 원본의 승하차 카드 수정판 QA 확인 및 잔여 8개/WORLD 호환 적용. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -165,3 +165,9 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - 공용 원본 1e68200f [차량 QA 47740141148](https://github.com/yj-yu/univ-rpg-template/actions/runs/47740141148): 실제 Chromium PC E/모바일 터치 승하차 단계와 로그 PASS 확인(정차 하차 landed, blocked=false, occupied=false). continue-on-error와 별개로 실제 단계 success 확인. 템플릿 Pages는 skipped. KAIST 최신 b11c20e1 [Pages 47741829983](https://github.com/yj-yu/kaist-rpg/actions/runs/47741829983) 실제 avatar smoke, cache stamping 및 deploy success. MMU/KAIST/전북대/대학 원본 열린 PR 0.
 - MMU 기준 14b1181b, 이전 정상 Pages 47644454166. 기존 campus-tales.js blob 4e4f1b1d에서 정확히 검증된 원본 수정으로 변환되는 것을 확인, vehicles.js active/transition getter 확인. 원본과 동일 blob 4058887a 및 MMU 자체 avatar QA workflow push.paths에 campus-tales.js만 추가. compare ahead 1/behind 0, 두 경로만 변경, force 없이 정상 main [1924232f](https://github.com/yj-yu/mmu-rpg/commit/1924232fab2af2a336d9cec6e262f416837946ad), head 및 blob 확인. 학교 콘텐츠/지도/차량/캐릭터/저장 코드 보존. [MMU QA 47747170233](https://github.com/yj-yu/mmu-rpg/actions/runs/47747170233), [Pages 47747170341](https://github.com/yj-yu/mmu-rpg/actions/runs/47747170341) 최초 조회 queued. 실제 MMU 신규 브라우저 결과 전에는 통과 판정하지 않음.
 - 후속 10개씩 배치 조회로 공용 대학 30개 main campus-avatar.js 전수 확인: 21개 8edd23a5, 9개 1d8a391e(kunsan, dgist, mokpo, sunchon, inu, jejunu, hknu, ut, kmou). 21/30 안정화 적용 및 21/30 이전 누적 QA 유지(최신 전체 SHA 검증과 구분). MMU 신규 Pages 47747170341 build/deploy success, QA 47747170233 브라우저 설치 진행 중. 로컬 GitHub/Pages DNS 조회 실패. 새 로컬 브라우저/실기기 FPS/멀티 실접속/점프·주행 및 시각 품질/WORLD 호환 미검증. 다음: MMU 최신 QA 및 Pages 단계 확인, 실패 원인 해결 또는 남은 학교 호환 확인 후 소규모 이식.
+
+
+## 2026-12-07 RIG-004 / RIG-005 — MMU 재검증 및 제주대 이식
+- MMU main 1924232f [QA 47747170233](https://github.com/yj-yu/mmu-rpg/actions/runs/47747170233) 실제 Chromium avatar/wardrobe 및 keyboard/touch boarding, artifact 업로드 단계 모두 success 확인. [Pages 47747170341](https://github.com/yj-yu/mmu-rpg/actions/runs/47747170341) 이전 회차 success. KAIST 최신 70a0d7e7 [Pages 47748632529](https://github.com/yj-yu/kaist-rpg/actions/runs/47748632529) 실제 avatar smoke, cache stamp, build/deploy 단계 success. KAIST/MMU/원본/WORLD/제주대 열린 PR 0.
+- 제주대 기준 c65d7b8f, 이전 Pages 47697805063 success. 전북대 이식 전 tree와 493개 blob 동일, 7개 이식 대상의 기존 SHA 일치 및 index script 120개 순서 동일. 시작(-67.7,-481.1) 150m 내 도로 선분 57개(정적 넓은 필터, 실제 차량 접근 미확인). 전북대 QA 47732968122의 서버/실제 avatar/승하차 success 재확인 후 검증된 7개 파일(avatar, server index/room test, avatar-browser/starter-entry, campus-tales 및 독립 QA workflow)만 이식. 전체 tree diff 7개 및 동일 blob SHA, compare ahead 1/behind 0, force 없이 [main f367dbd1](https://github.com/yj-yu/jejunu-rpg/commit/f367dbd1a48ff15925b0486f5897d930333ff46b) 반영 성공. 제주대 지도, 콘텐츠, 돌하르방 모델, 기존 workflow 보존. 새 자체 브라우저 QA/Pages 결과 미확인.
+- 이전 전수 조사+이번 제주대 반영 기준 22/30 적용, 이전 누적 QA 21/30. 이번 전수 재조회는 도구 호출 한도로 미완료. 남은 후보 kunsan, dgist, mokpo, sunchon, inu, hknu, ut, kmou; 모두 명시 주차 좌표와 시작점 거리 150m 초과로 별도 starter 실제 위치 조사 필요. 신규 직접 화면 열람, 실기기 FPS, 실서버 두 클라이언트, 주행/점프 결합 및 시각 품질/WORLD 호환 미검증. 다음: 제주대 실제 QA/Pages 확인, 남은 학교 starter 선택 조건 및 WORLD 별도 어댑터 검증.
