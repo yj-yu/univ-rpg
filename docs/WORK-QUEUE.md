@@ -1,12 +1,12 @@
 # ETAVERSE 현재 작업 큐
 
-갱신 기준: 2026-12-09. 장기 이력은 각 저장소 HANDOFF.md/Git history. 아래는 진행 우선순위이며 자동화별 소유 범위를 바꾸지 않는다.
+갱신 기준: 2026-12-10. 장기 이력은 각 저장소 HANDOFF.md/Git history. 아래는 진행 우선순위이며 자동화별 소유 범위를 바꾸지 않는다.
 
 | ID | 우선 | 상태 | 대상 | 다음 작업 |
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
-| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 2a252d04 Pages/avatar smoke 성공, MMU b6442404 승차 QA/Pages 성공. 사용자 기기 구형 모델 원인, 외관, 점프/주행 결합 및 실접속 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 기존 안정화 30/30, 신규 승차 패치 12/30 main(11곳 자체 QA 성공, 부경대 검증 중); 자체 QA 통과 후 잔여 18곳 확산. WORLD 이동+점프 및 전용 모션 별도 검증. |
+| RIG-005 | P0 | verify | KAIST / MMU RPG | MMU 062986ee 자산 버전 PC/mobile QA 및 Pages 성공. KAIST d73e87b9 동일 URL 수정 main 반영, Pages 48357629647 진행 중. 사용자 기기 원인 및 강제 fallback 복구, 실접속 검증 필요. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 승차 패치 13/30 자체 QA 성공, 미적용 17곳; 자산 버전 1/30(MMU) 검증 완료, KAIST 별도 검증 중. WORLD 이동+점프 및 전용 모션 별도 검증. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -361,3 +361,9 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - 원본 CI 통과 후 [MMU main 062986ee](https://github.com/yj-yu/mmu-rpg/commit/062986ee226fa3871824f947bfd288734e07156f) 3경로 non-force fast-forward 및 main 재조회. 원본 URL 변경만 선택 이식, 학교별 기능과 기존 seat 패치 유지. 기존 browser QA에 Pages와 동일 형태의 script v를 로컬 HTML에 주고 초기 실제 manifest/GLB 요청 버전, 기존 부착/figure 숨김 검사 유지/추가. V8 JS 2개 구문 통과, 새 학교 CI/Pages 상태: MMU avatar and vehicle browser QA 48345173519: in_progress/미확정 (https://github.com/yj-yu/mmu-rpg/actions/runs/48345173519); Deploy game to GitHub Pages 48345173496: in_progress/미확정 (https://github.com/yj-yu/mmu-rpg/actions/runs/48345173496). route는 HTTP 캐시 자체의 검증 아님. 신규 fallback 강제 실패/재시도 QA 별도 필요.
 - games.json 34개 저장소 main 루트 campus-avatar.js 이식 전 전수 재조회: 13/30 승차 패치 적용 및 자체 QA 성공(MMU/UT/강원/경국/경상국립/공주/군산/금오/DGIST/경북/목포/부경/부산), 미적용 17개 seoultech, UOS, sunchon, unist, inu, chonnam, jbnu, jejunu, gist, changwon, chungnam, cbnu, hknu, knue, knsu, kmou, hanbat. 자산 버전은 조회된 32개 모두 이전 판, 이후 MMU 한 곳에만 반영. KAIST/관악 별도 구현, UW/POSTECH 루트 404(기능 부재 아님). KAIST 전담과 충돌 방지로 코드 미수정.
 - 공개 KAIST/MMU/부산 curl DNS 실패, 새 실제 공개 화면/실기기 FPS/실서버 두 클라이언트/전체 보행 주기/전용 점프/사용자 기기 구 모델 확정 원인 미검증. WORLD 모바일 이동+점프 동시 입력 별도. 다음: MMU 신규 자체 QA 및 Pages 성공 확인, 실패 우선 해결, 이후 KAIST 전담과 URL 변경 조율 및 실제 로딩 실패/회복 검증. 전체 로컬 허브 테스트는 미실행(문서만 변경). 테스트 우회/force push 없음.
+
+## 2026-12-10 RIG-005 — MMU 자산 버전 QA 최종 성공 및 KAIST 선택 이식
+- MMU main 062986ee [QA 48345173519](https://github.com/yj-yu/mmu-rpg/actions/runs/48345173519) 실제 Chromium PC/mobile 초기 manifest/GLB 요청 각각 19개 모두 동일 버전, skinCount=10, attached/hidden=true, wardrobe persisted, GLB 승차 7200 checks, E/터치 정차 하차 landed/blocked=false/occupied=false 및 두 테스트 PASS 로그 확인. [Pages 48345173496](https://github.com/yj-yu/mmu-rpg/actions/runs/48345173496) success. 템플릿 3a9fd102 [CI 48344843416](https://github.com/yj-yu/univ-rpg-template/actions/runs/48344843416) success, WORLD df1bc392 staging 48210379929 success(정식 배포 아님).
+- KAIST 기준 8c38d424 [Pages 48347086179](https://github.com/yj-yu/kaist-rpg/actions/runs/48347086179) success, 허브/KAIST/MMU/공용/WORLD 열린 PR 0, HANDOFF/CLAUDE/관련 ACTIVE-WORK 검토. 최신 KAIST avatar 및 테스트에서 script v 누락 확인, 검증된 템플릿 URL 함수와 MMU 브라우저 요청 단언만 선택 이식(다른 작업의 여권/채팅/콘텐츠/그래픽 유지). Node 22에서 동일 URL 식의 기존 실패 4개 주소 재현, 후보 128개 단언, 커넥터 V8 JS 2개 구문 통과. [main d73e87b9](https://github.com/yj-yu/kaist-rpg/commit/d73e87b9684f12433d2111d3d2c7c2610a9d7abf) non-force expected-head fast-forward, ahead 1/behind 0, 지정 2경로만 변경 및 main 재확인. [Pages 48357629647](https://github.com/yj-yu/kaist-rpg/actions/runs/48357629647) 최초 in_progress, 새 브라우저/배포 미확정. 기존 브라우저 단언/CI 설정/학교 저장 및 에셋 보존.
+- games.json 34개 main 루트 avatar 전수 재조회: 승차 패치 13/30(MMU 신규 6a6a4fa9; UT/강원/경국/경상국립/공주/군산/금오/DGIST/경북/목포/부경/부산 293a40d0), 미적용 17곳 8edd23a5(seoultech, UOS, sunchon, unist, inu, chonnam, jbnu, jejunu, gist, changwon, chungnam, cbnu, hknu, knue, knsu, kmou, hanbat). 자산 버전 적용 MMU 1/30, 별도 KAIST 1662a404 적용/검증 중, 관악 5f13067d 별도 미적용, UW/POSTECH 루트 404(기능 부재 단정 금지). 호환 대학 29곳 자산 버전 미적용.
+- 로컬 GitHub/Pages DNS 미해결, 실제 공개 화면/신규 캡처 직접 열람/실기기 FPS/실서버 두 클라이언트/전체 보행 주기/전용 점프/사용자 기기 구 모델 확정 원인 미검증. 요청 스탬프 route는 HTTP 캐시 실동작 검사 아님. 다음: KAIST 신규 Pages/실제 브라우저 최종 확인 후 실패 우선 해결, manifest/GLB 강제 실패 시 fallback 및 복구 회귀 검증. 허브 문서만 변경, 로컬 허브 전체 검사 미실행. 테스트 우회/force push 없음.
