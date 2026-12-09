@@ -147,7 +147,7 @@
     creditNote: ["사진, 지도, 이야기, 코드. 잘 아는 곳에서 시작하세요.", "Photos, maps, stories and code. Start with a place you know."],
     title: ["에타버스","ETAVERSE"],
     navCampus: ["캠퍼스", "Campuses"], navAdd: ["우리 학교 추가하기","Add your school"],
-    passport: ["캠퍼스 여권", "Campus Passport"], passCover: ["CAMPUS PASSPORT", "CAMPUS PASSPORT"],
+    passport: ["캠퍼스 여권", "Campus Passport"], passportShort: ["여권", "Passport"], passCover: ["CAMPUS PASSPORT", "CAMPUS PASSPORT"],
     eyebrow: ["EVERY PLACE HAS A STORY", "EVERY PLACE HAS A STORY"],
     h1a: ["우리가 함께 만드는 세계", "Worlds we make together."], h1b: ["실제 장소를,\n함께 걷는 가상 세계로.", "Real places.\nA virtual world we build together."],
     lead: ["내가 다니는 캠퍼스, 살던 마을, 익숙한 거리. 실제 위치와 모습을 바탕으로 가상 공간을 만들고, 서로의 장소를 여행합니다.", "Your campus, your hometown, a familiar street. Build virtual places from real locations and details, then explore what others have made."],
@@ -736,8 +736,10 @@
   function paintPass() {
     var p = Passport.get();
     document.documentElement.style.setProperty("--me", p.color);
-    $("passCount").textContent = registeredStampCount(p);
-    $("passLabel").textContent = p.name || t("passport");
+    var count = registeredStampCount(p);
+    $("passCount").textContent = count;
+    $("passLabel").textContent = p.name || t("passportShort");
+    $("passBtn").setAttribute("aria-label", (p.name ? p.name + ": " : "") + t("passport") + ", " + t("stamps") + " " + count);
   }
   function openDlg(d) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
   function openPass() {
