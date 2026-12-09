@@ -5,8 +5,8 @@
 | ID | 우선 | 상태 | 대상 | 다음 작업 |
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
-| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 945e9d25 Pages/avatar smoke 성공, MMU b6442404 승차 수정 QA/Pages 성공. 사용자 기기 구형 모델 원인, 외관, 점프/주행 결합 및 실접속 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 기존 안정화 30/30 유지, 신규 승차 패치 4/30 적용; 경국대 자체 QA 및 Pages 확인 후 나머지 26곳 확산. WORLD 이동+점프 및 전용 모션 별도 검증. |
+| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST fd36a353 Pages/avatar smoke 성공, MMU b6442404 승차 수정 QA/Pages 성공. 사용자 기기 구형 모델 원인, 외관, 점프/주행 결합 및 실접속 검증 필요. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 기존 안정화 30/30 유지, 신규 승차 패치 6/30 main 적용(5곳 자체 QA 성공, 공주대 QA 진행 중); 공주대 최종 QA 확인 후 나머지 24곳 확산. WORLD 이동+점프 및 전용 모션 별도 검증. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -300,3 +300,11 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - 경국대 기준 0bdf2427f1263d9f82942df721ee9928cf7b35e8, 이전 Pages 47749891230 success, HANDOFF/CLAUDE/ACTIVE-WORK 확인. 강원대 수정 전 avatar/browser test/workflow 및 Three/loader/남녀 anims GLB, player/net/starter-entry 동일 blob 확인. 경국대 실제 GLB와 Three r160 mixer 격리 V8 재현: 기존 repeat 0 UpperLegL drift 0.5366223274177674 실패, 수정 7200 단언, JS 3개 구문 통과. 강원대 검증판 동일 4개 blob 및 HANDOFF만 [main 271920eb](https://github.com/yj-yu/gknu-rpg/commit/271920eb6f108650617d515678a04e6171d782f2) non-force fast-forward(ahead 1/behind 0, 5경로, main 재확인). [신규 QA 48241677187](https://github.com/yj-yu/gknu-rpg/actions/runs/48241677187) in_progress, [Pages 48241677182](https://github.com/yj-yu/gknu-rpg/actions/runs/48241677182) success. 지도/콘텐츠/그래픽/저장/멀티 규격 및 기존 검사 보존.
 - 34개 main 루트 campus-avatar.js 전수 재조회: MMU/UT/강원/경국 293a40d0(4/30), 미적용 26개 8edd23a5(kyungpook, gnu, kongju, kunsan, kumoh, dgist, mokpo, pknu, pnu, seoultech, UOS, sunchon, unist, inu, chonnam, jbnu, jejunu, gist, changwon, chungnam, cbnu, hknu, knue, knsu, kmou, hanbat). 기존 안정화 30/30 유지. KAIST 별도 a295a66c, 관악 5f13067d, UW/POSTECH 해당 루트 파일 404(기능 부재 단정 금지).
 - 직접 공개 KAIST/MMU/경국 URL curl DNS 실패. 신규 화면 직접 열람/실기기 FPS/실서버 다중 클라이언트/사용자 기기 구 캐릭터 원인/연속 동작 외관 미검증. WORLD 이동+점프 모바일 동시 입력 및 전용 점프 모션 미완료. 다음: 경국대 자체 QA/Pages 성공 확인 후 호환 대상 확산; 실패 우선 해결. 테스트 우회 및 force push 없음.
+
+
+## 2026-12-09 RIG-004 — 경상국립대 최종 검증 및 공주대 진행 상태 대조
+- 경상국립대 main c94cc136dadbbae86c377387cab8d73f8548bba9 [QA 48249756866](https://github.com/yj-yu/gnu-rpg/actions/runs/48249756866), [Pages 48249757250](https://github.com/yj-yu/gnu-rpg/actions/runs/48249757250) success. 실제 로그: GLB 승차 7200 checks, PC/mobile skinCount=10, attached=true, hidden=true, wardrobe persisted; 정차 E/터치 하차 landed, blocked=false, occupied=false. 이전 회차 누락된 허브 체크포인트 복구.
+- 공주대 main a33a4bd1b0a575424073a71b99a67f9f999a6fdf에 이미 동일 승차 패치와 회귀 게이트/인수인계가 반영된 것을 발견; 이번 회차 중복 코드 수정하지 않음. [Pages 48258662307](https://github.com/yj-yu/kongju-rpg/actions/runs/48258662307) success, [QA 48258662487](https://github.com/yj-yu/kongju-rpg/actions/runs/48258662487) in_progress, server regression success, 실제 avatar/wardrobe 진행 중 및 승하차 대기. 완료 전 추가 학교 확산 보류.
+- games.json 34개 main 루트 campus-avatar.js 전수 재조회: MMU/UT/강원/경국/경상국립/공주 293a40d0(6/30 main), 미적용 24개 8edd23a5(kyungpook, kunsan, kumoh, dgist, mokpo, pknu, pnu, seoultech, UOS, sunchon, unist, inu, chonnam, jbnu, jejunu, gist, changwon, chungnam, cbnu, hknu, knue, knsu, kmou, hanbat). 기존 안정화 30/30, 신규 자체 QA 완료 5/30. KAIST a295a66c 별도, 관악 5f13067d 별도, UW/POSTECH 루트 경로 404(기능 부재 의미 아님).
+- KAIST 최신 fd36a353 [Pages 48251613355](https://github.com/yj-yu/kaist-rpg/actions/runs/48251613355) actual avatar smoke, cache stamp, deploy success; 로그 7200 checks, PC/mobile skinCount=10, attached/hidden=true, wardrobe persisted. MMU b6442404 QA 48218850716 및 Pages 48218850787 success 유지. WORLD df1bc392 staging 48210379929 success 유지, 기존 mobile test가 joystick release 뒤 점프하므로 이동 점프 검증 아님. 허브/KAIST/MMU/WORLD/경상국립/공주 열린 PR 검색 결과 0, 관련 HANDOFF/CLAUDE 확인(WORLD CLAUDE 404).
+- 직접 공개 KAIST/MMU/공주 curl DNS 실패. 새 캡처 직접 열람/실기기 FPS/실서버 두 클라이언트/사용자 기기 구 모델 원인/전용 점프 모션 및 연속 시각 품질 미검증. 이번에는 진행 중 공주대 검사 및 다른 자동화 작업을 보존하고 허브 체크포인트만 수정. 다음: 공주대 자체 QA 최종 결과 확인, 실패 우선 해결; 통과 시 기존 호환성 확인된 학교 하나의 회귀 검증 및 안전한 이식. 테스트 우회/force push 없음.
