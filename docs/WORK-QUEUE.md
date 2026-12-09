@@ -5,8 +5,8 @@
 | ID | 우선 | 상태 | 대상 | 다음 작업 |
 |---|---|---|---|---|
 | RIG-003 | P0 | in-progress | univ-rpg-template, world-rpg-template | 사용자 재보고: 보행/달리기 때 허벅지가 고간에서 빠져 보임. 실제 표면 연결 및 자연스러운 동작을 검사하고 수정. |
-| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST d10faf00 Pages/avatar smoke 성공, MMU b6442404 승차 수정 QA/Pages 성공. 사용자 기기 구형 모델 원인, 외관, 점프/주행 결합 및 실접속 검증 필요. |
-| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 기존 안정화 30/30 유지, 신규 승차 패치 8/30 main 적용(7곳 자체 QA 성공, 금오공대 QA 진행 중); 금오공대 최종 QA 확인 후 나머지 22곳 확산. WORLD 이동+점프 및 전용 모션 별도 검증. |
+| RIG-005 | P0 | verify | KAIST / MMU RPG | KAIST 3a8c6bf9 Pages/avatar smoke 성공(채팅 fixture 수정), MMU b6442404 승차 QA/Pages 성공. 사용자 기기 구형 모델 원인, 외관, 점프/주행 결합 및 실접속 검증 필요. |
+| RIG-004 | P0 | in-progress | 호환 대학 30개, 용암/ARMY/WILD 등 | 기존 안정화 30/30, 신규 승차 패치 10/30 main(9곳 자체 QA 성공, 경북대 진행 중); 자체 QA 통과 후 잔여 20곳 확산. WORLD 이동+점프 및 전용 모션 별도 검증. |
 | QA-001 | P1 | todo | 각 RPG 유지보수 작업 | 기존 핵심 경로 회귀: 시작/저장복구/이동/차량/퀘스트/네트워크/모바일/링크. 실패 원인 우선. |
 | NEW-001 | P2 | blocked | 신규 후보 | 안정성 우선 기간에는 신규 세계 착수 보류. 후보 조사 기록만 유지. |
 
@@ -327,3 +327,11 @@ ARMY/WILD 실제 게임 P/카메라 버튼, 명시적 업로드, 허브 메인 �
 - KAIST 최신 add0dd1afe96ef4cf8aaffac2682224c1b8ab10c [Pages 48280567346](https://github.com/yj-yu/kaist-rpg/actions/runs/48280567346) 실패: 실제 GLB 7200 checks는 성공했으나 신규 채팅 관련 avatar-browser page.evaluate에서 TypeError reading 'cleanName'; build 중단 및 deploy skipped. 직전 정상 Pages 48270553080 유지, 최신 main 공개 반영 완료 아님. 다른 KAIST 전담 변경(campus-chat.js/tests/avatar-browser.js)과 충돌 방지 위해 이번에는 실패 증거만 기록. KAIST 전담은 K.net 초기화/테스트 fixture 원인 확인 후 기존 단언 유지하여 수정 필요. MMU b6442404 QA 48218850716 success, WORLD df1bc392 staging 48210379929 success 재확인. 관련 6개 저장소 열린 PR 검색에서 PR 결과 없음.
 - games.json 34개 main 루트 campus-avatar.js 전수 재조회: MMU/UT/강원/경국/경상국립/공주/군산/금오/DGIST 293a40d0(9/30 main, 자체 QA 8/30). 미적용 21개 8edd23a5(kyungpook, mokpo, pknu, pnu, seoultech, UOS, sunchon, unist, inu, chonnam, jbnu, jejunu, gist, changwon, chungnam, cbnu, hknu, knue, knsu, kmou, hanbat). KAIST a295a66c, 관악 5f13067d 별도, UW/POSTECH 루트 경로 404(기능 부재 의미 아님).
 - 공개 KAIST/MMU/DGIST DNS 실패. 새 캡처 직접 열람, 실기기 FPS, 실서버 두 클라이언트, 사용자 기기 구 캐릭터 원인, 연속 모션 외관, WORLD 모바일 동시 이동 점프/전용 점프 모션 미검증. 다음: KAIST 실패 상태 및 DGIST 자체 QA 최종 결과 우선 확인, 실패 해결 전 확산 보류. 테스트 우회/force push 없음.
+
+
+## 2026-12-09 RIG-004 / RIG-005 — KAIST 배포 복구, DGIST 최종 QA 및 경북대 승차 수정
+- KAIST main 3a8c6bf962a0de220c6a53208bfc41fa7c559628: 다른 작업의 채팅 scroll fixture가 실제 nickname sanitizer 사용하도록 수정된 것을 확인. [Pages 48291252882](https://github.com/yj-yu/kaist-rpg/actions/runs/48291252882) 실제 browser smoke, cache stamp, deploy success. 로그 실제 GLB 7200 checks, PC/mobile skinCount=10 attached/hidden=true wardrobe persisted. 이전 cleanName 실패 해소, 이번 회차 KAIST 코드 변경 없음. MMU b6442404 QA 48218850716/Pages 48218850787 success, WORLD df1bc392 staging 48210379929 success. 관련 저장소 열린 PR 검색 0.
+- DGIST 588a05e8 [QA 48287590201](https://github.com/yj-yu/dgist-rpg/actions/runs/48287590201) 전체 단계 success, 로그 server 38/38, GLB 7200 checks, PC/mobile skinCount=10 attached/hidden=true wardrobe persisted, E/터치 정차 하차 landed/blocked=false/occupied=false. [Pages 48287590348](https://github.com/yj-yu/dgist-rpg/actions/runs/48287590348) success.
+- 경북대 기준 177a55cca306ccccac1cbdbbe8a5a3f0ffbbbd10, 이전 Pages 47639354752 success, HANDOFF/CLAUDE/ACTIVE-WORK 확인. DGIST와 avatar-assets 89개 및 Three/loader/player/net/test runner blob 전부 동일. 실제 경북대 남녀 GLB/Three 격리 V8 검사: 이전 m/Interact repeat 0 UpperLegL drift 0.5366223274177674 실패, 수정 7200 단언 및 JS 3개 구문 성공. [main eff54641](https://github.com/yj-yu/kyungpook-rpg/commit/eff546415db03b6dfb46e257c913f68caa7ff277) 지정 5경로 ahead 1/behind 0 non-force lease 및 main 확인. DGIST의 검증된 3개 코드/테스트 blob 이식, 기존 경북대 서버 및 starter-entry와 학교 전용 workflow 유지(신규 테스트 경로 트리거만 추가), 학교 지도/콘텐츠/저장/멀티 규격 보존. [Pages 48298516046](https://github.com/yj-yu/kyungpook-rpg/actions/runs/48298516046) success, [자체 QA 48298515946](https://github.com/yj-yu/kyungpook-rpg/actions/runs/48298515946) in_progress.
+- games.json 34개 main 루트 campus-avatar.js 전수 재조회: MMU/UT/강원/경국/경상국립/공주/군산/금오/DGIST/경북 293a40d0(10/30 main, 자체 QA 9/30), 미적용 20개 8edd23a5(mokpo, pknu, pnu, seoultech, UOS, sunchon, unist, inu, chonnam, jbnu, jejunu, gist, changwon, chungnam, cbnu, hknu, knue, knsu, kmou, hanbat). KAIST a295a66c, 관악 5f13067d 별도, UW/POSTECH 루트 경로 404(기능 부재 단정 금지).
+- 공개 KAIST/MMU/경북 curl DNS 실패. 직접 화면/새 캡처 열람, 실기기 FPS, 실서버 다중 클라이언트, 구 캐릭터 사용자 기기 원인 및 연속 모션 외관, WORLD 모바일 이동+점프 및 전용 점프 모션 미검증. 다음: 경북대 자체 QA 결과 확인, 실패 원인 해결 우선; 통과 후 다음 학교 확산. 테스트 우회/force push 없음.
