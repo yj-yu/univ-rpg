@@ -157,6 +157,7 @@
     randomUnavailable: ["배포가 확인된 캠퍼스를 기다리고 있어요.","Waiting for a confirmed campus deployment."],
     nextPending: ["아직 방문하지 않은 캠퍼스의 배포가 확인되면 다음 행선지를 추천할게요.","A new destination will be suggested once an unvisited campus has a confirmed deployment."],
     mapTitle: ["캠퍼스 지도","Campus atlas"], mapnote: ["빈 원은 미리 보기, 금색 원은 방문 기록","Hollow pins: early look. Gold: visited."], myTrip: ["내 여행길", "My trip"],
+    mapLoading: ["지도를 불러오는 중이에요.", "Loading the campus map."], mapFailed: ["지도를 불러오지 못했어요. 아래 캠퍼스 목록은 이용할 수 있어요.", "Could not load the map. You can still use the campus list below."], mapRetry: ["다시 시도", "Try again"],
     campusTitle: ["캠퍼스 둘러보기","Explore campuses"],
     searchLabel: ["학교 검색", "Search campuses"], searchPh: ["학교 이름, 약칭, 캠퍼스 검색", "Search school, abbreviation or campus"], searchCount: ["{#}개 캠퍼스", "{#} campuses"], searchEmpty: ["조건에 맞는 캠퍼스가 없어요.", "No campuses match your filters."], searchEmptyHint: ["검색어를 바꾸거나 모든 캠퍼스를 다시 살펴보세요.", "Try another search or return to all campuses."], resetSearch: ["검색 및 필터 초기화", "Reset search and filters"],
     mpTitle: ["캠퍼스와 캠퍼스를 연결하는 세계","A world connecting campuses"],
@@ -323,7 +324,7 @@
     var active = focusIn(svg), pin = active && active.closest(".pin"), focusedId = pin && pin.dataset.id;
     var insets = games.filter(function (g) { return g.mapInset; });
     svg.setAttribute("viewBox", "70 10 " + (geo.w - 90) + " " + (geo.h - 10 + insets.length * 55));
-    h += '<path class="kp" d="' + geo.paths.kp + '"/><path class="kr" d="' + geo.paths.kr + '"/>';
+    h += '<path class="kp" d="' + esc(geo.paths.kp) + '"/><path class="kr" d="' + esc(geo.paths.kr) + '"/>';
     var trip = Object.keys(p.stamps).filter(function (id) { var g = byId(id); return g && !g.mapInset; }).sort(function (a, b) { return p.stamps[a].first - p.stamps[b].first; });
     if (trip.length > 1) h += '<polyline class="route" points="' + trip.map(function (id) { return pt(byId(id)).join(","); }).join(" ") + '"/>';
     games.filter(function (g) { return !g.mapInset; }).forEach(function (g) {
@@ -670,7 +671,7 @@
   $("workshopFilter").addEventListener("change",drawWorkshop);
 
   var campusCollectionEl = $("campusCollection"), communityDetailsEl = $("communityDetails");
-  var geoPromise = null, communityLoaded = false, liveLoaded = false, presenceStarted = false, templateUrl = null, templateChecked = false;
+  var geoPromise = null, geoState = "idle", communityLoaded = false, liveLoaded = false, presenceStarted = false, templateUrl = null, templateChecked = false;
   function campusCollectionOpen() { return !campusCollectionEl || campusCollectionEl.open; }
   function communityDetailsOpen() { return !communityDetailsEl || communityDetailsEl.open; }
   function ensurePresence() {
@@ -679,15 +680,43 @@
       presence();
     }
   }
+  function paintMapState(state) {
+    geoState = state;
+    var key = state === "ready" ? "mapnote" : state === "failed" ? "mapFailed" : "mapLoading";
+    $("mapHint").setAttribute("data-i", key);
+    $("mapHint").textContent = t(key);
+    $("mapRetry").hidden = state !== "failed";
+    $("mapLegend").hidden = state !== "ready";
+    $("mapStage").hidden = state === "failed";
+    $("map").setAttribute("aria-busy", String(state === "loading"));
+  }
+  function validMapGeometry(data) {
+    function pair(v) { return Array.isArray(v) && v.length === 2 && v.every(Number.isFinite); }
+    return data && Number.isFinite(data.w) && data.w > 90 && Number.isFinite(data.h) && data.h > 10 &&
+      Number.isFinite(data.k) && data.k > 0 && Number.isFinite(data.S) && data.S > 0 && pair(data.W) && pair(data.H) &&
+      data.paths && typeof data.paths.kr === "string" && data.paths.kr.trim() && typeof data.paths.kp === "string" && data.paths.kp.trim();
+  }
+  function loadCampusMap() {
+    if (geo || geoPromise) return;
+    paintMapState("loading");
+    geoPromise = getJSON("korea.json").then(function (data) {
+      if (!validMapGeometry(data)) throw new Error("Invalid campus map geometry");
+      geo = data;
+      if (games.length && campusCollectionOpen()) drawMap();
+      paintMapState("ready");
+    }).catch(function () {
+      geo = null;
+      paintMapState("failed");
+    }).finally(function () { geoPromise = null; });
+  }
+  $("mapRetry").addEventListener("click", function () {
+    if (geoState !== "failed") return;
+    loadCampusMap();
+    restoreFocus($("mapHint"));
+  });
   function ensureCampusCollection() {
     if (!campusCollectionOpen()) return;
-    if (!geo && !geoPromise) {
-      geoPromise = getJSON("korea.json").then(function (data) {
-        geo = data;
-        if (games.length && campusCollectionOpen()) drawMap();
-        return data;
-      }).catch(function () { geoPromise = null; return null; });
-    }
+    if (geoState === "idle") loadCampusMap();
     if (games.length) {
       drawMap();
       drawMarquee();
