@@ -213,20 +213,20 @@
         ]
       },
       "title": {
-        "ko": "서울 오픈월드 RPG",
-        "en": "Seoul World RPG"
+        "ko": "KO-OP 서울 — 21세기 대동여지도 오픈월드",
+        "en": "KO-OP Seoul — Korean Openworld Opensource Project"
       },
       "short": {
-        "ko": "서울",
-        "en": "Seoul"
+        "ko": "KO-OP 서울",
+        "en": "KO-OP Seoul"
       },
       "location": {
         "ko": "서울, 대한민국",
         "en": "Seoul, South Korea"
       },
       "summary": {
-        "ko": "한강과 27개 교량, 관악구와 4개 대학 구역부터 500m 청크 스트리밍으로 넓혀 가는 서울 오픈월드 미리 보기입니다. AWS SRTM 및 Terrarium 표고 지형, Overture와 OpenStreetMap 건물 외곽선 및 도로, 공공 상가 자료의 한글 간판으로 세웠으며, 확인되지 않은 건물 높이와 외관은 단순화한 절차적 추정치입니다. 현재 상세 거리 청크는 관악구 일대부터 우선 구현되어 있습니다.",
-        "en": "A streamed 500m-chunk open-world preview of Seoul, starting from the Han River and its 27 bridges, Gwanak-gu and four university campus zones. Built with AWS SRTM and Terrarium elevation terrain, Overture and OpenStreetMap building footprints and roads, and Korean storefront signs from public store records, with simplified procedural heights and facades where unverified. Detailed street chunks currently cover Gwanak-gu first while other districts remain in progress."
+        "ko": "KO-OP(Korean Openworld Opensource Project) — 모두가 협동(Co-op)해 한 채씩 이어 그리는 21세기 대동여지도, 대한민국 오픈소스 디지털트윈 오픈월드입니다. 한강과 27개 교량, 서울 25개 자치구 전역과 주요 대학 구역을 500m 청크 스트리밍으로 구현하며, AWS Terrarium 표고 지형, Overture·OpenStreetMap·공공 도로/건축/상가 자료와 커뮤니티가 공유하는 CC0/MIT 3D 에셋으로 함께 완성해 갑니다(미확인 구간 외관은 절차적 추정치 포함).",
+        "en": "KO-OP (Korean Openworld Opensource Project) — a 21st-century Daedongyeojido co-built by everyone as an open-source digital twin open world of Korea. Streams the Han River, 27 bridges, all 25 Seoul districts, and university zones in 500m binary chunks using AWS Terrarium elevation, Overture/OpenStreetMap and public Korean road/building/store data, plus shared CC0/MIT community 3D assets (unverified facades use procedural estimates)."
       },
       "stage": "preview",
       "gameModes": [
