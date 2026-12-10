@@ -1,9 +1,11 @@
 # ACTIVE WORK
 
-## 2026-12-11 QA-001 — 허브 한글 검색 조합 보호 (verify)
-- 기준 main `b22e6a9f49081e63411e8a9fa387f4563b1736fc`, 열린 PR 0. [Pages #326](https://github.com/yj-yu/univ-rpg/actions/runs/48644078358) 동일 SHA 마지막 정상 배포. build 149501233939/deploy 149501793578 success. 실제 로그 node tools/check.mjs의 JS 15/HTML 9 및 지도/여권/갤러리/목록 모의 교차 탭 검사 PASS, build-static 성공. 실제 두 탭 검증과 구분.
-- 검색 조합 중 비동기 목록 갱신/다른 탭 북마크 이벤트가 render를 호출하면 입력값을 마지막 확정 검색어로 되돌리는 결함을 코드 및 격리 Chromium에서 재현. 수정: composition 중 입력값 미변경, 확정 후에도 동일 값 재할당 생략. 검색/정렬/저장/URL 계약, 카드/게임 링크 유지. index 캐시 버전 갱신, 기존 featured 회귀 검사에 실제 render 함수 모의 검사 추가.
-- 기존/후보 함수 직접 V8 검사: 조합 초안 기존 손실/후보 보존, 확정 검색값 동일 시 쓰기 0회, 외부 확정 값 변경 시 1회. 루트 JS 15개와 수정 테스트 V8 구문 통과. 격리 Chromium 390/1280px 입력 DOM에서 기존 초안 손실/후보 보존, 확정 입력 커서와 명시적 값 갱신 확인. 실제 OS IME, 전체 사이트/두 탭 및 실제 네트워크는 미검증. 로컬 GitHub/Pages DNS 실패로 전체 로컬 node tools/check.mjs/build-static 미실행. 신규 CI/Pages 별도 확인.
-- 기존 34 캠퍼스, 실제 추가 세계 3, ARMY/WILD 및 연결 RPG 저장소 42개, 최신 공용 큐 확인. 충북대 읽기 전용 main b84ab5ba644ac6f5e403dc9950244a4ea375f4a5, 열린 PR 0, [기존 QA](https://github.com/yj-yu/cbnu-rpg/actions/runs/47701423906)/[Pages](https://github.com/yj-yu/cbnu-rpg/actions/runs/47701424051) 성공 기록(단계/신규 패치 미검증), 별도 차량 workflow skipped. 충남대 패치 검증 증거는 이전 ACTIVE-WORK Git 이력 보존. 신규 세계 보류.
-- 변경 SHA는 이 파일을 포함한 커밋. 변경 platform.js/index.html/tests/featured.test.cjs/ACTIVE-WORK.md만. 공용 큐 및 다른 대학, 워크플로, 스케줄 보호. 새 세션 초기화 미확인.
-- 다음 한 가지: 신규 Pages와 검색 회귀 결과 확인, 가능한 실제 브라우저의 조합 중 다른 탭 변경 재검증.
+## 2026-12-11 QA-001 / RIG-004 — 검색 배포 및 충북대 읽기 전용 검증 (verify)
+- 기준 main `a3ab01f51c8e5f797ad2c07468c47eff1010bf64`, 열린 PR 0. 이전 검색 수정 `ea2eceac372f19316934cfa844e79808a82008e0` [Pages #327](https://github.com/yj-yu/univ-rpg/actions/runs/48645776798) build/deploy 단계 success. 현재 [Pages #328](https://github.com/yj-yu/univ-rpg/actions/runs/48648390390) 동일 기준 SHA build 149516748212/deploy 149517358997 success. 실제 build 로그: node tools/check.mjs 검색 조합/확정값 보존, 교차 탭 모의 저장/여권, 지도, 갤러리, 등록, JS 15/HTML 9 PASS, build-static 성공. 상태/로고 단계의 허용 실패 가능성은 실제 결과와 별도 구분.
+- #328 [실제 배포 artifact](https://github.com/yj-yu/univ-rpg/actions/runs/48648390390/artifacts/16456921470) ZIP SHA256 c807da88f752f29f2e7ec89b49a23b1592853cb925917a532c065276f8c82311 일치. 로컬 압축 해제 후 실제 산출물 루트 JS 15개 node --check 통과, HTML 9개 로컬 src/href 116개 존재, 캠퍼스 34개 HTTPS 주소 구문 확인(실제 접속 아님), status.json repositories 38/38 complete. 한글 조합 보호 코드 및 index 캐시 버전 포함 확인.
+- 실제 배포본으로 Chromium 두 탭 테스트 시도: 로컬 HTTP 탐색 ERR_BLOCKED_BY_ADMINISTRATOR로 첫 페이지부터 차단, GitHub DNS 실패 지속. OS IME/실제 탭 동기화, 실기기, 외부 갤러리/네트워크 미확인. 이전 격리 입력 DOM 검사 및 CI 모의 회귀 결과를 실제 사이트 검사로 간주하지 않음.
+- 충북대 읽기 전용 `9b8e8de51bd834b0241202746c47a28431b0805f` [QA](https://github.com/yj-yu/cbnu-rpg/actions/runs/48648076755) browser 149515619340 모든 핵심 단계 success, 실제 로그 서버 38 pass/0 skip, PC/mobile 초기 로딩 복구(manifests 3/2, failedHeads 1/4), GLB 7200 검사, wardrobe persisted, E/터치 정차 하차 landed 및 blocked/occupied=false, avatar-browser/starter-entry PASS. [Pages](https://github.com/yj-yu/cbnu-rpg/actions/runs/48648076402) build/deploy success.
+- [충북대 캡처 ZIP](https://github.com/yj-yu/cbnu-rpg/actions/runs/48648076755/artifacts/16457635514) SHA256 8725d97799d542c080e77b3aa3411a8d4973bf92666cd331fad9e86cf87d7378 일치, 16장 시트 및 PC walk/run, 모바일 recovery 원본 확인. walk 표본 명확한 골반 분리 없음, run 하체는 큰 트리 오브젝트에 가려 판정 불가, 모바일 하체 안내창 일부 가림. 연속 모션, 군중 fallback, 실기기 FPS, 실서버 멀티 미확인. 공용 큐 25/30 적용 상태 중 충북대 자체 QA 성공 증거 확보, 다른 팀 큐 수정/대학 repo 변경 금지.
+- games.json 34개, worlds.json 3개, curated ARMY/WILD 및 연결 RPG 저장소 검색 42개 재검토. 공용 큐 NEW-001 blocked 유지, 신규 후보 제작 보류. 확인되지 않은 캡처를 허브 썸네일에 추가하지 않음.
+- 변경 SHA는 이 문서를 포함한 커밋. ACTIVE-WORK.md만 수정, 이전 검색 변경 이력은 Git에 보존. 기존 UI/게임 링크/저장/워크플로/다른 저장소/공용 큐/스케줄 보호. 실제 새 세션 초기화 미확인.
+- 다음 한 가지: 실제 두 탭 브라우저 접근이 허용되는 환경에서 #328 이후 검색/여권 교차 탭 회귀 재검증. 무의미한 반복 커밋 금지.
