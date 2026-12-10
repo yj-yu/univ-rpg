@@ -769,13 +769,25 @@
     $("passCount").textContent = count;
     $("passLabel").textContent = p.name || t("passportShort");
     $("passBtn").setAttribute("aria-label", (p.name ? p.name + ": " : "") + t("passport") + ", " + t("stamps") + " " + count);
+    if ($("passDlg").hasAttribute("open")) {
+      if (document.activeElement !== $("pName")) $("pName").value = p.name;
+      setChoice(document.querySelectorAll("#pColors button"), function (b) { return b.getAttribute("data-c") === p.color; });
+      if (passStampKey !== stampKey(p)) renderPassStamps(p);
+    }
   }
+  var passStampKey = null;
+  function stampKey(p) { return JSON.stringify(games.map(function (g) { return [g.id, !!p.stamps[g.id]]; })); }
   function openDlg(d) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
   function openPass() {
     var p = Passport.get();
     $("pName").value = p.name;
     $("pColors").setAttribute("role", "group"); $("pColors").setAttribute("aria-label", t("pColor"));
     $("pColors").innerHTML = Passport.colors.map(function (c) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (c === p.color ? "on" : "") + '" aria-pressed="' + (c === p.color) + '" aria-label="' + c + '"></button>'; }).join("");
+    renderPassStamps(p);
+    openDlg($("passDlg"));
+  }
+  function renderPassStamps(p) {
+    passStampKey = stampKey(p);
     $("pStamps").innerHTML = games.slice().sort(byName).map(function (g, i) {
       var s = p.stamps[g.id];
       var label = g18(g).name + " / " + t(s ? "stampVisited" : "stampUnvisited");
@@ -786,7 +798,6 @@
     if (!games.some(function (g) { return !p.stamps[g.id]; })) $("pNext").textContent = t("allDone");
     else if (!left.length) $("pNext").textContent = t("nextPending");
     else { var n = left[Math.floor(Math.random() * left.length)]; $("pNext").innerHTML = esc(t("nextGo")).replace("{s}", '<a href="' + esc(n.url) + '" data-play="' + n.id + '">' + esc(g18(n).name) + "</a>"); }
-    openDlg($("passDlg"));
   }
 
   /* ---------- 우리 학교 추가 ---------- */

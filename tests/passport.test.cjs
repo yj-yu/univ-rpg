@@ -61,3 +61,40 @@ legacy.event(null); assert.equal(events, 1); assert.equal(Object.keys(observed.s
 legacy.replace(JSON.stringify(good)); legacy.event(KEY); assert.equal(events, 2); assert.equal(observed.stamps.kaist.n, 3);
 legacy.deny(); assert.equal(legacy.p.count(), 0); assert.equal(legacy.p.stamp('snu').stamps.snu.n, 1);
 console.log('PASS passport: corrupt records, preserved identity and valid stamps, bounded XP, travel, storage clear and blocked storage');
+
+// Exercise the production passport rendering functions with a minimal DOM fixture.
+const hubSource = fs.readFileSync(path.join(__dirname, '../hub.js'), 'utf8');
+const start = hubSource.indexOf('  function redrawLive()');
+const end = hubSource.indexOf('  /* ---------- 우리 학교 추가 ---------- */', start);
+assert.ok(start >= 0 && end > start);
+const nodes = new Map();
+function node(id) {
+  if (!nodes.has(id)) nodes.set(id, { textContent: '', innerHTML: '', value: '', open: false,
+    setAttribute() {}, hasAttribute(key) { return key === 'open' && this.open; }, showModal() { this.open = true; } });
+  return nodes.get(id);
+}
+const colors = ['#abcdef', '#123456'];
+const swatches = colors.map(color => ({ selected: false, getAttribute: () => color,
+  classList: { toggle() {} }, setAttribute(key, value) { if (key === 'aria-pressed') this.selected = value === 'true'; } }));
+let state = { name: 'Traveler', color: colors[0], stamps: {} };
+const games = [{ id: 'kaist', name: 'KAIST', url: 'https://example.com/kaist' }, { id: 'snu', name: 'SNU', url: 'https://example.com/snu' }];
+const noop = () => {};
+const document = { activeElement: null, documentElement: { style: { setProperty: noop } }, querySelectorAll: () => swatches };
+const ui = { $: node, games, Passport: { get: () => state, colors }, document,
+  t: key => key === 'nextGo' ? 'Next: {s}' : key, g18: g => g, byName: (a, b) => a.name.localeCompare(b.name), esc: x => x, emb: () => '',
+  recommendationPool: (g, s) => g.filter(x => !s[x.id]), drawStats: noop, drawMap: noop, drawCards: noop, drawWeek: noop };
+vm.createContext(ui); vm.runInContext(hubSource.slice(start, end), ui);
+ui.openPass(); assert.equal(node('pCount').textContent, '0 / 2');
+state = { ...state, name: 'Other tab', color: colors[1], stamps: { kaist: { first: 1, last: 1, n: 1 } } };
+ui.redrawLive(); assert.equal(node('passCount').textContent, 1); assert.equal(node('pCount').textContent, '1 / 2');
+assert.match(node('pStamps').innerHTML, /stp got/); assert.match(node('pNext').innerHTML, /example.com\/snu/);
+assert.equal(node('pName').value, 'Other tab'); assert.equal(swatches[1].selected, true); assert.equal(swatches[0].selected, false);
+const oldStamps = node('pStamps').innerHTML; node('pNext').innerHTML = 'unchanged';
+document.activeElement = node('pName'); node('pName').value = 'Editing';
+state = { ...state, name: 'Remote name', xp: { kaist: 150 } }; ui.redrawLive();
+assert.equal(node('pName').value, 'Editing'); assert.equal(node('pNext').innerHTML, 'unchanged'); assert.equal(node('pStamps').innerHTML, oldStamps);
+state = { ...state, stamps: { snu: { first: 2, n: 1 } } }; ui.redrawLive(); assert.match(node('pNext').innerHTML, /example.com\/kaist/);
+state = { ...state, stamps: {} }; ui.redrawLive(); assert.equal(node('pCount').textContent, '0 / 2'); assert.doesNotMatch(node('pStamps').innerHTML, /stp got/);
+node('passDlg').open = false; state = { ...state, stamps: { snu: { first: 2, n: 1 } } }; ui.redrawLive(); assert.equal(node('pCount').textContent, '0 / 2');
+ui.openPass(); assert.equal(node('pCount').textContent, '1 / 2');
+console.log('PASS passport dialog: open state refresh, same-count stamp replacement, clear, focused name and stable next link');
