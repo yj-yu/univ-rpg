@@ -102,6 +102,25 @@ console.log("PASS bilingual showcase image failure labels");
   console.log("PASS independent catalog and bookmark storage warnings");
 }
 
+
+// Directory redraws (including asynchronous refresh and bookmark events) must not replace an IME draft.
+{
+
+function exerciseSearchRender(source){
+  const render=source.split("\n").find(line=>line.includes("function render(focusId)"));
+  let value="서울 대", writes=0;
+  const input={get value(){return value;},set value(v){writes++;value=v;}};
+  const els={worldSearch:input,worldGrid:{querySelectorAll:()=>[]},worldSaved:{setAttribute(){}},worldSort:{},worldSavedCount:{},worldResult:{},worldMore:{},worldReset:{}};
+  const run=new Function("$","input","renderNotes","updateLinks","read","write", 'let catalog={},composition=true,query="서울",sort="issues",savedOnly=false,category="all",limit=6,saved=new Set();const entries=()=>[],categories=()=>{},allEntries=()=>[],empty=()=>"",fmt=()=>"";'+render+';render();const draft=read();composition=false;write("서울 대학교");query=input.value;render();const committed=read();query="카이스트";render();return {draft,committed,explicit:read()};');
+  return run(k=>els[k],input,()=>{},()=>{},()=>({value,writes}),v=>{value=v;});
+}
+  const actual=exerciseSearchRender(platform);
+  assert.deepEqual(actual.draft,{value:"서울 대",writes:0});
+  assert.deepEqual(actual.committed,{value:"서울 대학교",writes:0});
+  assert.deepEqual(actual.explicit,{value:"카이스트",writes:1});
+  console.log("PASS directory redraw preserves IME draft and committed search");
+}
+
 // Shared directory requests must survive a campus failure without downloading worlds twice.
 (async()=>{
   const vm=require("node:vm");
