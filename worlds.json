@@ -233,10 +233,10 @@
         "exploration"
       ],
       "entry": {
-        "url": "https://yj-yu.github.io/seoulworld-rpg/"
+        "url": "https://yj-yu.github.io/koreaworld-rpg/"
       },
       "source": {
-        "repository": "https://github.com/yj-yu/seoulworld-rpg",
+        "repository": "https://github.com/yj-yu/koreaworld-rpg",
         "revision": "cf19126485c6abe1154fcc18225b6de8edda58e8",
         "integration": "external-link",
         "license": null
@@ -245,18 +245,18 @@
         "decision": "partial",
         "checkedAt": "2026-12-06T07:48:10Z",
         "evidence": [
-          "https://github.com/yj-yu/seoulworld-rpg/commit/cf19126485c6abe1154fcc18225b6de8edda58e8",
-          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/README.md",
-          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/world.json",
-          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/docs/ralph/DISTRICTS.md",
-          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/audit/streetview.md",
-          "https://github.com/yj-yu/seoulworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/audit/conflicts.json",
-          "https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600426"
+          "https://github.com/yj-yu/koreaworld-rpg/commit/cf19126485c6abe1154fcc18225b6de8edda58e8",
+          "https://github.com/yj-yu/koreaworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/README.md",
+          "https://github.com/yj-yu/koreaworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/world.json",
+          "https://github.com/yj-yu/koreaworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/docs/ralph/DISTRICTS.md",
+          "https://github.com/yj-yu/koreaworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/audit/streetview.md",
+          "https://github.com/yj-yu/koreaworld-rpg/blob/cf19126485c6abe1154fcc18225b6de8edda58e8/audit/conflicts.json",
+          "https://github.com/yj-yu/koreaworld-rpg/actions/runs/47624600426"
         ]
       },
       "deployment": {
         "state": "success",
-        "evidenceUrl": "https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600403",
+        "evidenceUrl": "https://github.com/yj-yu/koreaworld-rpg/actions/runs/47624600403",
         "checkedAt": "2026-12-06T07:48:10Z",
         "revision": "cf19126485c6abe1154fcc18225b6de8edda58e8"
       },

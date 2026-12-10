@@ -281,6 +281,8 @@ English: Gwanak-gu (`gwanak-city`) is listed as a second independent city previe
 - 위 SHA에서 [Quality Gate CI 47624600426](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600426)과 [Pages 실행 47624600403](https://github.com/yj-yu/seoulworld-rpg/actions/runs/47624600403) 성공 및 공개 주소 `https://yj-yu.github.io/seoulworld-rpg/` 응답을 확인했다(기록 시각 `2026-12-06T07:48:10Z`).
 - AWS SRTM 및 Terrarium 표고 지형, Overture와 OpenStreetMap 건물 외곽선 및 도로, 공공 상가 기록 간판, 한강과 27개 교량, 4개 대학 구역을 사용하며, 미확인 높이와 외관은 단순화한 절차적 추정치다. 상세 거리 청크는 관악구 일대부터 우선 구현되어 있고, 별도 루트 `LICENSE`와 고정 스크린샷, 다중 클라이언트 실접속은 미확인이므로 각각 `null`과 빈 배열로 정직하게 기록했다. 상세는 [docs/SEOULWORLD-REVIEW.md](docs/SEOULWORLD-REVIEW.md).
 
+- 2026-12-10 저장소 이름이 `yj-yu/koreaworld-rpg`로 바뀌어 `worlds.json`의 입구 주소(`https://yj-yu.github.io/koreaworld-rpg/`), 저장소와 근거 링크를 새 이름으로 갱신했다. 세계 ID `seoulworld-rpg`와 저장 namespace는 기존 여권과 저장 호환을 위해 유지한다.
+
 English: Seoul World RPG (`seoulworld-rpg`) joins `worlds.json` as a third independent city preview pinned to `cf19126485c6abe1154fcc18225b6de8edda58e8` (`partial`), backed by AWS SRTM and Terrarium elevation, Overture and OSM footprints and roads, public store records, the Han River with 27 bridges, and four campus zones, with simplified procedural heights and facades where unverified and detailed street chunks starting in Gwanak-gu. Pages run 47624600403 and Quality Gate CI run 47624600426 succeeded for that SHA.
 
 ## 2026-12-10 여권 손상 저장 복구 (QA-001)
