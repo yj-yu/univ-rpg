@@ -111,14 +111,36 @@ function exerciseSearchRender(source){
   let value="서울 대", writes=0;
   const input={get value(){return value;},set value(v){writes++;value=v;}};
   const els={worldSearch:input,worldGrid:{querySelectorAll:()=>[]},worldSaved:{setAttribute(){}},worldSort:{},worldSavedCount:{},worldResult:{},worldMore:{},worldReset:{}};
-  const run=new Function("$","input","renderNotes","updateLinks","read","write", 'let catalog={},composition=true,query="서울",sort="issues",savedOnly=false,category="all",limit=6,saved=new Set();const entries=()=>[],categories=()=>{},allEntries=()=>[],empty=()=>"",fmt=()=>"";'+render+';render();const draft=read();composition=false;write("서울 대학교");query=input.value;render();const committed=read();query="카이스트";render();return {draft,committed,explicit:read()};');
-  return run(k=>els[k],input,()=>{},()=>{},()=>({value,writes}),v=>{value=v;});
+  const run=new Function("$","input","document","renderNotes","updateLinks","read","write", 'let catalog={},composition=true,query="서울",sort="issues",savedOnly=false,category="all",limit=6,saved=new Set();const entries=()=>[],categories=()=>{},allEntries=()=>[],empty=()=>"",fmt=()=>"";'+render+';render();const draft=read();composition=false;write("서울 대학교");query=input.value;render();const committed=read();query="카이스트";render();return {draft,committed,explicit:read()};');
+  return run(k=>els[k],input,{activeElement:null},()=>{},()=>{},()=>({value,writes}),v=>{value=v;});
 }
   const actual=exerciseSearchRender(platform);
   assert.deepEqual(actual.draft,{value:"서울 대",writes:0});
   assert.deepEqual(actual.committed,{value:"서울 대학교",writes:0});
   assert.deepEqual(actual.explicit,{value:"카이스트",writes:1});
   console.log("PASS directory redraw preserves IME draft and committed search");
+}
+
+// Preserve keyboard focus on a bookmark through asynchronous directory redraws.
+{
+ function exerciseBookmarkFocus(source,activeId,visible,explicit){
+  const render=source.split("\n").find(line=>line.includes("function render(focusId)"));
+  const doc={activeElement:null},body={},outside={matches:()=>false},make=id=>({dataset:{worldSave:id},matches:s=>s==="[data-world-save]",focus(){doc.activeElement=this;}});
+  let buttons=[make("kaist"),make("snu")];
+  doc.activeElement=activeId==="outside"?outside:buttons.find(b=>b.dataset.worldSave===activeId);
+  const toggle={setAttribute(){},focus(){doc.activeElement=this;}};
+  const grid={contains:el=>buttons.includes(el),querySelectorAll:s=>s==="[data-world-save]"?buttons:[],set innerHTML(_){if(buttons.includes(doc.activeElement))doc.activeElement=body;buttons=visible.map(make);}};
+  const els={worldSearch:{value:""},worldGrid:grid,worldSaved:toggle,worldSort:{},worldSavedCount:{},worldResult:{},worldMore:{},worldReset:{}};
+  const run=new Function("$","document","visible","explicit", 'let catalog={},composition=false,query="",sort="issues",savedOnly=false,category="all",limit=6,saved=new Set();const entries=()=>visible.map(id=>({id})),categories=()=>{},allEntries=entries,empty=()=>"",card=()=>"",fmt=()=>"",renderNotes=()=>{},updateLinks=()=>{};'+render+';render(explicit);');
+  run(k=>els[k],doc,visible,explicit);
+  return doc.activeElement===toggle?"toggle":doc.activeElement===outside?"outside":doc.activeElement?.dataset?.worldSave||"lost";
+ }
+ assert.equal(exerciseBookmarkFocus(platform,"kaist",["kaist","snu"]),"kaist");
+ assert.equal(exerciseBookmarkFocus(platform,"kaist",["snu"]),"toggle");
+ assert.equal(exerciseBookmarkFocus(platform,"outside",["kaist","snu"]),"outside");
+ assert.equal(exerciseBookmarkFocus(platform,"kaist",["kaist","snu"],"snu"),"snu");
+ assert.equal(exerciseBookmarkFocus(platform,"outside",["kaist"],"snu"),"toggle");
+ console.log("PASS directory bookmark keyboard focus across redraws");
 }
 
 // Shared directory requests must survive a campus failure without downloading worlds twice.

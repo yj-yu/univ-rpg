@@ -1,11 +1,10 @@
 # ACTIVE WORK
 
-## 2026-12-11 QA-001 / RIG-004 — 한국체대 읽기 전용 검증 (verify)
-- 기준 main `b053bc8115fc0ccfc23c71c7f1260847f8ebd3cb`, 열린 PR 0. [Pages #333](https://github.com/yj-yu/univ-rpg/actions/runs/48678313024) build 149622132131/deploy 149622551747 전체 단계 success. 실제 build 로그 node tools/check.mjs: 검색 조합/확정값 보존, 모의 저장/교차 탭 및 여권, 지도, 갤러리, 등록, JS 15/HTML 9 PASS; 상태 수집, 정적 빌드, 배포 성공. 이전 #331도 build/deploy success.
-- [#333 배포 artifact](https://github.com/yj-yu/univ-rpg/actions/runs/48678313024/artifacts/16470124614) ZIP SHA256 b909c7fe3e2e7bf125406d362a3e894c3e6ee36e8556a20a1dd3f691d5de554c 일치. 실제 압축 해제 후 루트 JS 15개 node --check, HTML 9개 로컬 src/href 116개 누락 0, status.json 38/38 complete. GitHub DNS 실패, 로컬 HTTP Chromium 첫 탐색 ERR_BLOCKED_BY_ADMINISTRATOR. 전체 소스 로컬 빌드, 실제 두 탭/OS IME 및 외부 게임 직접 접속은 미검증. 모의 회귀와 실제 탭 검사를 구분.
-- 한국체대 `c8d4d55d804ebcb3d025972507f90af87fe20f97` [QA](https://github.com/yj-yu/knsu-rpg/actions/runs/48678106387) browser 149621401337 핵심 단계 success. 실제 로그 서버 38 pass/0 fail/0 skip, PC/mobile 초기 복구 PASS(manifests 3/2, failedHeads 1/4), GLB seat 7200, versioned requests 각 21, skinCount=10/attached/hidden=true, wardrobe persisted, E/터치 정차 하차 landed 및 blocked/occupied=false, avatar-browser/starter-entry PASS. 군중 fallback fixture unavailable은 미검증. [Pages](https://github.com/yj-yu/knsu-rpg/actions/runs/48678106318) build/deploy 전체 단계 success.
-- [한국체대 실제 캡처 ZIP](https://github.com/yj-yu/knsu-rpg/actions/runs/48678106387/artifacts/16471525772) SHA256 da4b6095d8248250736c56f34faa259b3388e93cf878046ea71d9ba2f3e6a7ff 일치, 16장 접촉 시트 및 PC run/mobile move 원본 직접 검토. PC 보행/달리기 표본 뚜렷한 골반 분리 없음. 모바일 390px 이동 화면은 시작 알림 4개가 머리/몸통을 가려 외관 판정 불가. 한경국립대 모바일 구조물 가림 및 이전 다른 학교의 알림 가림도 미해결. 연속 모션, 실기기 FPS 및 실서버 다중 접속 별도 미검증.
-- 공용 큐/HANDOFF 최신 기록: 한국교원대 QA 성공 포함 28/30 적용, 27곳 자체 QA 성공, 한체대 QA 진행 중이었음. 이번 읽기 전용 독립 확인으로 한체대 자체 QA 성공(28번째) 증거 확보. 전체 재인벤토리나 실제 연속 모션 완료로 해석하지 않음. 공용 담당자가 호환 확산 및 화면 가림을 판단하도록 증거 제공; 허브 작업에서 다른 학교 코드/공용 큐를 수정하지 않음.
-- 배포 games.json 34개, worlds.json 3개, platform.js curated ARMY/WILD 2개 및 RPG 저장소 검색 42개 확인. NEW-001 blocked 유지, 신규 후보 제작과 썸네일 추가 보류.
-- 변경 SHA는 이 문서를 포함한 커밋. ACTIVE-WORK.md만 갱신, 과거 기록은 Git에 보존. UI/게임 링크/저장/워크플로/다른 저장소/공용 큐/스케줄 보호. 실제 새 세션 초기화 미확인.
-- 다음 한 가지: 공용 모바일 알림 가림 사례를 QA 캡처에서 재현해 실제 시야 확보를 검증하도록 전달한다. 허브는 허용된 브라우저 환경이 확보되면 검색/여권 실제 두 탭 회귀를 검증한다. 접근 제한 반복 시 불필요한 커밋 금지.
+## 2026-12-11 QA-001 — 허브 북마크 키보드 포커스 복구 (verify)
+- 기준 main `8b9e8ad6f17d3ef8cd0b84852394187337fc7a0c`, 열린 PR 0. [Pages #335](https://github.com/yj-yu/univ-rpg/actions/runs/48681037092) build 149631632503/deploy 149632134808 전 단계 success. 실제 build 로그에서 검색 IME, 모의 저장/교차 탭, 여권/지도/갤러리/등록, 15 JS/9 HTML 검사 및 정적 빌드 성공. #335는 마지막 확인 정상 배포.
+- 재현: 비동기 목록 재렌더가 기존 카드 DOM을 교체할 때 북마크 버튼의 키보드 포커스가 BODY로 유실된다. 기존 카드 렌더 함수로 격리 Chromium DOM 390/1280px 각각 재현. 실제 URL 접근은 ERR_BLOCKED_BY_ADMINISTRATOR, git 원격 DNS 실패.
+- 수정: 재렌더 전 그리드 안에서 포커스된 북마크 ID를 보존하고 동일 카드의 새 버튼으로 복원. 목록에서 사라지면 기존 저장 목록 토글에 포커스. 명시적인 클릭 포커스 우선, 검색 등 그리드 밖 포커스 유지. platform.js, index.html 캐시 directory-focus-1, 기존 tests/featured.test.cjs 회귀 추가. 저장 규격/입장 링크/디자인/워크플로 불변.
+- 검증: 실제 원본/후보 렌더 함수 V8 모의 DOM 5조건(원본 2실패, 후보 5성공), 기존 IME 회귀 3조건 성공, 후보 platform.js 및 테스트 V8 구문 통과. 격리 Chromium 390/1280px 원본 BODY 유실 2조건씩 재현, 후보 북마크 유지/사라진 카드의 저장 토글/검색 포커스 유지 3조건씩 성공. 추출 후보 render node --check 성공. 전체 소스 로컬 검사/정적 빌드, 실제 사이트/두 탭 및 운영체제 IME는 미검증. 신규 CI/Pages 별도 확인.
+- RIG-004: 직전 한체대 자체 QA/캡처 기록은 기준 main에 보존. 한국해양대 현재 8b6aa9f2 [QA](https://github.com/yj-yu/kmou-rpg/actions/runs/48101272753) 및 [Pages](https://github.com/yj-yu/kmou-rpg/actions/runs/48101272247) 성공 기록, 별도 차량 회귀 48101272235 skipped. 한밭대 8254c0d3 Pages 47704391678 success. 최신 공용 패치 확산 완료로 해석하지 않음. 모바일 알림/구조물 시야 가림 및 연속 모션, 군중 복구, 실기기 FPS, 멀티플레이 검증은 남아 있음.
+- games.json 34개, worlds.json 3개 및 curated ARMY/WILD 유지. NEW-001 blocked 유지, 신규 세계/썸네일 추가 보류. 다른 대학과 공용 엔진/큐/워크플로/스케줄 읽기 전용 또는 보호. 실제 세션 초기화 미확인.
+- 변경 SHA: 본 문서와 같은 Git 커밋. 다음 한 가지: 신규 Pages 실제 단계 및 회귀 로그 확인, 허용된 브라우저 환경 확보 시 실제 두 탭 동기화 확인. 실패 시 원인 우선.
