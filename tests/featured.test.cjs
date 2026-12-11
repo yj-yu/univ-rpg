@@ -28,19 +28,19 @@ const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");ass
 {
  const code=platform.slice(platform.indexOf("  const esc ="),platform.indexOf("  const primaryCategories"))+platform.slice(platform.indexOf("  const specialEntries="),platform.indexOf("  const allEntries="))+platform.split("\n").find(x=>x.includes("function specialCard("))+";return {specialEntries,specialCard};";
  const render=new Function("document","saved","failedCaptures","illustration","localizedURL","bookmarkIcon",code);
- const expected={"army-rpg":["c5f4bdd3b891740ca73ec3122c8f9e3c5629c189","48125636211"],"wild-rpg":["42c9c7b5626df6d208ea6b5b06e8bd11248a85f4","48742782346"]};
+ const expected={"army-rpg":["75bca5c77dcb7fc1a2c08aeae26780edb996b3fe","48760701634"],"wild-rpg":["42c9c7b5626df6d208ea6b5b06e8bd11248a85f4","48742782346"]};
  for(const lang of ["ko","en"]){
    const {specialEntries,specialCard}=render({documentElement:{lang}},new Set(),new Set(),()=>"<svg></svg>",v=>v,"");
    assert.equal(specialEntries.length,2);
    for(const entry of specialEntries){const [sha,run]=expected[entry.id];const card=specialCard(entry);
      assert.equal(entry.revision,sha);assert.equal(entry.deployment.evidenceUrl,entry.sourceUrl+"/actions/runs/"+run);
-     assert.equal(entry.deployment.checkedAt,entry.id==="wild-rpg"?"2026-12-11T08:19:22Z":"2026-12-08T18:06:02Z");
+     assert.equal(entry.deployment.checkedAt,entry.id==="wild-rpg"?"2026-12-11T08:19:22Z":"2026-12-11T10:10:31Z");
      assert(card.includes(entry.entryUrl)&&card.includes(entry.deployment.evidenceUrl)&&card.includes(sha.slice(0,12)));
      assert(card.includes(lang==="ko"?"현재 접속 및 최신 배포는 미확인":"current access and latest deployment unverified"));
      assert(card.includes(lang==="ko"?"이전 배포 확인":"Past deploy verified"));
      assert(card.includes("2026")&&card.includes(lang==="ko"?"12월":"Dec"));
      assert(card.includes("world-bookmark")&&card.includes(entry.art));
-     if(entry.id==="wild-rpg"){assert(card.includes(lang==="ko"?"모바일에서는 인력거 하차 알림이 시야를 가릴 수 있습니다.":"Rickshaw exit notices may obstruct the mobile view."));assert(card.includes(lang==="ko"?"실제 기기 성능과 현재 접속은 미확인입니다.":"Live access and device performance remain unverified."));}else{assert(!card.includes(lang==="ko"?"인력거 하차 알림":"Rickshaw exit notices"));}
+     if(entry.id==="wild-rpg"){assert(card.includes(lang==="ko"?"모바일에서는 인력거 하차 알림이 시야를 가릴 수 있습니다.":"Rickshaw exit notices may obstruct the mobile view."));assert(card.includes(lang==="ko"?"실제 기기 성능과 현재 접속은 미확인입니다.":"Live access and device performance remain unverified."));}else{assert(!card.includes(lang==="ko"?"인력거 하차 알림":"Rickshaw exit notices"));assert(card.includes(lang==="ko"?"PC 키보드 이동과 실내 출입, 모바일 터치 이동 및 양쪽 메뉴의 자동 브라우저 검사를 통과했습니다. 캐릭터 오류 복구는 모의 검사만 확인했으며 실제 기기 성능과 현재 접속은 미확인입니다.":"Automated browser checks passed for desktop movement and interiors, mobile touch movement, and menus on both. Avatar failure recovery has only been checked in a simulated test; live access and device performance remain unverified."));}
    }
  }
  console.log("PASS curated world historical deployment evidence and bilingual entry cards");
