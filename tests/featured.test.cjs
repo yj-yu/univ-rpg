@@ -143,6 +143,38 @@ function exerciseSearchRender(source){
  console.log("PASS directory bookmark keyboard focus across redraws");
 }
 
+
+// Preserve launch/source/details keyboard focus through storage-triggered card redraws.
+{
+ function exerciseCardFocus(source,activeKey,visible,hasSource=true){
+  const render=source.split("\n").find(line=>line.includes("function render(focusId)"));
+  const doc={activeElement:null},body={},outside={matches:()=>false},result={focus(){doc.activeElement=this;}},toggle={setAttribute(){},focus(){doc.activeElement=this;}};
+  const makeCard=(id,sourcePresent)=>{
+   const owner={dataset:{worldId:id}};
+   const make=(key,tag,href)=>({key:id+"-"+key,tagName:tag,matches:s=>s==="a[href],summary"&&(tag==="A"||tag==="SUMMARY"),getAttribute:n=>n==="href"?href:null,closest:()=>owner,focus(){doc.activeElement=this;}});
+   const heading=make("heading","H3",null),summary=make("summary","SUMMARY",null),play=make("play","A","https://example.invalid/"+id),sourceLink=make("source","A","https://example.invalid/"+id+"/source");
+   owner.controls=[summary,play,...(sourcePresent?[sourceLink]:[])];
+   owner.querySelectorAll=s=>s==="a[href],summary"?owner.controls:[];
+   owner.querySelector=s=>s==="h3"?heading:null;
+   return owner;
+  };
+  let cards=["kaist","snu"].map(id=>makeCard(id,true));
+  doc.activeElement=activeKey==="outside"?outside:cards.flatMap(c=>c.controls).find(c=>c.key===activeKey);
+  const grid={contains:el=>cards.some(c=>c.controls.includes(el)),querySelectorAll:s=>s==="[data-world-id]"?cards:[],set innerHTML(_){if(this.contains(doc.activeElement))doc.activeElement=body;cards=visible.map(id=>makeCard(id,hasSource));}};
+  const els={worldSearch:{value:""},worldGrid:grid,worldSaved:toggle,worldSort:{},worldSavedCount:{},worldResult:result,worldMore:{},worldReset:{}};
+  const run=new Function("$","document","visible",'let catalog={},composition=false,query="",sort="issues",savedOnly=false,category="all",limit=6,saved=new Set();const entries=()=>visible.map(id=>({id})),categories=()=>{},allEntries=entries,empty=()=>"",card=()=>"",fmt=()=>"",renderNotes=()=>{},updateLinks=()=>{};'+render+';render();');
+  run(k=>els[k],doc,visible);
+  return doc.activeElement===result?"result":doc.activeElement===outside?"outside":doc.activeElement?.key||"lost";
+ }
+ assert.equal(exerciseCardFocus(platform,"kaist-summary",["kaist","snu"]),"kaist-summary");
+ assert.equal(exerciseCardFocus(platform,"kaist-play",["kaist","snu"]),"kaist-play");
+ assert.equal(exerciseCardFocus(platform,"kaist-source",["kaist","snu"]),"kaist-source");
+ assert.equal(exerciseCardFocus(platform,"kaist-source",["kaist","snu"],false),"kaist-heading");
+ assert.equal(exerciseCardFocus(platform,"kaist-play",["snu"]),"result");
+ assert.equal(exerciseCardFocus(platform,"outside",["kaist","snu"]),"outside");
+ console.log("PASS directory launch, source and details keyboard focus across redraws");
+}
+
 // Shared directory requests must survive a campus failure without downloading worlds twice.
 (async()=>{
   const vm=require("node:vm");
