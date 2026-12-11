@@ -28,13 +28,13 @@ const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");ass
 {
  const code=platform.slice(platform.indexOf("  const esc ="),platform.indexOf("  const primaryCategories"))+platform.slice(platform.indexOf("  const specialEntries="),platform.indexOf("  const allEntries="))+platform.split("\n").find(x=>x.includes("function specialCard("))+";return {specialEntries,specialCard};";
  const render=new Function("document","saved","failedCaptures","illustration","localizedURL","bookmarkIcon",code);
- const expected={"army-rpg":["c5f4bdd3b891740ca73ec3122c8f9e3c5629c189","48125636211"],"wild-rpg":["cc591fa2273b99295cc29a1b55f3c60737e32afe","48114744712"]};
+ const expected={"army-rpg":["c5f4bdd3b891740ca73ec3122c8f9e3c5629c189","48125636211"],"wild-rpg":["378c32eed243ceabf162af38c0d1210ff1526e30","48726429378"]};
  for(const lang of ["ko","en"]){
    const {specialEntries,specialCard}=render({documentElement:{lang}},new Set(),new Set(),()=>"<svg></svg>",v=>v,"");
    assert.equal(specialEntries.length,2);
    for(const entry of specialEntries){const [sha,run]=expected[entry.id];const card=specialCard(entry);
      assert.equal(entry.revision,sha);assert.equal(entry.deployment.evidenceUrl,entry.sourceUrl+"/actions/runs/"+run);
-     assert.equal(entry.deployment.checkedAt,entry.id==="wild-rpg"?"2026-12-08T17:15:36Z":"2026-12-08T18:06:02Z");
+     assert.equal(entry.deployment.checkedAt,entry.id==="wild-rpg"?"2026-12-11T06:45:42Z":"2026-12-08T18:06:02Z");
      assert(card.includes(entry.entryUrl)&&card.includes(entry.deployment.evidenceUrl)&&card.includes(sha.slice(0,12)));
      assert(card.includes(lang==="ko"?"현재 접속 및 최신 배포는 미확인":"current access and latest deployment unverified"));
      assert(card.includes(lang==="ko"?"이전 배포 확인":"Past deploy verified"));
