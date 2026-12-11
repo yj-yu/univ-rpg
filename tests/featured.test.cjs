@@ -40,6 +40,11 @@ const platform=fs.readFileSync(path.join(__dirname,"../platform.js"),"utf8");ass
      assert(card.includes(lang==="ko"?"이전 배포 확인":"Past deploy verified"));
      assert(card.includes("2026")&&card.includes(lang==="ko"?"12월":"Dec"));
      assert(card.includes("world-bookmark")&&card.includes(entry.art));
+     if(entry.id==="army-rpg"){
+       assert(card.includes("https://github.com/yj-yu/army-rpg/actions/runs/48770489782"));
+       assert(card.includes(lang==="ko"?"최신 #73은 검사 스크립트 오류로 배포되지 않았습니다.":"Latest run #73 did not deploy because its test script failed."));
+       assert(card.includes(lang==="ko"?"최신 검사 실패 기록":"Latest failed QA run"));
+     }else{assert(!card.includes("48770489782"));assert(!card.includes(lang==="ko"?"최신 검사 실패 기록":"Latest failed QA run"));}
      if(entry.id==="wild-rpg"){assert(card.includes(lang==="ko"?"모바일에서는 인력거 하차 알림이 시야를 가릴 수 있습니다.":"Rickshaw exit notices may obstruct the mobile view."));assert(card.includes(lang==="ko"?"실제 기기 성능과 현재 접속은 미확인입니다.":"Live access and device performance remain unverified."));}else{assert(!card.includes(lang==="ko"?"인력거 하차 알림":"Rickshaw exit notices"));assert(card.includes(lang==="ko"?"PC 키보드 이동과 실내 출입, 모바일 터치 이동 및 양쪽 메뉴의 자동 브라우저 검사를 통과했습니다. 캐릭터 오류 복구는 모의 검사만 확인했으며 실제 기기 성능과 현재 접속은 미확인입니다.":"Automated browser checks passed for desktop movement and interiors, mobile touch movement, and menus on both. Avatar failure recovery has only been checked in a simulated test; live access and device performance remain unverified."));}
    }
  }
